@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3400" height="2320" viewBox="0 0 3400 2320">
+<defs>
+  <style>
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 32px; font-weight: 800; fill: #0F2942; letter-spacing: 0.8px; }
+    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #4A6075; }
+    .ext-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 19px; font-weight: 800; fill: #0F2942; text-anchor: middle; dominant-baseline: central; }
+    .proc-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .proc-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #12263A; text-anchor: middle; dominant-baseline: central; }
+    .ds-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #0F2942; text-anchor: middle; dominant-baseline: central; }
+    .ds-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #16324F; dominant-baseline: central; }
+    .flow-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #122D4A; text-anchor: middle; dominant-baseline: central; }
+    .zone-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #1A4E8A; }
+    .caption { font-family: 'Georgia', 'Times New Roman', serif; font-size: 21px; font-style: italic; font-weight: 700; fill: #12263A; text-anchor: middle; }
+    .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #1E354D; dominant-baseline: central; }
+  </style>
+  <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F2942" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#183B5B"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0B6B7C"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="3400" height="2320" fill="#FFFFFF"/>
+<rect x="24" y="20" width="3352" height="2280" rx="12" fill="none" stroke="#183B5B" stroke-width="2.8"/>
+<rect x="34" y="30" width="3332" height="2260" rx="8" fill="none" stroke="#8FB0CE" stroke-width="1.2"/>
+<text x="1700" y="72" text-anchor="middle" class="title">ESTATEINVEST — LEVEL 1 DATA FLOW DIAGRAM (DFD LEVEL 1)</text>
+<text x="1700" y="102" text-anchor="middle" class="subtitle">Decomposition into 7 Core Functional Sub-Processes &amp; 7 Relational Data Stores (16 MySQL Tables)</text>
+<rect x="140" y="383" width="220" height="74" rx="4" fill="#D9F5EA" stroke="#0F6B4E" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="145" y="388" width="210" height="64" rx="2" fill="none" stroke="#0F6B4E" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="250" y="420" class="ext-text">SELLER</text>
+<rect x="140" y="1143" width="220" height="74" rx="4" fill="#FFE6D4" stroke="#9C4200" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="145" y="1148" width="210" height="64" rx="2" fill="none" stroke="#9C4200" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="250" y="1180" class="ext-text">BUYER</text>
+<rect x="3030" y="383" width="220" height="74" rx="4" fill="#D8F3F7" stroke="#006978" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="3035" y="388" width="210" height="64" rx="2" fill="none" stroke="#006978" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="3140" y="420" class="ext-text">BROKER</text>
+<rect x="2995" y="1303" width="250" height="74" rx="4" fill="#E3E9F7" stroke="#233D8B" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="3000" y="1308" width="240" height="64" rx="2" fill="none" stroke="#233D8B" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="3120" y="1340" class="ext-text">ADMINISTRATOR</text>
+<rect x="940" y="205" width="320" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 940 235 L 940 219 Q 940 205 954 205 L 1246 205 Q 1260 205 1260 219 L 1260 235 Z" fill="#1A4E8A"/>
+<text x="1100" y="220" class="proc-id">PROCESS 1.0</text>
+<text x="1100" y="264" class="proc-text">Authentication &amp;</text>
+<text x="1100" y="286" class="proc-text">Role Management</text>
+<rect x="1940" y="205" width="320" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 1940 235 L 1940 219 Q 1940 205 1954 205 L 2246 205 Q 2260 205 2260 219 L 2260 235 Z" fill="#006978"/>
+<text x="2100" y="220" class="proc-id">PROCESS 2.0</text>
+<text x="2100" y="264" class="proc-text">Broker Onboarding</text>
+<text x="2100" y="286" class="proc-text">&amp; RERA KYC</text>
+<rect x="785" y="565" width="330" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 785 595 L 785 579 Q 785 565 799 565 L 1101 565 Q 1115 565 1115 579 L 1115 595 Z" fill="#0F6B4E"/>
+<text x="950" y="580" class="proc-id">PROCESS 3.0</text>
+<text x="950" y="624" class="proc-text">Property Listing</text>
+<text x="950" y="646" class="proc-text">&amp; Media Upload</text>
+<rect x="2050" y="665" width="340" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 2050 695 L 2050 679 Q 2050 665 2064 665 L 2376 665 Q 2390 665 2390 679 L 2390 695 Z" fill="#233D8B"/>
+<text x="2220" y="680" class="proc-id">PROCESS 4.0</text>
+<text x="2220" y="724" class="proc-text">Property, Plan &amp;</text>
+<text x="2220" y="746" class="proc-text">KYC Verification</text>
+<rect x="985" y="1025" width="330" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 985 1055 L 985 1039 Q 985 1025 999 1025 L 1301 1025 Q 1315 1025 1315 1039 L 1315 1055 Z" fill="#4A2B7E"/>
+<text x="1150" y="1040" class="proc-id">PROCESS 5.0</text>
+<text x="1150" y="1084" class="proc-text">Property Search &amp;</text>
+<text x="1150" y="1106" class="proc-text">Enquiry Routing</text>
+<rect x="885" y="1465" width="330" height="110" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 885 1495 L 885 1479 Q 885 1465 899 1465 L 1201 1465 Q 1215 1465 1215 1479 L 1215 1495 Z" fill="#9C4200"/>
+<text x="1050" y="1480" class="proc-id">PROCESS 6.0</text>
+<text x="1050" y="1524" class="proc-text">Credit (CIBIL) &amp;</text>
+<text x="1050" y="1546" class="proc-text">Loan Processing</text>
+<rect x="1600" y="1862" width="360" height="116" rx="14" fill="#F4F9FF" stroke="#123B63" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 1600 1892 L 1600 1876 Q 1600 1862 1614 1862 L 1946 1862 Q 1960 1862 1960 1876 L 1960 1892 Z" fill="#1E6B2E"/>
+<text x="1780" y="1877" class="proc-id">PROCESS 7.0</text>
+<text x="1780" y="1924" class="proc-text">Payments, Commission</text>
+<text x="1780" y="1946" class="proc-text">&amp; Financial Settlement</text>
+<rect x="1420" y="412" width="360" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="1420" y="412" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 1780 412 L 1420 412 L 1420 468 L 1780 468" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="1474" y1="412" x2="1474" y2="468" stroke="#8A6100" stroke-width="2"/>
+<text x="1447" y="440" class="ds-id">D1</text>
+<text x="1488" y="440" class="ds-text">users, admins, buyers, sellers</text>
+<rect x="2525" y="462" width="350" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="2525" y="462" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 2875 462 L 2525 462 L 2525 518 L 2875 518" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="2579" y1="462" x2="2579" y2="518" stroke="#8A6100" stroke-width="2"/>
+<text x="2552" y="490" class="ds-id">D2</text>
+<text x="2593" y="490" class="ds-text">brokers, broker_documents</text>
+<rect x="1360" y="792" width="440" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="1360" y="792" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 1800 792 L 1360 792 L 1360 848 L 1800 848" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="1414" y1="792" x2="1414" y2="848" stroke="#8A6100" stroke-width="2"/>
+<text x="1387" y="820" class="ds-id">D3</text>
+<text x="1428" y="820" class="ds-text">properties, property_images, property_documents</text>
+<rect x="1630" y="1152" width="260" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="1630" y="1152" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 1890 1152 L 1630 1152 L 1630 1208 L 1890 1208" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="1684" y1="1152" x2="1684" y2="1208" stroke="#8A6100" stroke-width="2"/>
+<text x="1657" y="1180" class="ds-id">D4</text>
+<text x="1698" y="1180" class="ds-text">enquiries</text>
+<rect x="1450" y="1492" width="420" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="1450" y="1492" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 1870 1492 L 1450 1492 L 1450 1548 L 1870 1548" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="1504" y1="1492" x2="1504" y2="1548" stroke="#8A6100" stroke-width="2"/>
+<text x="1477" y="1520" class="ds-id">D5</text>
+<text x="1518" y="1520" class="ds-text">cibil_checks, loan_applications, loans</text>
+<rect x="2340" y="1892" width="320" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="2340" y="1892" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 2660 1892 L 2340 1892 L 2340 1948 L 2660 1948" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="2394" y1="1892" x2="2394" y2="1948" stroke="#8A6100" stroke-width="2"/>
+<text x="2367" y="1920" class="ds-id">D6</text>
+<text x="2408" y="1920" class="ds-text">payments, settlements</text>
+<rect x="2370" y="1622" width="260" height="56" fill="#FFF8E1" stroke="none" filter="url(#shadow)"/>
+<rect x="2370" y="1622" width="54" height="56" fill="#FBE5A2" stroke="none"/>
+<path d="M 2630 1622 L 2370 1622 L 2370 1678 L 2630 1678" fill="none" stroke="#8A6100" stroke-width="2.4"/>
+<line x1="2424" y1="1622" x2="2424" y2="1678" stroke="#8A6100" stroke-width="2"/>
+<text x="2397" y="1650" class="ds-id">D7</text>
+<text x="2438" y="1650" class="ds-text">reports</text>
+<path d="M 250 383 L 250 230 L 940 230" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="502.6" y="186" width="154.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="580" y="200" class="flow-label">Seller Credentials</text>
+<path d="M 185 1143 L 185 185 L 940 185" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="506.4" y="141" width="147.2" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="580" y="155" class="flow-label">Buyer Credentials</text>
+<path d="M 3140 383 L 3140 200 L 1260 200" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2422.6" y="156" width="154.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2500" y="170" class="flow-label">Broker Credentials</text>
+<path d="M 3200 1303 L 3200 155 L 1260 155" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2403.6" y="114" width="192.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2500" y="128" class="flow-label">Admin Login Credentials</text>
+<path d="M 1100 315 L 1100 440 L 1420 440" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1147.2" y="398" width="215.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1255" y="412" class="flow-label">Store / Verify User &amp; Role</text>
+<path d="M 940 285 L 360 285 L 360 395" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="558.8" y="271" width="162.4" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="640" y="285" class="flow-label">JWT Token &amp; Profile</text>
+<path d="M 3030 405 L 2480 405 L 2480 260 L 2260 260" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2679.8" y="351" width="200.39999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2780" y="365" class="flow-label">RERA, PAN &amp; Aadhaar Docs</text>
+<path d="M 2260 290 L 2700 290 L 2700 462" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2442.6" y="311" width="154.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2520" y="325" class="flow-label">Save KYC (Pending)</text>
+<path d="M 360 435 L 630 435 L 630 620 L 785 620" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="424.20000000000005" y="506" width="291.59999999999997" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="570" y="520" class="flow-label">Property Info, Images, Plans &amp; Deeds</text>
+<path d="M 1115 620 L 1580 620 L 1580 792" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1243.2" y="651" width="253.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1370" y="665" class="flow-label">Insert Listing &amp; Docs (Pending)</text>
+<path d="M 2995 1340 L 2680 1340 L 2680 720 L 2390 720" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2727.2" y="1006" width="215.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2835" y="1020" class="flow-label">Approve / Reject Decisions</text>
+<path d="M 2220 665 L 2220 490 L 2525 490" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2277.2" y="551" width="215.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2385" y="565" class="flow-label">Update Broker Verification</text>
+<path d="M 2050 720 L 1760 720 L 1760 792" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1782" y="731" width="246" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1905" y="745" class="flow-label">Mark Property &amp; Plans Verified</text>
+<path d="M 2050 685 L 630 685 L 630 455 L 360 455" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="466" y="671" width="208" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="570" y="685" class="flow-label">Verification Status Alert</text>
+<path d="M 360 1150 L 680 1150 L 680 1080 L 985 1080" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="539.8" y="1031" width="200.39999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="640" y="1045" class="flow-label">Search Filters &amp; Enquiry</text>
+<path d="M 1460 848 L 1460 960 L 1150 960 L 1150 1025" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1223.8" y="918" width="162.4" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1305" y="932" class="flow-label">Verified Properties</text>
+<path d="M 1315 1080 L 1760 1080 L 1760 1152" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1472.8" y="1041" width="124.39999999999999" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1535" y="1055" class="flow-label">Record Enquiry</text>
+<path d="M 1890 1180 L 2950 1180 L 2950 457 L 3030 457" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2861.2" y="846" width="177.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2950" y="860" class="flow-label">Assigned Enquiry Lead</text>
+<path d="M 3100 457 L 3100 1235 L 1315 1235 L 1315 1135" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2171.2" y="1221" width="177.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2260" y="1235" class="flow-label">Enquiry Status Update</text>
+<path d="M 985 1110 L 360 1110" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="528.4" y="1121" width="223.2" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="640" y="1135" class="flow-label">Listings &amp; Enquiry Response</text>
+<path d="M 280 1217 L 280 1520 L 885 1520" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="452" y="1471" width="246" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="575" y="1485" class="flow-label">CIBIL Check &amp; Loan Application</text>
+<path d="M 1215 1520 L 1450 1520" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1238.6" y="1476" width="192.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1335" y="1490" class="flow-label">Save CIBIL Score &amp; Loan</text>
+<path d="M 2995 1365 L 2200 1365 L 2200 1492 L 1870 1492" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2416" y="1351" width="208" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2520" y="1365" class="flow-label">Loan Approval / Rejection</text>
+<path d="M 885 1560 L 225 1560 L 225 1217" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="432.2" y="1576" width="215.6" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="540" y="1590" class="flow-label">CIBIL Result &amp; Loan Status</text>
+<path d="M 195 1217 L 195 1920 L 1600 1920" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="734.6" y="1871" width="230.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="850" y="1885" class="flow-label">Booking / Full Payment Input</text>
+<path d="M 1660 1548 L 1660 1862" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1453.8" y="1706" width="162.4" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1535" y="1720" class="flow-label">Sanctioned Loan Ref</text>
+<path d="M 1960 1920 L 2340 1920" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2038.4" y="1871" width="223.2" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2150" y="1885" class="flow-label">Record Payment &amp; Settlement</text>
+<path d="M 3120 1377 L 3120 1830 L 1960 1830 L 1960 1880" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2534.6" y="1786" width="230.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2650" y="1800" class="flow-label">Generate Settlement &amp; Payout</text>
+<path d="M 2500 1892 L 2500 1678" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2303.8" y="1771" width="162.4" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2385" y="1785" class="flow-label">Log Revenue &amp; Audit</text>
+<path d="M 2630 1650 L 3060 1650 L 3060 1377" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="2806.4" y="1601" width="147.2" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="2880" y="1615" class="flow-label">Analytics Summary</text>
+<path d="M 1600 1965 L 118 1965 L 118 420 L 140 420" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="14" y="1326" width="208" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="118" y="1340" class="flow-label">Seller Net Payout Receipt</text>
+<path d="M 1960 1965 L 3275 1965 L 3275 420 L 3250 420" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="3178.6" y="1166" width="192.79999999999998" height="28" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="3275" y="1180" class="flow-label">Broker Commission Share</text>
+<rect x="2180" y="2184" width="1050" height="52" rx="8" fill="#F6F9FC" stroke="#B6CBE0" stroke-width="1.4"/>
+<rect x="2200" y="2196" width="46" height="28" rx="3" fill="#DCEBFA" stroke="#1A4E8A" stroke-width="2"/>
+<text x="2256" y="2210" class="legend-text">External Entity</text>
+<rect x="2395" y="2196" width="48" height="28" rx="8" fill="#F4F9FF" stroke="#123B63" stroke-width="2"/>
+<text x="2453" y="2210" class="legend-text">Process</text>
+<path d="M 2594 2197 L 2540 2197 L 2540 2223 L 2594 2223" fill="#FFF8E1" stroke="#8A6100" stroke-width="2"/>
+<line x1="2558" y1="2197" x2="2558" y2="2223" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2604" y="2210" class="legend-text">Data Store (MySQL)</text>
+<line x1="2785" y1="2210" x2="2833" y2="2210" stroke="#183B5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="2843" y="2210" class="legend-text">Data Flow</text>
+<text x="1080" y="2218" class="caption">Figure 6.4(b): Level 1 Data Flow Diagram (DFD Level 1) of EstateInvest</text>
+</svg>

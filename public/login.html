@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Login</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f5f2eb;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 430px;
+    padding: 40px;
+    background: white;
+    border-top: 4px solid #b99a64;
+    box-shadow: 0 8px 30px rgba(0,0,0,.08);
+}
+
+.brand {
+    text-align: center;
+    color: #243d32;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.brand span { color: #b99a64; }
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    text-align: center;
+    color: #243d32;
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+label {
+    display: block;
+    margin: 18px 0 7px;
+    font-size: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #243d32;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover { background: #365846; }
+
+.role-option {
+    margin-top: 12px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    background: white;
+    color: #243d32;
+    text-align: left;
+    font-size: 15px;
+}
+
+.role-option:hover {
+    background: #f5f2eb;
+    border-color: #b99a64;
+}
+
+#message {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.register, .back {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+a { color: #a17c43; text-decoration: none; }
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="brand">ESTATE<span>INVEST</span></div>
+    <p class="subtitle">REAL ESTATE MANAGEMENT PLATFORM</p>
+
+    <!-- ROLE SELECTION -->
+    <div id="roleSelection">
+        <h2>Select User Type</h2>
+
+        <button class="role-option" onclick="selectRole('buyer')">
+            👤 Buyer Login
+        </button>
+
+        <button class="role-option" onclick="selectRole('seller')">
+            🏠 Seller Login
+        </button>
+
+        <button class="role-option" onclick="selectRole('broker')">
+            🤝 Broker Login
+        </button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginSection" class="hidden">
+
+        <h2 id="heading">User Login</h2>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" id="loginButton">Login</button>
+        </form>
+
+        <p id="message"></p>
+
+        <div class="register">
+            Don't have an account?
+            <a id="registerLink" href="register.html">Register here</a>
+        </div>
+
+        <div class="back">
+            <a href="#" onclick="backToRoles(); return false;">
+                ← Change User Type
+            </a>
+        </div>
+
+    </div>
+
+    <div class="back">
+        <a href="index.html">Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+let role = null;
+
+const params = new URLSearchParams(window.location.search);
+const requestedRole = params.get("role");
+
+const allowedRoles = ["buyer", "seller", "broker"];
+
+const message = document.getElementById("message");
+
+function selectRole(selectedRole) {
+    if (!allowedRoles.includes(selectedRole)) return;
+
+    role = selectedRole;
+
+    document.getElementById("roleSelection").classList.add("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+
+    document.getElementById("heading").textContent =
+        role.charAt(0).toUpperCase() + role.slice(1) + " Login";
+
+    document.getElementById("registerLink").href =
+        "register.html?role=" + encodeURIComponent(role);
+
+    message.textContent = "";
+    document.getElementById("loginForm").reset();
+}
+
+function backToRoles() {
+    role = null;
+
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("roleSelection").classList.remove("hidden");
+
+    message.textContent = "";
+}
+
+if (allowedRoles.includes(requestedRole)) {
+    selectRole(requestedRole);
+}
+
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    if (!allowedRoles.includes(role)) return;
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    message.style.color = "#555";
+    message.textContent = "Please wait...";
+
+    try {
+        const response = await fetch("/api/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password,
+                role: role
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.token || !data.user) {
+            throw new Error(data.message || "Login failed");
+        }
+
+        localStorage.setItem("estateToken", data.token);
+        localStorage.setItem("estateUser", JSON.stringify(data.user));
+
+        const dashboards = {
+            buyer: "buyer-dashboard.html",
+            seller: "seller-dashboard.html",
+            broker: "broker-dashboard.html"
+        };
+
+        window.location.href = dashboards[role];
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+});
+</script>
+
+</body>
+</html>

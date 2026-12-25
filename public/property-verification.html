@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Property Verification</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f6f8;color:#252a34}
+.header{background:#fff;padding:20px 35px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e7eb}
+.logo{font-size:23px;font-weight:bold;color:#b8860b}
+.back-btn{background:#333;color:#fff;padding:10px 18px;text-decoration:none;border-radius:6px;font-size:14px}
+.container{max-width:1350px;margin:35px auto;padding:0 20px}
+.page-heading{margin-bottom:25px}
+.page-heading h1{font-size:27px;margin-bottom:8px}
+.page-heading p{color:#777;font-size:14px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
+.summary.four{grid-template-columns:repeat(4,1fr)}
+.summary-card{background:#fff;padding:22px;border-radius:10px;border:1px solid #e8e8e8}
+.summary-card p{color:#777;font-size:14px;margin-bottom:10px}
+.summary-card h2{font-size:28px}
+.pending-number{color:#d18b00}
+.verified-number{color:#18864b}
+.rejected-number{color:#d64545}
+.document-section{background:#fff;padding:25px;border-radius:10px;border:1px solid #e8e8e8;margin-bottom:28px}
+.section-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.section-top h2{font-size:20px}
+.refresh-btn{background:#b8860b;color:#fff;border:none;padding:10px 17px;border-radius:6px;cursor:pointer}
+.refresh-btn:hover{background:#967006}
+.table-wrapper{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:14px 12px;text-align:left;border-bottom:1px solid #eee;font-size:14px}
+th{background:#f8f8f8;color:#555;font-weight:600}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+.status-pending{background:#fff2d6;color:#a66b00}
+.status-verified{background:#dcf5e7;color:#16834a}
+.status-rejected{background:#ffe3e3;color:#c43131}
+.action-btn{border:none;padding:8px 10px;border-radius:5px;color:#fff;cursor:pointer;margin:2px;font-size:12px}
+.verify-btn{background:#198754}
+.view-btn{background:#2563eb}
+.reject-btn{background:#dc3545}
+.delete-btn{background:#555}
+.action-btn:disabled{opacity:.5;cursor:not-allowed}
+.message{margin-bottom:15px;font-size:14px;line-height:1.5}
+.empty-message{text-align:center;padding:30px;color:#777}
+.plan-note{font-size:13px;color:#777;margin:-8px 0 18px;line-height:1.6}
+@media(max-width:800px){
+ .summary.four{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .summary,.summary.four{grid-template-columns:1fr}
+ .header{padding:18px}
+ .document-section{padding:15px}
+ .container{padding:0 12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">EstateInvest</div>
+    <a href="Admin.html" class="back-btn">← Back to Admin</a>
+</header>
+
+<main class="container">
+
+    <div class="page-heading">
+        <h1>Property Verification</h1>
+        <p>Review ownership documents, floor plans and site plans submitted by sellers.</p>
+    </div>
+
+    <!-- OWNERSHIP DOCUMENT SUMMARY -->
+    <h2 style="font-size:20px;margin-bottom:15px;">Ownership Document Summary</h2>
+
+    <section class="summary">
+        <div class="summary-card">
+            <p>Total Documents</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+        <div class="summary-card">
+            <p>Pending Documents</p>
+            <h2 class="pending-number" id="pendingCount">0</h2>
+        </div>
+        <div class="summary-card">
+            <p>Verified Documents</p>
+            <h2 class="verified-number" id="verifiedCount">0</h2>
+        </div>
+    </section>
+
+    <!-- OWNERSHIP DOCUMENT TABLE -->
+    <section class="document-section">
+
+        <div class="section-top">
+            <h2>Submitted Ownership Documents</h2>
+            <button class="refresh-btn" onclick="loadDocuments()">↻ Refresh</button>
+        </div>
+
+        <p class="message" id="documentMessage"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document ID</th>
+                        <th>Property</th>
+                        <th>Document Name</th>
+                        <th>Document Number</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="documentTable">
+                    <tr><td colspan="6" class="empty-message">Loading documents...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PROPERTY PLAN SUMMARY -->
+    <h2 style="font-size:20px;margin-bottom:15px;">Floor Plan & Site Plan Summary</h2>
+
+    <section class="summary four">
+        <div class="summary-card">
+            <p>Total Plans</p>
+            <h2 id="totalPlans">0</h2>
+        </div>
+        <div class="summary-card">
+            <p>Pending Plans</p>
+            <h2 class="pending-number" id="pendingPlans">0</h2>
+        </div>
+        <div class="summary-card">
+            <p>Verified Plans</p>
+            <h2 class="verified-number" id="verifiedPlans">0</h2>
+        </div>
+        <div class="summary-card">
+            <p>Rejected Plans</p>
+            <h2 class="rejected-number" id="rejectedPlans">0</h2>
+        </div>
+    </section>
+
+    <!-- PROPERTY PLAN TABLE -->
+    <section class="document-section">
+
+        <div class="section-top">
+            <h2>Submitted Floor Plans & Site Plans</h2>
+            <button class="refresh-btn" onclick="loadPlans()">↻ Refresh Plans</button>
+        </div>
+
+        <p class="plan-note">
+            Built properties should submit a Floor Plan. Non-Built properties should submit a Site Plan.
+            Review each uploaded plan before approving the property's verification.
+        </p>
+
+        <p class="message" id="planMessage"></p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property ID</th>
+                        <th>Property</th>
+                        <th>Category</th>
+                        <th>Purpose</th>
+                        <th>Plan Type</th>
+                        <th>Plan Status</th>
+                        <th>Property Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="planTable">
+                    <tr><td colspan="8" class="empty-message">Loading property plans...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<script>
+const documentTable = document.getElementById("documentTable");
+const planTable = document.getElementById("planTable");
+
+let documents = [];
+let plans = [];
+
+function getAdminToken() {
+    const token = localStorage.getItem("adminToken");
+
+    if (!token) {
+        alert("Admin login token not found. Please log in again.");
+        return null;
+    }
+
+    return token;
+}
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[char]));
+}
+
+function getStatusClass(status) {
+    const value = String(status || "Pending").toLowerCase();
+
+    if (value === "verified") return "status-verified";
+    if (value === "rejected") return "status-rejected";
+
+    return "status-pending";
+}
+
+function showMessage(elementId, text, success = true) {
+    const element = document.getElementById(elementId);
+    element.style.color = success ? "#198754" : "#dc3545";
+    element.textContent = text;
+}
+
+/* ================================
+   OWNERSHIP DOCUMENTS
+================================ */
+
+async function loadDocuments() {
+    const token = getAdminToken();
+    if (!token) return;
+
+    documentTable.innerHTML =
+        `<tr><td colspan="6" class="empty-message">Loading documents...</td></tr>`;
+
+    try {
+        const response = await fetch("/api/property-documents", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load documents.");
+        }
+
+        documents = Array.isArray(data)
+            ? data
+            : (Array.isArray(data.documents) ? data.documents : []);
+
+        updateDocumentCounts();
+        displayDocuments();
+
+    } catch (error) {
+        console.error("Document loading error:", error);
+
+        documents = [];
+        updateDocumentCounts();
+
+        documentTable.innerHTML =
+            `<tr><td colspan="6" class="empty-message">Could not load ownership documents.</td></tr>`;
+
+        showMessage("documentMessage", error.message, false);
+    }
+}
+
+function updateDocumentCounts() {
+    document.getElementById("totalCount").textContent = documents.length;
+
+    document.getElementById("pendingCount").textContent =
+        documents.filter(d =>
+            String(d.verification_status || "Pending").toLowerCase() === "pending"
+        ).length;
+
+    document.getElementById("verifiedCount").textContent =
+        documents.filter(d =>
+            String(d.verification_status || "Pending").toLowerCase() === "verified"
+        ).length;
+}
+
+function displayDocuments() {
+    if (!documents.length) {
+        documentTable.innerHTML =
+            `<tr><td colspan="6" class="empty-message">No ownership documents submitted yet.</td></tr>`;
+        return;
+    }
+
+    documentTable.innerHTML = documents.map(doc => {
+        const status = doc.verification_status || "Pending";
+        const pending = status.toLowerCase() === "pending";
+        const id = Number(doc.document_id);
+
+        return `
+        <tr>
+            <td>${escapeHTML(doc.document_id)}</td>
+            <td>${escapeHTML(doc.property_title || ("Property #" + doc.property_id))}</td>
+            <td>${escapeHTML(doc.document_name)}</td>
+            <td>${escapeHTML(doc.document_number || "-")}</td>
+            <td><span class="status ${getStatusClass(status)}">${escapeHTML(status)}</span></td>
+            <td>
+                <button class="action-btn view-btn"
+                    onclick="openDocument(${id})"
+                    ${doc.document_path ? "" : "disabled"}>
+                    View Ownership Document
+                </button>
+
+                <button class="action-btn view-btn"
+                    onclick="openPropertyImage('${encodeURIComponent(doc.property_image || "")}')"
+                    ${doc.property_image ? "" : "disabled"}>
+                    View Property Image
+                </button>
+
+                <button class="action-btn verify-btn"
+                    onclick="updateDocumentStatus(${id}, 'Verified')"
+                    ${pending ? "" : "disabled"}>Verify</button>
+
+                <button class="action-btn reject-btn"
+                    onclick="updateDocumentStatus(${id}, 'Rejected')"
+                    ${pending ? "" : "disabled"}>Reject</button>
+
+                <button class="action-btn delete-btn"
+                    onclick="deleteDocument(${id})">Delete</button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+
+async function openDocument(id) {
+    const token = getAdminToken();
+    if (!token) return;
+
+    const newTab = window.open("", "_blank");
+    if (!newTab) {
+        alert("Please allow pop-ups for this website.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/admin/property-documents/${id}/file`,
+            { headers: { "Authorization": "Bearer " + token } }
+        );
+
+        if (!response.ok) {
+            let result = {};
+            try { result = await response.json(); } catch (e) {}
+            throw new Error(result.message || "Unable to open document.");
+        }
+
+        const blob = await response.blob();
+        const fileURL = URL.createObjectURL(blob);
+        newTab.location.href = fileURL;
+
+        setTimeout(() => URL.revokeObjectURL(fileURL), 60000);
+
+    } catch (error) {
+        newTab.close();
+        alert(error.message);
+    }
+}
+
+function openPropertyImage(encodedPath) {
+    if (!encodedPath) {
+        alert("Property image not available.");
+        return;
+    }
+
+    window.open(decodeURIComponent(encodedPath), "_blank");
+}
+
+async function updateDocumentStatus(id, newStatus) {
+    const token = getAdminToken();
+    if (!token) return;
+
+    let rejectionReason = null;
+
+    if (newStatus === "Rejected") {
+        rejectionReason = prompt("Enter the reason for rejecting this ownership document:");
+
+        if (rejectionReason === null) return;
+
+        if (!rejectionReason.trim()) {
+            alert("Rejection reason is required.");
+            return;
+        }
+    }
+
+    if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} this document?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/property-documents/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                verification_status: newStatus,
+                rejection_reason: rejectionReason
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to update document.");
+        }
+
+        showMessage("documentMessage", "Ownership document status updated successfully.");
+        await loadDocuments();
+
+    } catch (error) {
+        showMessage("documentMessage", error.message, false);
+    }
+}
+
+async function deleteDocument(id) {
+    const token = getAdminToken();
+    if (!token) return;
+
+    if (!confirm("Are you sure you want to permanently delete this document?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`/api/property-documents/${id}`, {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to delete document.");
+        }
+
+        showMessage("documentMessage", "Document deleted successfully.");
+        await loadDocuments();
+
+    } catch (error) {
+        showMessage("documentMessage", error.message, false);
+    }
+}
+
+/* ================================
+   FLOOR PLAN AND SITE PLAN
+================================ */
+
+async function loadPlans() {
+    const token = getAdminToken();
+    if (!token) return;
+
+    planTable.innerHTML =
+        `<tr><td colspan="8" class="empty-message">Loading property plans...</td></tr>`;
+
+    try {
+        const response = await fetch("/api/admin/property-plans", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const responseText = await response.text();
+
+let data;
+
+try {
+    data = JSON.parse(responseText);
+} catch (error) {
+    console.error("API returned HTML instead of JSON.");
+    console.error("HTTP status:", response.status);
+    console.error("Response:", responseText.substring(0, 500));
+
+    throw new Error(
+        "API route is missing or incorrect. Check the browser Console."
+    );
+}
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load property plans.");
+        }
+
+        plans = Array.isArray(data.plans) ? data.plans : [];
+
+        updatePlanCounts();
+        displayPlans();
+
+    } catch (error) {
+        console.error("Plan loading error:", error);
+
+        plans = [];
+        updatePlanCounts();
+
+        planTable.innerHTML =
+            `<tr><td colspan="8" class="empty-message">Could not load property plans. Check the server API.</td></tr>`;
+
+        showMessage("planMessage", error.message, false);
+    }
+}
+
+function getPlanRows() {
+    const rows = [];
+
+    plans.forEach(plan => {
+        if (plan.floor_plan_path) {
+            rows.push({
+                ...plan,
+                planType: "floor",
+                planName: "Floor Plan",
+                planStatus: plan.floor_plan_status || "Pending",
+                rejectionReason: plan.floor_plan_rejection_reason || ""
+            });
+        }
+
+        if (plan.site_plan_path) {
+            rows.push({
+                ...plan,
+                planType: "site",
+                planName: "Site Plan",
+                planStatus: plan.site_plan_status || "Pending",
+                rejectionReason: plan.site_plan_rejection_reason || ""
+            });
+        }
+    });
+
+    return rows;
+}
+
+function updatePlanCounts() {
+    const rows = getPlanRows();
+
+    document.getElementById("totalPlans").textContent = rows.length;
+
+    document.getElementById("pendingPlans").textContent =
+        rows.filter(p => p.planStatus.toLowerCase() === "pending").length;
+
+    document.getElementById("verifiedPlans").textContent =
+        rows.filter(p => p.planStatus.toLowerCase() === "verified").length;
+
+    document.getElementById("rejectedPlans").textContent =
+        rows.filter(p => p.planStatus.toLowerCase() === "rejected").length;
+}
+
+function displayPlans() {
+    const rows = getPlanRows();
+
+    if (!rows.length) {
+        planTable.innerHTML =
+            `<tr><td colspan="8" class="empty-message">No floor plans or site plans have been uploaded yet.</td></tr>`;
+        return;
+    }
+
+    planTable.innerHTML = rows.map(plan => {
+        const status = plan.planStatus;
+        const pending = status.toLowerCase() === "pending";
+        const propertyStatus = plan.property_verification_status || "Pending";
+
+        return `
+        <tr>
+            <td>${escapeHTML(plan.property_id)}</td>
+            <td>${escapeHTML(plan.property_title || ("Property #" + plan.property_id))}</td>
+            <td>${escapeHTML(plan.property_category || "-")}</td>
+            <td>${escapeHTML(plan.listing_purpose || "-")}</td>
+            <td>
+                <strong>${escapeHTML(plan.planName)}</strong>
+                ${plan.rejectionReason
+                    ? `<br><small style="color:#c43131">Reason: ${escapeHTML(plan.rejectionReason)}</small>`
+                    : ""}
+            </td>
+            <td>
+                <span class="status ${getStatusClass(status)}">${escapeHTML(status)}</span>
+            </td>
+            <td>${escapeHTML(propertyStatus)}</td>
+            <td>
+                <button class="action-btn view-btn"
+                    onclick="openPlan(${Number(plan.property_id)}, '${plan.planType}')">
+                    View ${escapeHTML(plan.planName)}
+                </button>
+
+                <button class="action-btn verify-btn"
+                    onclick="updatePlanStatus(${Number(plan.property_id)}, '${plan.planType}', 'Verified')"
+                    ${pending ? "" : "disabled"}>Verify</button>
+
+                <button class="action-btn reject-btn"
+                    onclick="updatePlanStatus(${Number(plan.property_id)}, '${plan.planType}', 'Rejected')"
+                    ${pending ? "" : "disabled"}>Reject</button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+
+async function openPlan(propertyId, planType) {
+    const token = getAdminToken();
+    if (!token) return;
+
+    const newTab = window.open("", "_blank");
+
+    if (!newTab) {
+        alert("Please allow pop-ups for this website.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/admin/properties/${propertyId}/plan/${planType}`,
+            { headers: { "Authorization": "Bearer " + token } }
+        );
+
+        if (!response.ok) {
+            let result = {};
+            try { result = await response.json(); } catch (e) {}
+            throw new Error(result.message || "Unable to open property plan.");
+        }
+
+        const blob = await response.blob();
+        const fileURL = URL.createObjectURL(blob);
+        newTab.location.href = fileURL;
+
+        setTimeout(() => URL.revokeObjectURL(fileURL), 60000);
+
+    } catch (error) {
+        newTab.close();
+        alert(error.message);
+        console.error(error);
+    }
+}
+
+async function updatePlanStatus(propertyId, planType, newStatus) {
+    const token = getAdminToken();
+    if (!token) return;
+
+    let rejectionReason = null;
+
+    const planName = planType === "floor" ? "Floor Plan" : "Site Plan";
+
+    if (newStatus === "Rejected") {
+        rejectionReason = prompt(`Enter the reason for rejecting this ${planName}:`);
+
+        if (rejectionReason === null) return;
+
+        if (!rejectionReason.trim()) {
+            alert("Rejection reason is required.");
+            return;
+        }
+    }
+
+    if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} this ${planName}?`)) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/admin/properties/${propertyId}/plan/${planType}/status`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    verification_status: newStatus,
+                    rejection_reason: rejectionReason
+                })
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to update plan status.");
+        }
+
+        showMessage(
+            "planMessage",
+            result.message || `${planName} status updated successfully.`
+        );
+
+        await loadPlans();
+
+    } catch (error) {
+        console.error("Plan update error:", error);
+        showMessage("planMessage", error.message, false);
+    }
+}
+
+/* ================================
+   INITIAL PAGE LOAD
+================================ */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadDocuments();
+    loadPlans();
+});
+</script>
+
+</body>
+</html>

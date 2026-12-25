@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1360" viewBox="0 0 1920 1360">
+<defs>
+  <style>
+    .panel-title { font-family: 'Georgia', 'Times New Roman', serif; font-size: 23px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .box-title { font-family: 'Georgia', 'Times New Roman', serif; font-size: 21px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+    .box-sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 700; fill: #111111; text-anchor: middle; dominant-baseline: central; }
+    .proc-pill { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+    .flow-txt { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+  </style>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#111111"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1920" height="1360" fill="#FFFFFF"/>
+<rect x="20" y="20" width="930" height="775" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+<rect x="265" y="34" width="440" height="44" rx="5" fill="#123052"/>
+<text x="485" y="56" class="panel-title">DFD Level 0 – Context Diagram</text>
+<rect x="47.5" y="301" width="165" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="130" y="333" class="box-title" style="font-size:20px;">Users</text>
+<text x="130" y="355" class="box-title" style="font-size:15.5px;">(Buyer / Seller</text>
+<text x="130" y="377" class="box-title" style="font-size:15.5px;">/ Broker)</text>
+<rect x="775" y="314" width="140" height="82" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="845" y="355" class="box-title" style="font-size:20px;">Admin</text>
+<circle cx="488" cy="355" r="115" fill="#FFFFFF" stroke="#111111" stroke-width="2.4"/>
+<text x="488" y="315" class="box-title" style="font-size:24px;">EstateInvest</text>
+<text x="488" y="348" class="box-sub">Real Estate Listing,</text>
+<text x="488" y="370" class="box-sub">Loan &amp; Financial</text>
+<text x="488" y="392" class="box-sub">Settlement Web App</text>
+<path d="M 413 628 L 413 702 A 75 16 0 0 0 563 702 L 563 628 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<ellipse cx="488" cy="628" rx="75" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="488" y="661" class="box-title" style="font-size:19px;">MySQL</text>
+<text x="488" y="683" class="box-title" style="font-size:19px;">Database</text>
+<path d="M 213 324 L 375 324" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="215.6" y="224.5" width="156.8" height="63" fill="#FFFFFF"/>
+<text x="294" y="238" class="flow-txt">Register / Login,</text>
+<text x="294" y="256" class="flow-txt">Property, Loan &amp;</text>
+<text x="294" y="274" class="flow-txt">Enquiry Requests</text>
+<path d="M 375 386 L 213 386" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="211.39999999999998" y="416.5" width="165.20000000000002" height="63" fill="#FFFFFF"/>
+<text x="294" y="430" class="flow-txt">Verified Listings,</text>
+<text x="294" y="448" class="flow-txt">Loan Status &amp;</text>
+<text x="294" y="466" class="flow-txt">Payout Notices</text>
+<path d="M 774 324 L 602 324" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="603.2" y="224.5" width="173.6" height="63" fill="#FFFFFF"/>
+<text x="690" y="238" class="flow-txt">Verify KYC / Deeds,</text>
+<text x="690" y="256" class="flow-txt">Approve Loans &amp;</text>
+<text x="690" y="274" class="flow-txt">Settlements</text>
+<path d="M 602 386 L 774 386" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="599" y="416.5" width="182" height="63" fill="#FFFFFF"/>
+<text x="690" y="430" class="flow-txt">Verification Queues,</text>
+<text x="690" y="448" class="flow-txt">Reports &amp;</text>
+<text x="690" y="466" class="flow-txt">Analytics Data</text>
+<path d="M 456 469 L 456 610" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="382" y="520" width="56" height="44" fill="#FFFFFF"/>
+<text x="410" y="533" class="flow-txt">Store</text>
+<text x="410" y="551" class="flow-txt">Data</text>
+<path d="M 520 610 L 520 469" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="527.4" y="520" width="81.2" height="44" fill="#FFFFFF"/>
+<text x="568" y="533" class="flow-txt">Retrieve</text>
+<text x="568" y="551" class="flow-txt">Data</text>
+<rect x="970" y="20" width="930" height="775" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+<rect x="1225" y="34" width="420" height="44" rx="5" fill="#123052"/>
+<text x="1435" y="56" class="panel-title">DFD Level 1 – Main System</text>
+<rect x="996" y="279" width="138" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1065" y="303" class="box-title" style="font-size:20px;">Users</text>
+<text x="1065" y="325" class="box-title" style="font-size:15.5px;">(Buyer/Seller</text>
+<text x="1065" y="347" class="box-title" style="font-size:15.5px;">/Broker)</text>
+<rect x="996" y="661" width="138" height="68" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1065" y="695" class="box-title" style="font-size:20px;">Admin</text>
+<path d="M 1712.5 376 L 1712.5 474 A 72.5 16 0 0 0 1857.5 474 L 1857.5 376 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<ellipse cx="1785" cy="376" rx="72.5" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1785" y="421" class="box-title" style="font-size:19px;">MySQL</text>
+<text x="1785" y="443" class="box-title" style="font-size:19px;">Database</text>
+<rect x="1217.5" y="108" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="135" class="proc-pill">1.0 User Registration &amp; Login</text>
+<line x1="1602.5" y1="135" x2="1650" y2="135" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="135" x2="1217.5" y2="135" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="188" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="215" class="proc-pill">2.0 Property Listing &amp; Media Upload</text>
+<line x1="1602.5" y1="215" x2="1650" y2="215" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="215" x2="1217.5" y2="215" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="268" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="295" class="proc-pill">3.0 Document &amp; Broker KYC Verification</text>
+<line x1="1602.5" y1="295" x2="1650" y2="295" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="295" x2="1217.5" y2="295" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="348" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="375" class="proc-pill">4.0 Property Search &amp; Enquiry Routing</text>
+<line x1="1602.5" y1="375" x2="1650" y2="375" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="375" x2="1217.5" y2="375" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="428" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="455" class="proc-pill">5.0 CIBIL Check &amp; Loan Application</text>
+<line x1="1602.5" y1="455" x2="1650" y2="455" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="455" x2="1217.5" y2="455" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="508" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="535" class="proc-pill">6.0 Payments &amp; Commission Engine</text>
+<line x1="1602.5" y1="535" x2="1650" y2="535" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="535" x2="1217.5" y2="535" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="588" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="615" class="proc-pill">7.0 Financial Settlement &amp; Payouts</text>
+<line x1="1602.5" y1="615" x2="1650" y2="615" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1166" y1="615" x2="1217.5" y2="615" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<rect x="1217.5" y="668" width="385" height="54" rx="27" fill="#FFFFFF" stroke="#111111" stroke-width="2.1"/>
+<text x="1410" y="695" class="proc-pill">8.0 Admin Dashboard &amp; Reports</text>
+<line x1="1602.5" y1="695" x2="1650" y2="695" stroke="#111111" stroke-width="1.9" marker-end="url(#arr)"/>
+<line x1="1134" y1="325" x2="1166" y2="325" stroke="#111111" stroke-width="2"/>
+<line x1="1166" y1="135" x2="1166" y2="615" stroke="#111111" stroke-width="2"/>
+<line x1="1134" y1="695" x2="1217" y2="695" stroke="#111111" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M 1134 676 L 1192 676 L 1192 306 L 1217 306" fill="none" stroke="#111111" stroke-width="1.7" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+<line x1="1650" y1="135" x2="1650" y2="695" stroke="#111111" stroke-width="2"/>
+<line x1="1650" y1="425" x2="1712" y2="425" stroke="#111111" stroke-width="2.1" marker-end="url(#arr)"/>
+<rect x="20" y="815" width="1880" height="525" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+<rect x="410" y="829" width="1100" height="44" rx="5" fill="#123052"/>
+<text x="960" y="851" class="panel-title">DFD Level 2 – Detailed Process (Example: Property Verification &amp; Financial Settlement)</text>
+<rect x="57.5" y="977" width="175" height="86" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="145" y="1009" class="box-title" style="font-size:20px;">Seller /</text>
+<text x="145" y="1031" class="box-title" style="font-size:15.5px;">Buyer / Admin</text>
+<rect x="1622.5" y="974" width="245" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1745" y="1009" class="box-title" style="font-size:20px;">Verified Marketplace</text>
+<text x="1745" y="1031" class="box-title" style="font-size:15.5px;">&amp; Settlement Payout</text>
+<rect x="460" y="900" width="990" height="240" rx="16" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="8,6"/>
+<circle cx="605" cy="1020" r="88" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="605" y="992" class="proc-pill" style="font-size:18px;">2.1</text>
+<text x="605" y="1018" class="proc-pill" style="font-size:16px;">Submit Listing,</text>
+<text x="605" y="1042" class="proc-pill" style="font-size:16px;">Docs &amp; Payment</text>
+<circle cx="955" cy="1020" r="88" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="955" y="992" class="proc-pill" style="font-size:18px;">3.1</text>
+<text x="955" y="1018" class="proc-pill" style="font-size:16px;">Verify Deeds,</text>
+<text x="955" y="1042" class="proc-pill" style="font-size:16px;">KYC &amp; Full Pay</text>
+<circle cx="1305" cy="1020" r="88" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1305" y="992" class="proc-pill" style="font-size:18px;">7.1</text>
+<text x="1305" y="1018" class="proc-pill" style="font-size:16px;">Compute Share</text>
+<text x="1305" y="1042" class="proc-pill" style="font-size:16px;">&amp; Settlement</text>
+<path d="M 872.5 1222 L 872.5 1288 A 82.5 16 0 0 0 1037.5 1288 L 1037.5 1222 Z" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<ellipse cx="955" cy="1222" rx="82.5" ry="16" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="955" y="1251" class="box-title" style="font-size:19px;">MySQL</text>
+<text x="955" y="1273" class="box-title" style="font-size:19px;">Database</text>
+<path d="M 233 1020 L 517 1020" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="267.4" y="962" width="165.20000000000002" height="44" fill="#FFFFFF"/>
+<text x="350" y="975" class="flow-txt">Listing, Deeds,</text>
+<text x="350" y="993" class="flow-txt">KYC &amp; Payment Info</text>
+<path d="M 693 1020 L 867 1020" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="735.2" y="962" width="89.60000000000001" height="44" fill="#FFFFFF"/>
+<text x="780" y="975" class="flow-txt">Validated</text>
+<text x="780" y="993" class="flow-txt">Payload</text>
+<path d="M 1043 1020 L 1217 1020" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="1089.4" y="962" width="81.2" height="44" fill="#FFFFFF"/>
+<text x="1130" y="975" class="flow-txt">Verified</text>
+<text x="1130" y="993" class="flow-txt">Records</text>
+<path d="M 1393 1020 L 1622 1020" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="1473.4" y="962" width="123.2" height="44" fill="#FFFFFF"/>
+<text x="1535" y="975" class="flow-txt">Commission &amp;</text>
+<text x="1535" y="993" class="flow-txt">Payout Status</text>
+<path d="M 924 1108 L 924 1205" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="772.2" y="1146" width="131.60000000000002" height="44" fill="#FFFFFF"/>
+<text x="838" y="1159" class="flow-txt">Store Verified</text>
+<text x="838" y="1177" class="flow-txt">Data</text>
+<path d="M 986 1205 L 986 1108" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="1006.2" y="1146" width="131.60000000000002" height="44" fill="#FFFFFF"/>
+<text x="1072" y="1159" class="flow-txt">Fetch Property</text>
+<text x="1072" y="1177" class="flow-txt">&amp; Loan Data</text>
+<path d="M 872 1265 L 145 1265 L 145 1063" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#arr)"/>
+<rect x="333.4" y="1252.5" width="333.2" height="25" fill="#FFFFFF"/>
+<text x="500" y="1265" class="flow-txt">Verification &amp; Settlement Confirmation</text>
+</svg>

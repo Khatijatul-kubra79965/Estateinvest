@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EstateInvest | Sellers</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="seller-new-page">
+
+    <!-- NAVIGATION -->
+
+    <nav class="seller-nav">
+
+        <div class="seller-brand">
+            🏠 EstateInvest
+        </div>
+
+        <button
+            class="seller-back"
+            onclick="window.location.href='Admin.html'">
+
+            ← Dashboard
+
+        </button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="seller-hero">
+
+        <div>
+
+            <span class="seller-badge">
+                ADMIN MANAGEMENT
+            </span>
+
+            <h1>Seller Management</h1>
+
+            <p>
+                Register sellers and manage their property information.
+            </p>
+
+        </div>
+
+        <div class="seller-hero-icon">
+            🏡
+        </div>
+
+    </section>
+
+
+    <main class="seller-new-main">
+
+
+        <!-- ADD SELLER -->
+
+        <section class="seller-add-card">
+
+            <div class="seller-section-title">
+
+                <div>
+
+                    <span>SELLER REGISTRATION</span>
+
+                    <h2>Add New Seller</h2>
+
+                </div>
+
+                <div class="seller-round-icon">
+                    +
+                </div>
+
+            </div>
+
+
+            <form id="sellerForm" class="seller-new-form">
+
+                <div>
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="sellerName"
+                        placeholder="Enter seller name"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="sellerEmail"
+                        placeholder="Enter email address"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label>Contact Number</label>
+
+                    <input
+                        type="tel"
+                        id="sellerPhone"
+                        placeholder="Enter contact number"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label>Property Details</label>
+
+                    <input
+                        type="text"
+                        id="property"
+                        placeholder="Example: 2 BHK Apartment"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="seller-add-button">
+
+                    + Add Seller
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- SELLER DIRECTORY -->
+
+        <section class="seller-list-card">
+
+            <div class="seller-list-header">
+
+                <div>
+
+                    <span>REGISTERED SELLERS</span>
+
+                    <h2>Seller Directory</h2>
+
+                </div>
+
+
+                <input
+                    type="text"
+                    id="sellerSearch"
+                    class="seller-search"
+                    placeholder="🔍 Search by ID, seller name, email...">
+
+            </div>
+
+
+
+            <div class="seller-table-container">
+
+                <table class="seller-new-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Seller ID</th>
+
+                            <th>Seller</th>
+
+                            <th>Email</th>
+
+                            <th>Contact</th>
+
+                            <th>Property</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="sellerList">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading sellers...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- EXISTING JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

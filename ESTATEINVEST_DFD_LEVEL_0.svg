@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1540" viewBox="0 0 2400 1540">
+<defs>
+  <style>
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 32px; font-weight: 800; fill: #0F2942; letter-spacing: 0.8px; }
+    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 500; fill: #4A6075; }
+    .ext-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 19px; font-weight: 800; fill: #0F2942; text-anchor: middle; dominant-baseline: central; }
+    .proc-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .proc-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 17px; font-weight: 700; fill: #12263A; text-anchor: middle; dominant-baseline: central; }
+    .ds-id { font-family: 'Segoe UI', Arial, sans-serif; font-size: 16px; font-weight: 800; fill: #0F2942; text-anchor: middle; dominant-baseline: central; }
+    .ds-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #16324F; dominant-baseline: central; }
+    .flow-label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #122D4A; text-anchor: middle; dominant-baseline: central; }
+    .zone-title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #1A4E8A; }
+    .caption { font-family: 'Georgia', 'Times New Roman', serif; font-size: 21px; font-style: italic; font-weight: 700; fill: #12263A; text-anchor: middle; }
+    .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #1E354D; dominant-baseline: central; }
+  </style>
+  <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F2942" flood-opacity="0.14"/>
+  </filter>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#183B5B"/>
+  </marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0B6B7C"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="2400" height="1540" fill="#FFFFFF"/>
+<rect x="24" y="20" width="2352" height="1500" rx="12" fill="none" stroke="#183B5B" stroke-width="2.8"/>
+<rect x="34" y="30" width="2332" height="1480" rx="8" fill="none" stroke="#8FB0CE" stroke-width="1.2"/>
+<text x="1200" y="72" text-anchor="middle" class="title">ESTATEINVEST — CONTEXT FLOW DIAGRAM (DFD LEVEL 0)</text>
+<text x="1200" y="102" text-anchor="middle" class="subtitle">System Boundary &amp; External Actor Interactions (Node.js + Express.js + MySQL)</text>
+<rect x="990" y="650" width="420" height="180" rx="14" fill="#FFF9E6" stroke="#8C6200" stroke-width="2.5" filter="url(#shadow)"/>
+<path d="M 990 680 L 990 664 Q 990 650 1004 650 L 1396 650 Q 1410 650 1410 664 L 1410 680 Z" fill="#123B63"/>
+<text x="1200" y="665" class="proc-id">PROCESS 0.0</text>
+<text x="1200" y="744" class="proc-text">EstateInvest Real Estate</text>
+<text x="1200" y="766" class="proc-text">&amp; Settlement Management System</text>
+<rect x="1070" y="192" width="260" height="76" rx="4" fill="#FFE6D4" stroke="#9C4200" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="1075" y="197" width="250" height="66" rx="2" fill="none" stroke="#9C4200" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="1200" y="230" class="ext-text">BUYER</text>
+<rect x="145" y="702" width="250" height="76" rx="4" fill="#D9F5EA" stroke="#0F6B4E" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="150" y="707" width="240" height="66" rx="2" fill="none" stroke="#0F6B4E" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="270" y="740" class="ext-text">SELLER</text>
+<rect x="2005" y="702" width="250" height="76" rx="4" fill="#D8F3F7" stroke="#006978" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="2010" y="707" width="240" height="66" rx="2" fill="none" stroke="#006978" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="2130" y="740" class="ext-text">BROKER</text>
+<rect x="1055" y="1222" width="290" height="76" rx="4" fill="#E3E9F7" stroke="#233D8B" stroke-width="2.6" filter="url(#shadow)"/>
+<rect x="1060" y="1227" width="280" height="66" rx="2" fill="none" stroke="#233D8B" stroke-width="0.9" stroke-opacity="0.45"/>
+<text x="1200" y="1260" class="ext-text">ADMINISTRATOR</text>
+<path d="M 1115 268 L 1115 650" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="741.4" y="432" width="337.2" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="910" y="446.5" class="flow-label">Auth Credentials, Search Filters,</text>
+<text x="910" y="463.5" class="flow-label">Enquiries, CIBIL &amp; Loan Requests, Payments</text>
+<path d="M 1285 650 L 1285 268" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1315" y="432" width="360" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1495" y="446.5" class="flow-label">JWT Token, Verified Listings,</text>
+<text x="1495" y="463.5" class="flow-label">Enquiry Updates, CIBIL Score, Loan &amp; Receipts</text>
+<path d="M 395 712 L 990 712" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="559.4" y="627" width="261.2" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="690" y="641.5" class="flow-label">Registration, Property Details,</text>
+<text x="690" y="658.5" class="flow-label">Images, Floor/Site Plans &amp; Deeds</text>
+<path d="M 990 768 L 395 768" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="525.2" y="812" width="329.59999999999997" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="690" y="826.5" class="flow-label">JWT Token, Verification Status,</text>
+<text x="690" y="843.5" class="flow-label">Listing Visibility &amp; Seller Payout Notice</text>
+<path d="M 2005 712 L 1410 712" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1571.8" y="627" width="276.4" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1710" y="641.5" class="flow-label">Registration, RERA / PAN / Aadhaar</text>
+<text x="1710" y="658.5" class="flow-label">KYC Documents &amp; Enquiry Updates</text>
+<path d="M 1410 768 L 2005 768" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1556.6" y="812" width="306.8" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1710" y="826.5" class="flow-label">JWT Token, KYC Approval Status,</text>
+<text x="1710" y="843.5" class="flow-label">Assigned Enquiries &amp; Broker Commission</text>
+<path d="M 1115 1222 L 1115 830" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="735.2" y="1002" width="329.59999999999997" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="900" y="1016.5" class="flow-label">Admin Login, Property/KYC Approvals,</text>
+<text x="900" y="1033.5" class="flow-label">Loan/Payment Status &amp; Settlement Triggers</text>
+<path d="M 1285 830 L 1285 1222" fill="none" stroke="#183B5B" stroke-width="2.3"  marker-end="url(#arrow)"/>
+<rect x="1335.2" y="1002" width="329.59999999999997" height="46" rx="6" fill="#FFFFFF" fill-opacity="0.95" stroke="#D5E2EE" stroke-width="1"/>
+<text x="1500" y="1016.5" class="flow-label">Verification Queues, CIBIL &amp; Loan Audits,</text>
+<text x="1500" y="1033.5" class="flow-label">Commission Breakdown &amp; Analytics Reports</text>
+<rect x="1520" y="1424" width="780" height="52" rx="8" fill="#F6F9FC" stroke="#B6CBE0" stroke-width="1.4"/>
+<rect x="1540" y="1436" width="46" height="28" rx="3" fill="#DCEBFA" stroke="#1A4E8A" stroke-width="2"/>
+<text x="1596" y="1450" class="legend-text">External Entity</text>
+<rect x="1735" y="1436" width="48" height="28" rx="8" fill="#F4F9FF" stroke="#123B63" stroke-width="2"/>
+<text x="1793" y="1450" class="legend-text">Process</text>
+<line x1="1880" y1="1450" x2="1928" y2="1450" stroke="#183B5B" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="1938" y="1450" class="legend-text">Data Flow</text>
+<text x="740" y="1456" class="caption">Figure 6.4(a): Context Flow Diagram (DFD Level 0) of EstateInvest</text>
+</svg>

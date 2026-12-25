@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateInvest | Broker Verification</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+       
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f5f2e9;
+    color: #263c32;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* PAGE HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 30px;
+    background: #263c32;
+    color: white;
+    border-radius: 12px;
+    border: 1px solid #d8bd79;
+    box-shadow: 0 5px 16px rgba(0,0,0,0.10);
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    color: #e5c77b;
+}
+
+.header p {
+    margin: 0;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* BACK BUTTON */
+.back-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #315a45;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #d8bd79;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #1b3026;
+}
+
+/* INFORMATION SECTION */
+.info {
+    background: #fffefa;
+    padding: 20px;
+    border: 1px solid #e5dcc8;
+    border-left: 5px solid #c5a65a;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
+
+/* MESSAGE */
+#message {
+    margin: 18px 0;
+    font-weight: bold;
+    color: #315a45;
+}
+
+/* TABLE SECTION */
+.table-wrapper {
+    overflow-x: auto;
+    background: #fffefa;
+    border: 1px solid #e5dcc8;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+th, td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e9e4d8;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #263c32;
+    color: #e5c77b;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+td {
+    color: #35483d;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background: #f5f2e9;
+}
+
+/* DOCUMENT STATUS */
+.status {
+    display: inline-block;
+    font-weight: bold;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.pending {
+    color: #946414;
+    background: #fff2d5;
+}
+
+.verified {
+    color: #21643d;
+    background: #e0f2e5;
+}
+
+.rejected {
+    color: #a52a2a;
+    background: #fde5e3;
+}
+
+/* GENERAL BUTTON */
+button {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 3px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+/* VIEW DOCUMENT */
+button:not(.approve):not(.reject) {
+    background: #e8e4d9;
+    color: #263c32;
+    border: 1px solid #d6cdbb;
+}
+
+button:not(.approve):not(.reject):hover {
+    background: #d8d1c1;
+}
+
+/* APPROVE BUTTON */
+.approve {
+    background: #286044;
+    color: white;
+}
+
+.approve:hover {
+    background: #19442e;
+}
+
+/* REJECT BUTTON */
+.reject {
+    background: #c0392b;
+    color: white;
+}
+
+.reject:hover {
+    background: #922b21;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 22px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .back-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .info {
+        padding: 15px;
+    }
+
+    .table-wrapper {
+        padding: 8px;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Broker Document Verification</h1>
+            <p>Review and verify broker-submitted documents.</p>
+        </div>
+
+        <a href="Admin.html" class="back-btn">Back to Admin</a>
+    </div>
+
+    <div class="info">
+        <strong>Note:</strong> This page is only for broker identity
+        and business document verification. Property verification
+        is managed separately.
+    </div>
+
+    <p id="message">Loading broker documents...</p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Broker Name</th>
+<th>Email</th>
+<th>Company</th>
+<th>Document Type</th>
+<th>Uploaded Date</th>
+<th>Status / Reason</th>
+<th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="brokerVerificationList">
+                <tr>
+                    <td colspan="7">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<script>
+    const message = document.getElementById("message");
+    const list = document.getElementById("brokerVerificationList");
+
+    const adminToken = localStorage.getItem("adminToken");
+
+    async function loadBrokerDocuments() {
+        try {
+            if (!adminToken) {
+                throw new Error("Please log in as Admin again.");
+            }
+
+            const response = await fetch("/api/admin/broker-documents", {
+                headers: {
+                    "Authorization": "Bearer " + adminToken
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load documents");
+            }
+
+            list.innerHTML = "";
+
+            if (!data.documents || data.documents.length === 0) {
+                list.innerHTML = `
+                    <tr><td colspan="7">No broker documents uploaded yet.</td></tr>
+                `;
+                message.textContent = "No documents available.";
+                return;
+            }
+
+            data.documents.forEach(doc => {
+                const row = document.createElement("tr");
+
+                [
+                    doc.broker_name,
+                    doc.email,
+                    doc.company,
+                    doc.document_type,
+                    doc.uploaded_at
+                        ? new Date(doc.uploaded_at).toLocaleDateString()
+                        : "—"
+                ].forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value || "—";
+                    row.appendChild(cell);
+                });
+
+                const statusCell = document.createElement("td");
+                const status = doc.verification_status || "Pending";
+
+                const statusSpan = document.createElement("span");
+                statusSpan.className = "status " + status.toLowerCase();
+                statusSpan.textContent = status;
+                statusCell.appendChild(statusSpan);
+
+                if (doc.rejection_reason) {
+                    const reason = document.createElement("p");
+                    reason.textContent = "Reason: " + doc.rejection_reason;
+                    statusCell.appendChild(reason);
+                }
+
+                row.appendChild(statusCell);
+
+                const actionCell = document.createElement("td");
+
+                const viewButton = document.createElement("button");
+                viewButton.textContent = "View Document";
+                viewButton.onclick = () => viewDocument(doc.document_id);
+                actionCell.appendChild(viewButton);
+
+                if (status === "Pending") {
+                    const approveButton = document.createElement("button");
+                    approveButton.className = "approve";
+                    approveButton.textContent = "Approve";
+                    approveButton.onclick = () =>
+                        updateDocumentStatus(doc.document_id, "Verified");
+
+                    const rejectButton = document.createElement("button");
+                    rejectButton.className = "reject";
+                    rejectButton.textContent = "Reject";
+                    rejectButton.onclick = () =>
+                        updateDocumentStatus(doc.document_id, "Rejected");
+
+                    actionCell.append(approveButton, rejectButton);
+                }
+
+                row.appendChild(actionCell);
+                list.appendChild(row);
+            });
+
+            message.textContent = "Broker documents loaded successfully.";
+
+        } catch (error) {
+            message.textContent = error.message;
+            list.innerHTML = `
+                <tr><td colspan="7">Unable to load broker documents.</td></tr>
+            `;
+        }
+    }
+
+    async function viewDocument(documentId) {
+        const newWindow = window.open("", "_blank");
+
+        if (!newWindow) {
+            alert("Please allow pop-ups to view documents.");
+            return;
+        }
+
+        try {
+            newWindow.document.write("Loading document...");
+
+            const response = await fetch(
+                `/api/admin/broker-documents/${documentId}/file`,
+                {
+                    headers: {
+                        "Authorization": "Bearer " + adminToken
+                    }
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to open this document.");
+            }
+
+            const blob = await response.blob();
+            const fileURL = URL.createObjectURL(blob);
+            newWindow.location.href = fileURL;
+
+        } catch (error) {
+            newWindow.close();
+            alert(error.message);
+        }
+    }
+
+    async function updateDocumentStatus(documentId, status) {
+        let rejectionReason = "";
+
+        if (status === "Rejected") {
+            rejectionReason = prompt("Enter the reason for rejection:");
+
+            if (rejectionReason === null) return;
+
+            if (!rejectionReason.trim()) {
+                alert("Rejection reason is required.");
+                return;
+            }
+        }
+
+        try {
+            const response = await fetch(
+                `/api/admin/broker-documents/${documentId}/status`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + adminToken
+                    },
+                    body: JSON.stringify({
+                        status: status,
+                        rejection_reason: rejectionReason
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to update status");
+            }
+
+            alert(data.message);
+            loadBrokerDocuments();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    loadBrokerDocuments();
+</script>
+
+</body>
+</html>

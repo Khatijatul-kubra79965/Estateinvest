@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Property Details</title>
+
+<style>
+:root {
+    --forest: #243d32;
+    --forest2: #365846;
+    --gold: #b99a64;
+    --cream: #f5f2eb;
+    --ink: #292d28;
+    --muted: #747b74;
+    --white: #ffffff;
+    --border: #e8e7e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+header {
+    background: var(--forest);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+header a:hover {
+    color: var(--gold);
+}
+
+.page {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--forest);
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.property-container {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.property-banner {
+    min-height: 190px;
+    background: linear-gradient(120deg, #243d32, #52725d);
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.property-banner small {
+    color: #e2cfaa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.property-banner h1 {
+    font-size: 34px;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.property-banner p {
+    color: #e9eee9;
+}
+
+.property-content {
+    padding: 32px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.price-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.price {
+    color: var(--forest);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.status {
+    padding: 8px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #e7f3e9;
+    color: #26733a;
+}
+
+.status.sold {
+    background: #fbe8e8;
+    color: #a83232;
+}
+
+.status.pending {
+    background: #fff3d9;
+    color: #956500;
+}
+
+.section-title {
+    color: var(--forest);
+    font-size: 20px;
+    margin: 28px 0 18px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.detail-item {
+    padding: 17px;
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.detail-item small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 5px;
+}
+
+.detail-item strong {
+    color: var(--forest);
+    overflow-wrap: anywhere;
+}
+
+.map-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #faf9f6;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.map-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--forest);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.map-link:hover {
+    color: var(--gold);
+}
+
+.action-area {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: var(--forest);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--forest2);
+}
+
+.btn-secondary {
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    background: white;
+}
+
+.btn-secondary:hover {
+    background: var(--cream);
+}
+
+.message {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+}
+
+.message.error {
+    display: block;
+    color: #a83232;
+    background: #fbe8e8;
+}
+
+.message.success {
+    display: block;
+    color: #26733a;
+    background: #e7f3e9;
+}
+
+.loading {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+}
+
+footer {
+    background: var(--forest);
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 55px;
+    font-size: 13px;
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 16px 5%;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header a {
+        margin: 0 12px 0 0;
+    }
+
+    .property-banner {
+        padding: 30px 22px;
+    }
+
+    .property-banner h1 {
+        font-size: 26px;
+    }
+
+    .property-content {
+        padding: 22px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .price {
+        font-size: 25px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ESTATE<span>INVEST</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html?role=buyer">Buyer Login</a>
+        <a href="admin-login.html">Admin</a>
+    </nav>
+</header>
+
+<main class="page">
+
+    <a href="index.html" class="back-link">← Back to Properties</a>
+
+    <div id="loading" class="loading">
+        Loading property details...
+    </div>
+
+    <div id="propertyContainer" class="property-container" hidden>
+
+        <div class="property-banner">
+            <small id="propertyType">Property</small>
+            <h1 id="propertyTitle">Property Title</h1>
+            <p id="propertyLocation">Property Location</p>
+        </div>
+
+        <div class="property-content">
+
+            <div class="price-row">
+                <div>
+                    <div class="price-label">Property Price</div>
+                    <div class="price" id="propertyPrice">₹0</div>
+                </div>
+
+                <span id="propertyStatus" class="status">
+                    Available
+                </span>
+            </div>
+
+            <h2 class="section-title">Property Information</h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <small>Property ID</small>
+                    <strong id="propertyId">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Property Type</small>
+                    <strong id="detailType">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Location</small>
+                    <strong id="detailLocation">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Listing Date</small>
+                    <strong id="propertyDate">-</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Seller</small>
+                    <strong id="sellerName">Not assigned</strong>
+                </div>
+
+                <div class="detail-item">
+                    <small>Assigned Broker</small>
+                    <strong id="brokerName">Not assigned</strong>
+                </div>
+
+            </div>
+
+            <div id="mapSection" class="map-section" hidden>
+                <h2 class="section-title" style="margin-top:0">
+                    Property Location
+                </h2>
+
+                <p>View the property's registered map coordinates.</p>
+
+                <a id="mapLink" class="map-link"
+                   href="#" target="_blank" rel="noopener">
+                    View on Google Maps →
+                </a>
+            </div>
+
+            <div class="action-area">
+                <button id="enquireButton" class="btn btn-primary"
+                        type="button">
+                    Enquire About This Property
+                </button>
+
+                <a href="login.html?role=buyer"
+                   class="btn btn-secondary">
+                    Buyer Login
+                </a>
+            </div>
+
+            <div id="message" class="message"></div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    © 2026 EstateInvest. All Rights Reserved.
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const propertyId = params.get("id") || params.get("property_id");
+
+let selectedProperty = null;
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function formatPrice(value) {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) {
+        return "Price unavailable";
+    }
+
+    return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+    }).format(amount);
+}
+
+function showMessage(message, type) {
+    const box = document.getElementById("message");
+    box.textContent = message;
+    box.className = "message " + type;
+}
+
+async function loadPropertyDetails() {
+    const loading = document.getElementById("loading");
+
+    if (!propertyId || !/^\d+$/.test(propertyId)) {
+        loading.textContent = "Invalid property ID. Please return to the homepage.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/properties");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve properties.");
+        }
+
+        const result = await response.json();
+
+        const properties = Array.isArray(result)
+            ? result
+            : Array.isArray(result.properties)
+                ? result.properties
+                : Array.isArray(result.data)
+                    ? result.data
+                    : Array.isArray(result.results)
+                        ? result.results
+                        : [];
+
+        selectedProperty = properties.find(
+            property => Number(property.property_id) === Number(propertyId)
+        );
+
+        if (!selectedProperty) {
+            loading.textContent = "Property not found.";
+            return;
+        }
+
+        renderProperty(selectedProperty);
+
+        loading.hidden = true;
+        document.getElementById("propertyContainer").hidden = false;
+
+    } catch (error) {
+        console.error("Property details error:", error);
+        loading.textContent = "Unable to load property details. Please try again.";
+    }
+}
+
+function renderProperty(property) {
+    document.title = "EstateInvest | " + property.title;
+
+    document.getElementById("propertyTitle").textContent =
+        property.title || "Untitled Property";
+
+    document.getElementById("propertyType").textContent =
+        property.property_type || "Property";
+
+    document.getElementById("propertyLocation").textContent =
+        property.location || "Location not provided";
+
+    document.getElementById("propertyPrice").textContent =
+        formatPrice(property.price);
+
+    document.getElementById("propertyId").textContent =
+        property.property_id;
+
+    document.getElementById("detailType").textContent =
+        property.property_type || "Not provided";
+
+    document.getElementById("detailLocation").textContent =
+        property.location || "Not provided";
+
+    document.getElementById("sellerName").textContent =
+        property.seller_name || "Not assigned";
+
+    document.getElementById("brokerName").textContent =
+        property.broker_name || "Not assigned";
+
+    document.getElementById("propertyDate").textContent =
+        property.created_at
+            ? new Date(property.created_at).toLocaleDateString("en-IN")
+            : "Not available";
+
+    const status = String(property.status || "Unknown");
+    const statusElement = document.getElementById("propertyStatus");
+
+    statusElement.textContent = status;
+    statusElement.className = "status";
+
+    if (status.toLowerCase() === "sold") {
+        statusElement.classList.add("sold");
+    } else if (status.toLowerCase() !== "available") {
+        statusElement.classList.add("pending");
+    }
+
+    const latitude = Number(property.latitude);
+    const longitude = Number(property.longitude);
+
+    if (
+        property.latitude !== null &&
+        property.latitude !== "" &&
+        property.longitude !== null &&
+        property.longitude !== "" &&
+        Number.isFinite(latitude) &&
+        Number.isFinite(longitude)
+    ) {
+        const mapSection = document.getElementById("mapSection");
+        const mapLink = document.getElementById("mapLink");
+
+        mapLink.href =
+            "https://www.google.com/maps?q=" +
+            encodeURIComponent(latitude + "," + longitude);
+
+        mapSection.hidden = false;
+    }
+
+    const enquireButton = document.getElementById("enquireButton");
+
+    if (status.toLowerCase() !== "available") {
+        enquireButton.disabled = true;
+        enquireButton.textContent = "Currently Not Available";
+        enquireButton.style.opacity = "0.55";
+        enquireButton.style.cursor = "not-allowed";
+    } else {
+        enquireButton.addEventListener("click", submitEnquiry);
+    }
+}
+
+async function submitEnquiry() {
+    const token = localStorage.getItem("estateToken");
+
+    if (!token) {
+        window.location.href = "login.html?role=buyer";
+        return;
+    }
+
+    const button = document.getElementById("enquireButton");
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    try {
+        const response = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                property_id: selectedProperty.property_id
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Unable to submit enquiry.");
+        }
+
+        showMessage(
+            result.message || "Your enquiry was submitted successfully.",
+            "success"
+        );
+
+        button.textContent = "Enquiry Submitted";
+
+    } catch (error) {
+        showMessage(error.message, "error");
+        button.disabled = false;
+        button.textContent = "Enquire About This Property";
+    }
+}
+
+loadPropertyDetails();
+</script>
+
+</body>
+</html>

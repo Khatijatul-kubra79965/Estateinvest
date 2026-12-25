@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateInvest | Property Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+/* =========================================
+   ESTATEINVEST - PROPERTY MANAGEMENT
+========================================= */
+
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f5f2e9;
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    color: #263c32;
+}
+
+/* MAIN CONTAINER */
+
+.property-page {
+    max-width: 1250px;
+    margin: auto;
+    padding: 30px 25px 50px;
+}
+
+/* TOP HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding: 20px 25px;
+    background: #173e32;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+}
+
+.topbar h1 {
+    margin: 0;
+    font-size: 29px;
+    color: #f0d99a;
+}
+
+.topbar p {
+    color: #edf1e9;
+    margin-bottom: 0;
+    font-size: 15px;
+}
+
+/* HEADER BUTTON */
+
+.back-btn {
+    background: #214b3a;
+    color: white;
+    border: 1px solid #d6b66c;
+    border-radius: 7px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #d6b66c;
+    color: #173e32;
+}
+
+/* PROPERTY SECTIONS */
+
+.property-card {
+    background: #fffefa;
+    padding: 28px 30px;
+    border: 1px solid #e9e0cd;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(40,55,40,0.06);
+}
+
+.property-card h2 {
+    color: #214b3a;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+/* PROPERTY FORM */
+
+.property-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #294b3b;
+}
+
+.form-group input,
+.form-group select {
+    padding: 13px 14px;
+    border: 1px solid #d9ddcf;
+    border-radius: 7px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    background: white;
+    color: #263c32;
+    font-size: 15px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #b7954d;
+    box-shadow: 0 0 0 3px rgba(183,149,77,0.13);
+}
+
+.helper-text {
+    font-size: 12px;
+    color: #718076;
+    line-height: 1.5;
+}
+
+/* FORM BUTTONS */
+
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.primary-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 13px 24px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    background: #214b3a;
+    color: white;
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #173629;
+}
+
+.cancel-btn {
+    background: #777;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.cancel-btn:hover {
+    background: #555;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* MESSAGE */
+
+#message {
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* PROPERTY TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e9e0cd;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1050px;
+    background: #fffefa;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee9dd;
+    text-align: left;
+}
+
+th {
+    background: #214b3a;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: #46564b;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f7f4eb;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* PROPERTY STATUS */
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #e1f5e9;
+    color: #167444;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* EDIT AND DELETE BUTTONS */
+
+.edit-btn,
+.delete-btn {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    margin: 2px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: #214b3a;
+}
+
+.edit-btn:hover {
+    background: #173629;
+}
+
+.delete-btn {
+    background: #c0392b;
+}
+
+.delete-btn:hover {
+    background: #922b21;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 650px) {
+
+    .property-page {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 22px 18px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 25px;
+    }
+
+    .property-card {
+        padding: 22px 17px;
+    }
+
+    .property-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        grid-column: 1;
+    }
+
+}
+/* FIX PROPERTY MANAGEMENT HEADER COLOUR */
+.topbar {
+    background: #263c32 !important;
+    background-image: none !important;
+}
+
+.topbar h1 {
+    color: #e5c77b !important;
+}
+
+.topbar p {
+    color: #ffffff !important;
+}
+         </style>
+</head>
+
+<body>
+
+<main class="property-page">
+
+    <header class="topbar">
+        <div>
+            <h1>Property Management</h1>
+            <p>Manage properties and assign brokers to property listings.</p>
+        </div>
+
+        <button class="back-btn"
+                onclick="window.location.href='Admin.html'">
+            ← Back to Admin
+        </button>
+    </header>
+
+    <section class="property-card">
+
+        <h2 id="formTitle">Add New Property</h2>
+
+        <form id="propertyForm" class="property-form">
+
+            <input type="hidden" id="propertyId">
+
+            <div class="form-group">
+                <label for="title">Property Title *</label>
+                <input type="text" id="title"
+                       placeholder="Example: 2 BHK Apartment" required>
+            </div>
+
+            <div class="form-group">
+                <label for="property_type">Property Type *</label>
+                <select id="property_type" required>
+                    <option value="">Select property type</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Villa">Villa</option>
+                    <option value="Independent House">Independent House</option>
+                    <option value="Plot">Plot</option>
+                    <option value="Commercial">Commercial</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location *</label>
+                <input type="text" id="location"
+                       placeholder="Enter property location" required>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹) *</label>
+                <input type="number" id="price"
+                       min="1" step="0.01"
+                       placeholder="Enter property price" required>
+            </div>
+
+            <div class="form-group">
+                <label for="seller_id">Seller ID (Optional)</label>
+                <input type="number" id="seller_id"
+                       min="1" placeholder="Seller ID">
+            </div>
+
+            <div class="form-group">
+                <label for="broker_id">Assign Broker</label>
+                <select id="broker_id">
+                    <option value="">Loading brokers...</option>
+                </select>
+                <span class="helper-text">
+                    Select the broker responsible for this property.
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="buyer_id">Buyer ID (Optional)</label>
+                <input type="number" id="buyer_id"
+                       min="1" placeholder="Buyer ID">
+            </div>
+
+            <div class="form-group">
+                <label for="status">Property Status</label>
+                <select id="status">
+                    <option value="Available">Available</option>
+                    <option value="Sold">Sold</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="primary-btn" id="saveBtn">
+                    Add Property
+                </button>
+
+                <button type="button" class="cancel-btn"
+                        onclick="resetForm()">
+                    Clear Form
+                </button>
+
+            </div>
+
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+    <section class="property-card">
+
+        <h2>All Properties</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Price</th>
+                        <th>Seller</th>
+                        <th>Assigned Broker</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="propertyTable">
+                    <tr>
+                        <td colspan="9">Loading properties...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("propertyForm");
+    const table = document.getElementById("propertyTable");
+    const message = document.getElementById("message");
+    const brokerSelect = document.getElementById("broker_id");
+    const saveBtn = document.getElementById("saveBtn");
+
+    let properties = [];
+    let brokers = [];
+
+    function showMessage(text, isError = false) {
+        message.textContent = text;
+        message.style.color = isError ? "#dc3545" : "#167444";
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    function formatMoney(value) {
+        return "₹" + Number(value || 0).toLocaleString("en-IN");
+    }
+
+   async function apiRequest(url, options = {}) {
+
+    const adminToken = localStorage.getItem("adminToken");
+
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(adminToken
+                ? { "Authorization": `Bearer ${adminToken}` }
+                : {}),
+            ...(options.headers || {})
+        }
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(result.message || "Request failed.");
+    }
+
+    return result;
+}
+
+    // LOAD REGISTERED BROKERS
+
+    async function loadBrokers() {
+
+        brokerSelect.innerHTML =
+            '<option value="">Loading brokers...</option>';
+
+        try {
+
+            const result = await apiRequest("/api/brokers");
+
+            brokers = Array.isArray(result) ? result : [];
+
+            brokerSelect.innerHTML =
+                '<option value="">-- No Broker Assigned --</option>';
+
+            if (brokers.length === 0) {
+                brokerSelect.innerHTML +=
+                    '<option value="" disabled>No brokers registered</option>';
+                return;
+            }
+
+            brokers.forEach(broker => {
+
+                const option = document.createElement("option");
+
+                option.value = broker.broker_id;
+                option.textContent =
+                    `${broker.name} (ID: ${broker.broker_id})`;
+
+                brokerSelect.appendChild(option);
+
+            });
+
+        } catch (error) {
+
+            brokerSelect.innerHTML =
+                '<option value="">Unable to load brokers</option>';
+
+            showMessage("Could not load brokers: " + error.message, true);
+        }
+    }
+
+    // LOAD ALL PROPERTIES
+
+    async function loadProperties() {
+
+        table.innerHTML =
+            '<tr><td colspan="9">Loading properties...</td></tr>';
+
+        try {
+
+            const result = await apiRequest("/api/properties");
+
+            properties = Array.isArray(result) ? result : [];
+
+            renderProperties();
+
+        } catch (error) {
+
+            console.error(error);
+
+            table.innerHTML =
+                `<tr><td colspan="9">Unable to load properties: ${escapeHTML(error.message)}</td></tr>`;
+
+            showMessage(error.message, true);
+        }
+    }
+
+    // DISPLAY PROPERTIES
+
+    function renderProperties() {
+
+        table.replaceChildren();
+
+        if (properties.length === 0) {
+
+            table.innerHTML =
+                '<tr><td colspan="9">No properties found. Add your first property above.</td></tr>';
+
+            return;
+        }
+
+        properties.forEach(property => {
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${escapeHTML(property.property_id)}</td>
+                <td>${escapeHTML(property.title)}</td>
+                <td>${escapeHTML(property.property_type)}</td>
+                <td>${escapeHTML(property.location)}</td>
+                <td>${formatMoney(property.price)}</td>
+                <td>${escapeHTML(property.seller_name || property.seller_id || "Not assigned")}</td>
+                <td>${escapeHTML(property.broker_name || "Not assigned")}</td>
+                <td>
+                    <span class="status">
+                        ${escapeHTML(property.status || "Available")}
+                    </span>
+                </td>
+                <td>
+                    <button class="edit-btn" type="button"
+                        data-edit="${Number(property.property_id)}">
+                        Edit / Assign
+                    </button>
+
+                    <button class="delete-btn" type="button"
+                        data-delete="${Number(property.property_id)}">
+                        Delete
+                    </button>
+                </td>
+            `;
+
+            table.appendChild(row);
+
+        });
+
+    }
+
+    // ADD OR UPDATE PROPERTY
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const id = document.getElementById("propertyId").value;
+
+        const data = {
+
+            title: document.getElementById("title").value.trim(),
+
+            property_type:
+                document.getElementById("property_type").value,
+
+            location:
+                document.getElementById("location").value.trim(),
+
+            price:
+                document.getElementById("price").value,
+
+            seller_id:
+                document.getElementById("seller_id").value || null,
+
+            broker_id:
+                brokerSelect.value || null,
+
+            buyer_id:
+                document.getElementById("buyer_id").value || null,
+
+            status:
+                document.getElementById("status").value
+
+        };
+
+        saveBtn.disabled = true;
+
+        showMessage("Saving property...");
+
+        try {
+
+            const result = await apiRequest(
+                id ? `/api/properties/${id}` : "/api/properties",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(data)
+                }
+            );
+
+            showMessage(
+                result.message || "Property saved successfully."
+            );
+
+            resetForm();
+
+            await loadProperties();
+
+        } catch (error) {
+
+            console.error(error);
+
+            showMessage(error.message, true);
+
+        } finally {
+
+            saveBtn.disabled = false;
+
+        }
+
+    });
+
+    // EDIT PROPERTY AND CHANGE BROKER ASSIGNMENT
+
+    function editProperty(id) {
+
+        const property = properties.find(
+            item => Number(item.property_id) === Number(id)
+        );
+
+        if (!property) {
+            showMessage("Property not found.", true);
+            return;
+        }
+
+        document.getElementById("propertyId").value =
+            property.property_id;
+
+        document.getElementById("title").value =
+            property.title || "";
+
+        document.getElementById("property_type").value =
+            property.property_type || "";
+
+        document.getElementById("location").value =
+            property.location || "";
+
+        document.getElementById("price").value =
+            property.price || "";
+
+        document.getElementById("seller_id").value =
+            property.seller_id || "";
+
+        document.getElementById("buyer_id").value =
+            property.buyer_id || "";
+
+        document.getElementById("status").value =
+            property.status || "Available";
+
+        brokerSelect.value = property.broker_id || "";
+
+        document.getElementById("formTitle").textContent =
+            "Edit Property / Assign Broker";
+
+        saveBtn.textContent = "Update Property";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+    // DELETE PROPERTY
+
+    async function deleteProperty(id) {
+
+        const property = properties.find(
+            item => Number(item.property_id) === Number(id)
+        );
+
+        if (!confirm(
+            `Are you sure you want to delete "${property?.title || "this property"}"?`
+        )) {
+            return;
+        }
+
+        try {
+
+            const result = await apiRequest(
+                `/api/properties/${id}`,
+                { method: "DELETE" }
+            );
+
+            showMessage(
+                result.message || "Property deleted successfully."
+            );
+
+            await loadProperties();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+
+        }
+
+    }
+
+    // TABLE BUTTON EVENTS
+
+    table.addEventListener("click", function(event) {
+
+        const editId = event.target.dataset.edit;
+        const deleteId = event.target.dataset.delete;
+
+        if (editId) {
+            editProperty(editId);
+        }
+
+        if (deleteId) {
+            deleteProperty(deleteId);
+        }
+
+    });
+
+    // CLEAR FORM
+
+    window.resetForm = function() {
+
+        form.reset();
+
+        document.getElementById("propertyId").value = "";
+
+        document.getElementById("formTitle").textContent =
+            "Add New Property";
+
+        saveBtn.textContent = "Add Property";
+
+        showMessage("");
+
+    };
+
+    // INITIAL LOAD
+
+    async function initializePage() {
+
+        await loadBrokers();
+        await loadProperties();
+
+    }
+
+    initializePage();
+
+});
+</script>
+
+</body>
+</html>

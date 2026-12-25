@@ -1,0 +1,2049 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+    --forest:#243d32;
+    --forest2:#365846;
+    --gold:#b99a64;
+    --cream:#f5f2eb;
+    --ink:#292d28;
+    --muted:#85877f;
+    --line:#e8e2d6;
+}
+* { box-sizing:border-box; }
+body.admin-body {
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:Georgia,"Times New Roman",serif;
+}
+.luxury-header {
+    min-height:86px;
+    padding:15px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    background:#fff;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    z-index:50;
+}
+.luxury-brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:var(--forest);
+    text-decoration:none;
+    font-size:17px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+}
+.brand-mark {
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    background:var(--forest);
+    color:#e7d3a8;
+    font-size:25px;
+    border-radius:50%;
+}
+.brand-light { font-weight:400;color:var(--gold); }
+.luxury-brand small {
+    display:block;
+    font:9px Arial,sans-serif;
+    letter-spacing:2px;
+    margin-top:4px;
+    color:#96958e;
+}
+.luxury-nav {
+    display:flex;
+    gap:18px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.luxury-nav a {
+    color:#66685f;
+    text-decoration:none;
+    font:14px Arial,sans-serif;
+    padding:10px 0;
+}
+.luxury-nav a:hover,
+.luxury-nav .nav-active {
+    color:var(--forest);
+    border-bottom:2px solid var(--gold);
+}
+.header-user {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font:14px Arial,sans-serif;
+}
+.header-user strong,.header-user small { display:block; }
+.header-user small { color:var(--muted);margin-top:4px; }
+.header-user>a {
+    color:var(--gold);
+    font-size:20px;
+    text-decoration:none;
+    margin-left:8px;
+}
+.user-avatar {
+    width:37px;
+    height:37px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:var(--forest);
+    color:#fff;
+    font-weight:bold;
+}
+.luxury-main {
+    max-width:1500px;
+    margin:auto;
+    padding:35px 5%;
+}
+.luxury-hero {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:335px;
+    background:#fff;
+    margin-bottom:45px;
+}
+.hero-copy {
+    padding:45px 8%;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+}
+.eyebrow {
+    color:var(--gold);
+    font:12px Arial,sans-serif;
+    letter-spacing:2.2px;
+    font-weight:bold;
+    margin:0 0 13px;
+}
+.hero-copy h1 {
+    font-size:clamp(32px,4vw,52px);
+    line-height:1.12;
+    color:var(--forest);
+    margin:0;
+}
+.hero-copy h1 em { font-weight:400;color:var(--gold); }
+.hero-copy>p:not(.eyebrow) {
+    color:#77796f;
+    font:15px/1.9 Arial,sans-serif;
+    max-width:440px;
+    margin:20px 0 25px;
+}
+.gold-link {
+    color:var(--forest);
+    font:11px Arial,sans-serif;
+    letter-spacing:1.4px;
+    text-decoration:none;
+    border-bottom:1px solid var(--gold);
+    padding-bottom:8px;
+}
+.hero-visual {
+    position:relative;
+    min-height:335px;
+    background:
+    linear-gradient(0deg,rgba(18,36,28,.65),transparent 65%),
+    url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85") center/cover;
+}
+.hero-image-caption {
+    position:absolute;
+    bottom:28px;
+    left:30px;
+    color:#fff;
+}
+.hero-image-caption span {
+    display:block;
+    font:10px Arial,sans-serif;
+    letter-spacing:2px;
+    color:#e4d0a6;
+    margin-bottom:8px;
+}
+.hero-image-caption strong { font-size:22px;font-weight:normal; }
+
+.overview-heading,.lux-section-title {
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:15px;
+    margin-bottom:20px;
+}
+.overview-heading h2,.lux-section-title h2 {
+    color:var(--forest);
+    font-size:27px;
+    margin:0;
+    font-weight:normal;
+}
+.live-label {
+    font:12px Arial,sans-serif;
+    color:#71816d;
+    letter-spacing:1px;
+}
+.luxury-stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    background:#fff;
+    margin-bottom:55px;
+    border:1px solid var(--line);
+}
+.lux-stat {
+    padding:25px 23px;
+    border-right:1px solid #eee9df;
+}
+.lux-stat:last-child { border:0; }
+.lux-stat>span {
+    font:11px Arial,sans-serif;
+    letter-spacing:1.3px;
+    color:#929187;
+}
+.lux-stat-bottom {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:15px 0 7px;
+}
+.lux-stat-bottom strong {
+    font-size:36px;
+    color:var(--forest);
+    font-weight:normal;
+}
+.lux-stat-bottom span { font-size:24px;color:var(--gold); }
+.lux-stat small { font:13px Arial,sans-serif;color:#9b9b91; }
+
+.lux-management { margin-bottom:55px; }
+.lux-section-title>p {
+    font:14px Arial,sans-serif;
+    color:var(--muted);
+}
+.lux-management-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border-top:1px solid #ded8ca;
+    border-left:1px solid #ded8ca;
+}
+.lux-management-item {
+    min-height:195px;
+    padding:23px 22px;
+    background:rgba(255,255,255,.65);
+    border-right:1px solid #ded8ca;
+    border-bottom:1px solid #ded8ca;
+    color:var(--ink);
+    text-decoration:none;
+    transition:.2s;
+}
+.lux-management-item:hover {
+    background:#fff;
+    transform:translateY(-3px);
+}
+.lux-management-item>span {
+    display:block;
+    font:11px Arial,sans-serif;
+    color:var(--gold);
+    letter-spacing:1.2px;
+}
+.lux-management-item>b {
+    display:block;
+    color:var(--forest);
+    font-size:25px;
+    margin:15px 0;
+}
+.lux-management-item h3 {
+    font-size:21px;
+    font-weight:normal;
+    color:var(--forest);
+    margin:0 0 8px;
+}
+.lux-management-item p {
+    font:13px/1.6 Arial,sans-serif;
+    color:#85857d;
+    min-height:32px;
+}
+.lux-management-item i {
+    font:12px Arial,sans-serif;
+    color:var(--gold);
+    font-style:normal;
+}
+.lux-finance-section {
+    background:#fff!important;
+    border:1px solid var(--line)!important;
+    border-radius:2px!important;
+    padding:30px!important;
+    margin:25px 0!important;
+    box-shadow:none!important;
+    scroll-margin-top:25px;
+}
+.lux-finance-section>p {
+    font:14px/1.7 Arial,sans-serif;
+    color:#85857d;
+}
+.loan-summary {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:13px;
+    margin:23px 0;
+}
+.loan-summary-card {
+    background:#f7f5ef!important;
+    border:0!important;
+    border-left:2px solid var(--gold);
+    border-radius:0!important;
+    padding:19px;
+}
+.loan-summary-card p {
+    font:12px Arial,sans-serif;
+    letter-spacing:.5px;
+    color:var(--muted);
+    margin:0 0 10px;
+}
+.loan-summary-card h2 {
+    font-size:25px;
+    color:var(--forest);
+    margin:0;
+}
+.lux-refresh {
+    border:1px solid var(--forest);
+    background:var(--forest);
+    color:#fff;
+    padding:11px 17px;
+    cursor:pointer;
+    font:13px Arial,sans-serif;
+}
+.lux-refresh:hover { background:var(--forest2); }
+.loan-message {
+    font:13px Arial,sans-serif;
+    margin-top:13px;
+}
+.loan-table-wrapper {
+    overflow-x:auto;
+    margin-top:22px;
+    border-top:1px solid var(--line);
+}
+.loan-table {
+    width:100%;
+    min-width:950px;
+    border-collapse:collapse;
+    background:#fff;
+    font-family:Arial,sans-serif;
+}
+.loan-table th {
+    background:#f5f2eb;
+    color:#77776d;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    padding:15px;
+    text-align:left;
+    white-space:nowrap;
+}
+.loan-table td {
+    font-size:13px;
+    color:#55574f;
+    padding:15px;
+    border-bottom:1px solid #eeeae2;
+    white-space:nowrap;
+}
+.loan-table tbody tr:hover { background:#faf8f3; }
+.loan-status {
+    display:inline-block;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+}
+.status-pending { background:#fff2d9;color:#a66a00; }
+.status-approved { background:#e0f5e9;color:#137b43; }
+.status-rejected { background:#ffe8e8;color:#c62828; }
+.loan-action {
+    padding:8px 11px;
+    border:0;
+    border-radius:4px;
+    cursor:pointer;
+    color:white;
+    margin:3px;
+    font-size:12px;
+    font-weight:700;
+}
+.approve-btn { background:#365846; }
+.reject-btn { background:#a64c45; }
+.loan-action:disabled { opacity:.4;cursor:not-allowed; }
+.lux-footer {
+    border-top:1px solid #ded8ca;
+    padding:25px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+.lux-footer p,.lux-footer>a:last-child {
+    font:12px Arial,sans-serif;
+    color:#88877d;
+}
+.lux-footer>a:last-child { text-decoration:none; }
+.lux-footer .luxury-brand { font-size:13px; }
+.lux-footer .brand-mark { width:32px;height:32px;font-size:18px; }
+
+@media(max-width:1050px) {
+    .luxury-header { flex-wrap:wrap; }
+    .luxury-nav { order:3;width:100%;gap:17px; }
+    .lux-management-grid { grid-template-columns:repeat(2,1fr); }
+    .luxury-stats { grid-template-columns:repeat(2,1fr); }
+    .lux-stat:nth-child(2) { border-right:0; }
+    .lux-stat:nth-child(-n+2) { border-bottom:1px solid #eee9df; }
+}
+@media(max-width:650px) {
+    .luxury-main { padding:20px 4%; }
+    .luxury-hero { grid-template-columns:1fr; }
+    .hero-copy { padding:30px 25px; }
+    .hero-visual { min-height:210px; }
+    .lux-management-grid,.luxury-stats,.loan-summary {
+        grid-template-columns:1fr;
+    }
+    .lux-stat,.lux-stat:nth-child(2) {
+        border-right:0;
+        border-bottom:1px solid #eee9df;
+    }
+    .overview-heading,.lux-section-title {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+    .lux-footer { align-items:flex-start;flex-direction:column; }
+    .header-user { margin-left:auto; }
+}
+/* ADMIN DASHBOARD LAYOUT FIX */
+
+body.admin-body {
+    width: 100%;
+    min-width: 0;
+    overflow-x: hidden !important;
+}
+
+body.admin-body .luxury-header {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    min-height: 86px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    padding: 15px 5% !important;
+    background: #fff !important;
+    z-index: 50;
+}
+
+body.admin-body .luxury-header .luxury-brand {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+
+body.admin-body .luxury-header .luxury-nav {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+body.admin-body .luxury-header .luxury-nav a {
+    display: inline-block !important;
+    width: auto !important;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+body.admin-body .header-user {
+    position: static !important;
+    width: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+body.admin-body .luxury-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 35px 5% !important;
+}
+
+body.admin-body .luxury-hero {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+}
+
+body.admin-body .luxury-stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+}
+
+body.admin-body .lux-management-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    width: 100% !important;
+}
+
+body.admin-body .lux-finance-section {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+body.admin-body .loan-table-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+body.admin-body .lux-footer {
+    width: 100% !important;
+}
+
+@media (max-width: 1050px) {
+    body.admin-body .luxury-header {
+        flex-wrap: wrap !important;
+    }
+
+    body.admin-body .luxury-header .luxury-nav {
+        order: 3;
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+
+    body.admin-body .lux-management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    body.admin-body .luxury-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    body.admin-body .luxury-hero {
+        grid-template-columns: 1fr !important;
+    }
+
+    body.admin-body .luxury-stats,
+    body.admin-body .lux-management-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* =========================================
+   FINAL ADMIN DASHBOARD ALIGNMENT FIX
+========================================= */
+
+/* Prevent global style.css from making the
+   entire admin page a horizontal flex layout */
+
+html,
+body.admin-body {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    display: block !important;
+    overflow-x: hidden !important;
+}
+
+/* Header must occupy the full width */
+body.admin-body > .luxury-header {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    flex: none !important;
+}
+
+/* Main dashboard must appear below the header */
+body.admin-body > .luxury-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 35px 5% !important;
+    flex: none !important;
+    text-align: left !important;
+}
+
+/* Keep dashboard sections full width */
+body.admin-body .luxury-hero,
+body.admin-body .luxury-stats,
+body.admin-body .lux-management,
+body.admin-body .lux-finance-section,
+body.admin-body .lux-footer {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Keep tables inside their sections */
+body.admin-body .loan-table-wrapper {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+}
+
+/* Responsive layout */
+@media (max-width: 1050px) {
+    body.admin-body .luxury-header {
+        flex-wrap: wrap !important;
+    }
+
+    body.admin-body .luxury-nav {
+        order: 3;
+        width: 100% !important;
+        justify-content: flex-start !important;
+    }
+
+    body.admin-body .lux-management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    body.admin-body .luxury-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 650px) {
+    body.admin-body .luxury-hero {
+        grid-template-columns: 1fr !important;
+    }
+
+    body.admin-body .luxury-stats,
+    body.admin-body .lux-management-grid,
+    body.admin-body .loan-summary {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* ADMIN PROPERTY MAP */
+.admin-property-map-container {
+    background: #fff;
+    border: 1px solid var(--line);
+    padding: 25px;
+    margin: 0 0 55px;
+}
+
+.admin-property-map-container h2 {
+    color: var(--forest);
+    font-size: 27px;
+    font-weight: normal;
+    margin: 0 0 15px;
+}
+
+.admin-map-info {
+    color: var(--muted);
+    font: 14px/1.7 Arial, sans-serif;
+    margin: 0 0 15px;
+}
+
+#adminPropertyMap {
+    width: 100%;
+    height: 420px;
+    background: #e8ece8;
+    z-index: 1;
+}
+</style>
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body class="admin-body">
+
+<header class="luxury-header">
+    <a class="luxury-brand" href="index.html">
+        <span class="brand-mark">E</span>
+        <span>ESTATE<span class="brand-light">INVEST</span>
+        <small>REAL ESTATE MANAGEMENT</small></span>
+    </a>
+
+    <nav class="luxury-nav">
+        <a class="nav-active" href="Admin.html">Overview</a>
+        <a href="Buyer.html">Buyers</a>
+        <a href="Seller.html">Sellers</a>
+        <a href="broker.html">Brokers</a>
+        <a href="property-management.html">Properties</a>
+        <a href="#loan-management">Finance</a>
+        <a href="property-verification.html">Documents</a>
+        <a href="#reports-analytics">Reports</a>
+        <a href="#plan-verification">Plan Verification</a>
+    </nav>
+
+    <div class="header-user">
+        <div class="user-avatar">A</div>
+        <div><strong>Administrator</strong><small>EstateInvest</small></div>
+        <a href="Admin-login.html" title="Logout">↗</a>
+    </div>
+</header>
+
+<main class="luxury-main">
+
+<section class="luxury-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">ESTATEINVEST / ADMINISTRATION</p>
+        <h1>Real estate,<br><em>managed beautifully.</em></h1>
+        <p>Welcome to your central command centre. Monitor your property portfolio, people, financial activity and approvals.</p>
+        <a href="#management-area" class="gold-link">EXPLORE MANAGEMENT ↓</a>
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-image-caption">
+            <span>PROPERTY PORTFOLIO</span>
+            <strong>Building better investments.</strong>
+        </div>
+    </div>
+</section>
+
+<section class="overview-heading">
+    <div>
+        <p class="eyebrow">YOUR PLATFORM AT A GLANCE</p>
+        <h2>Dashboard overview</h2>
+    </div>
+    <span class="live-label">● SYSTEM OVERVIEW</span>
+</section>
+
+<section class="luxury-stats">
+    <div class="lux-stat">
+        <span>REGISTERED BUYERS</span>
+        <div class="lux-stat-bottom"><strong id="totalBuyers">0</strong><span>♙</span></div>
+        <small>Buyer accounts</small>
+    </div>
+    <div class="lux-stat">
+        <span>REGISTERED SELLERS</span>
+        <div class="lux-stat-bottom"><strong id="totalSellers">0</strong><span>⌂</span></div>
+        <small>Seller accounts</small>
+    </div>
+    <div class="lux-stat">
+        <span>PROPERTY LISTINGS</span>
+        <div class="lux-stat-bottom"><strong id="totalProperties">0</strong><span>▧</span></div>
+        <small>Platform properties</small>
+    </div>
+    <div class="lux-stat">
+        <span>LOAN APPLICATIONS</span>
+        <div class="lux-stat-bottom"><strong id="totalLoans">0</strong><span>₹</span></div>
+        <small>Applications received</small>
+    </div>
+</section>
+
+<!-- ADMIN PROPERTY LOCATION MAP -->
+
+<section class="admin-property-map-container">
+
+    <h2>Property Locations Map</h2>
+
+    <p class="admin-map-info"
+       id="adminMapMessage"
+       aria-live="polite">
+        Loading property locations...
+    </p>
+
+    <div id="adminPropertyMap"></div>
+
+</section>
+
+<section id="management-area" class="lux-management">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">CONTROL CENTRE</p>
+            <h2>Platform management</h2>
+        </div>
+        <p>Manage every part of your real estate ecosystem.</p>
+    </div>
+
+    <div class="lux-management-grid">
+
+        <a href="Buyer.html" class="lux-management-item">
+            <span>01 / PEOPLE</span><b>♙</b>
+            <h3>Buyers</h3>
+            <p>Manage registered buyer accounts.</p><i>Explore →</i>
+        </a>
+
+        <a href="Seller.html" class="lux-management-item">
+            <span>02 / PEOPLE</span><b>⌂</b>
+            <h3>Sellers</h3>
+            <p>Manage seller accounts and listings.</p><i>Explore →</i>
+        </a>
+
+        <a href="broker.html" class="lux-management-item">
+            <span>03 / PARTNERS</span><b>◇</b>
+            <h3>Brokers</h3>
+            <p>View broker activity and details.</p><i>Explore →</i>
+        </a>
+
+        <a href="property-management.html" class="lux-management-item">
+            <span>04 / PORTFOLIO</span><b>▦</b>
+            <h3>Properties</h3>
+            <p>Review and manage property listings.</p><i>Explore →</i>
+        </a>
+
+        <a href="property-verification.html" class="lux-management-item">
+            <span>05 / COMPLIANCE</span><b>▤</b>
+            <h3>Property documents</h3>
+            <p>Review property verification documents.</p><i>Review →</i>
+        </a>
+
+        <a href="#plan-verification" class="lux-management-item">
+            <span>06 / COMPLIANCE</span><b>▧</b>
+            <h3>Floor & Site Plans</h3>
+            <p>Review, approve or reject uploaded property plans.</p>
+            <i>Review →</i>
+        </a>
+
+        <a href="broker-verification.html" class="lux-management-item">
+            <span>07 / COMPLIANCE</span><b>✓</b>
+            <h3>Broker verification</h3>
+            <p>Review broker identity documents.</p><i>Review →</i>
+        </a>
+
+        <a href="#loan-management" class="lux-management-item">
+            <span>08 / FINANCE</span><b>₹</b>
+            <h3>Property loans</h3>
+            <p>Review and process loan applications.</p><i>Manage →</i>
+        </a>
+
+        <a href="#payment-management" class="lux-management-item">
+            <span>09 / FINANCE</span><b>⇄</b>
+            <h3>Payments</h3>
+            <p>Review buyer payment transactions.</p><i>Manage →</i>
+        </a>
+
+        <a href="#settlement-management" class="lux-management-item">
+            <span>10 / FINANCE</span><b>₹</b>
+            <h3>Settlements</h3>
+            <p>Manage buyer, seller and broker settlements.</p><i>Manage →</i>
+        </a>
+
+        <a href="#reports-analytics" class="lux-management-item">
+            <span>11 / ANALYTICS</span><b>▥</b>
+            <h3>Reports & Analytics</h3>
+            <p>View property, financial, loan and settlement performance.</p>
+            <i>View Reports →</i>
+        </a>
+
+    </div>
+</section>
+
+<!-- FLOOR AND SITE PLAN VERIFICATION -->
+<section class="lux-finance-section" id="plan-verification">
+
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">PROPERTY COMPLIANCE</p>
+            <h2>Floor & Site Plan Verification</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminPropertyPlans()">↻ Refresh</button>
+    </div>
+
+    <p>Review uploaded floor plans and site plans. Approve or reject each applicable plan.</p>
+
+    <div class="loan-summary">
+        <div class="loan-summary-card">
+            <p>Total Plans</p>
+            <h2 id="totalAdminPlans">0</h2>
+        </div>
+        <div class="loan-summary-card">
+            <p>Pending</p>
+            <h2 id="pendingAdminPlans">0</h2>
+        </div>
+        <div class="loan-summary-card">
+            <p>Verified</p>
+            <h2 id="verifiedAdminPlans">0</h2>
+        </div>
+        <div class="loan-summary-card">
+            <p>Rejected</p>
+            <h2 id="rejectedAdminPlans">0</h2>
+        </div>
+    </div>
+
+    <p id="planAdminMessage" class="loan-message"></p>
+
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead>
+                <tr>
+                    <th>Property ID</th>
+                    <th>Property</th>
+                    <th>Category</th>
+                    <th>Purpose</th>
+                    <th>Plan Type</th>
+                    <th>Plan Status</th>
+                    <th>Property Verification</th>
+                    <th>View Plan</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminPropertyPlansTable">
+                <tr><td colspan="9">Loading property plans...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- LOANS -->
+<section class="lux-finance-section" id="loan-management">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">FINANCIAL OPERATIONS / 01</p>
+            <h2>Property loan approvals</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminLoans()">↻ Refresh</button>
+    </div>
+
+    <p>Review loan requests and update application decisions.</p>
+
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total applications</p><h2 id="loanTotal">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="loanPending">0</h2></div>
+        <div class="loan-summary-card"><p>Approved</p><h2 id="loanApproved">0</h2></div>
+        <div class="loan-summary-card"><p>Rejected</p><h2 id="loanRejected">0</h2></div>
+    </div>
+
+    <p id="loanMessage" class="loan-message"></p>
+
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead>
+                <tr>
+                    <th>Loan ID</th><th>Applicant</th><th>Phone</th>
+                    <th>Property Price</th><th>Requested Loan</th>
+                    <th>Tenure</th><th>Employment</th>
+                    <th>Monthly Income</th><th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminLoanTable">
+                <tr><td colspan="10">Loading applications...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- CIBIL -->
+<section class="lux-finance-section" id="cibil-management">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">FINANCIAL OPERATIONS / 02</p>
+            <h2>CIBIL assessments</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminCibil()">↻ Refresh</button>
+    </div>
+
+    <p>Monitor buyer credit assessments and eligibility information.</p>
+
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total checks</p><h2 id="cibilTotal">0</h2></div>
+        <div class="loan-summary-card"><p>Good</p><h2 id="cibilGood">0</h2></div>
+        <div class="loan-summary-card"><p>Average</p><h2 id="cibilAverage">0</h2></div>
+        <div class="loan-summary-card"><p>Needs improvement</p><h2 id="cibilNeeds">0</h2></div>
+    </div>
+
+    <p id="cibilAdminMessage" class="loan-message"></p>
+
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead>
+                <tr>
+                    <th>CIBIL ID</th><th>Buyer ID</th><th>Buyer Name</th>
+                    <th>Email</th><th>Score</th><th>Assessment</th><th>Checked At</th>
+                </tr>
+            </thead>
+            <tbody id="adminCibilTable">
+                <tr><td colspan="7">Loading CIBIL records...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- PAYMENTS -->
+<section class="lux-finance-section" id="payment-management">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">FINANCIAL OPERATIONS / 03</p>
+            <h2>Payment management</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminPayments()">↻ Refresh</button>
+    </div>
+
+    <p>Track payment requests and update transaction statuses.</p>
+
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total payments</p><h2 id="paymentTotal">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="paymentPending">0</h2></div>
+        <div class="loan-summary-card"><p>Completed</p><h2 id="paymentCompleted">0</h2></div>
+        <div class="loan-summary-card"><p>Failed</p><h2 id="paymentFailed">0</h2></div>
+    </div>
+
+    <p id="adminPaymentMessage" class="loan-message"></p>
+
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead>
+                <tr>
+                    <th>Payment ID</th><th>Buyer</th><th>Property</th>
+                    <th>Payment Type</th><th>Amount</th><th>Date</th>
+                    <th>Status</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="adminPaymentTable">
+                <tr><td colspan="8">Loading payments...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- SETTLEMENTS -->
+<section class="lux-finance-section" id="settlement-management">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">FINANCIAL OPERATIONS / 04</p>
+            <h2>Settlement Management</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminSettlements()">↻ Refresh</button>
+    </div>
+
+    <p>View and manage completed property transaction settlements.</p>
+
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total Settlements</p><h2 id="settlementTotal">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="settlementPending">0</h2></div>
+        <div class="loan-summary-card"><p>Processing</p><h2 id="settlementProcessing">0</h2></div>
+        <div class="loan-summary-card"><p>Completed</p><h2 id="settlementCompleted">0</h2></div>
+    </div>
+
+    <p id="settlementMessage" class="loan-message"></p>
+
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead>
+                <tr>
+                    <th>Settlement ID</th><th>Payment ID</th><th>Property</th>
+                    <th>Buyer</th><th>Seller Payout</th><th>Admin Share</th>
+                    <th>Broker Share</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="adminSettlementTable">
+                <tr><td colspan="9">Loading settlements...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- REPORTS -->
+<section class="lux-finance-section" id="reports-analytics">
+    <div class="lux-section-title">
+        <div>
+            <p class="eyebrow">BUSINESS INTELLIGENCE / 01</p>
+            <h2>Reports & Analytics</h2>
+        </div>
+        <button class="lux-refresh" type="button" onclick="loadAdminReports()">↻ Refresh Reports</button>
+    </div>
+
+    <p>Monitor platform performance, financial activity and business growth.</p>
+    <p id="reportsMessage" class="loan-message">Reports will appear here.</p>
+
+    <h3>Financial Overview</h3>
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total Property Value</p><h2 id="reportPropertyValue">₹0</h2></div>
+        <div class="loan-summary-card"><p>Completed Payments</p><h2 id="reportPaymentAmount">₹0</h2></div>
+        <div class="loan-summary-card"><p>Admin Earnings</p><h2 id="reportAdminEarnings">₹0</h2></div>
+        <div class="loan-summary-card"><p>Broker Earnings</p><h2 id="reportBrokerEarnings">₹0</h2></div>
+    </div>
+
+    <h3>Property Overview</h3>
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total Properties</p><h2 id="reportTotalProperties">0</h2></div>
+        <div class="loan-summary-card"><p>Available</p><h2 id="reportAvailableProperties">0</h2></div>
+        <div class="loan-summary-card"><p>Sold</p><h2 id="reportSoldProperties">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="reportPendingProperties">0</h2></div>
+    </div>
+
+    <h3>User Overview</h3>
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Buyers</p><h2 id="reportBuyers">0</h2></div>
+        <div class="loan-summary-card"><p>Sellers</p><h2 id="reportSellers">0</h2></div>
+        <div class="loan-summary-card"><p>Brokers</p><h2 id="reportBrokers">0</h2></div>
+    </div>
+
+    <h3>Loan Overview</h3>
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total Applications</p><h2 id="reportTotalLoans">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="reportPendingLoans">0</h2></div>
+        <div class="loan-summary-card"><p>Approved</p><h2 id="reportApprovedLoans">0</h2></div>
+        <div class="loan-summary-card"><p>Rejected</p><h2 id="reportRejectedLoans">0</h2></div>
+    </div>
+
+    <h3>Settlement Overview</h3>
+    <div class="loan-summary">
+        <div class="loan-summary-card"><p>Total Settlements</p><h2 id="reportTotalSettlements">0</h2></div>
+        <div class="loan-summary-card"><p>Pending</p><h2 id="reportPendingSettlements">0</h2></div>
+        <div class="loan-summary-card"><p>Processing</p><h2 id="reportProcessingSettlements">0</h2></div>
+        <div class="loan-summary-card"><p>Completed</p><h2 id="reportCompletedSettlements">0</h2></div>
+    </div>
+
+    <h3>Monthly Completed Payments</h3>
+    <div class="loan-table-wrapper">
+        <table class="loan-table">
+            <thead><tr><th>Month</th><th>Transactions</th><th>Total Amount</th></tr></thead>
+            <tbody id="reportMonthlyTable">
+                <tr><td colspan="3">Loading monthly reports...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <button type="button" class="lux-refresh" onclick="exportAdminReportsCSV()">
+        ↓ Export Reports as CSV
+    </button>
+</section>
+
+<footer class="lux-footer">
+    <a class="luxury-brand" href="index.html">
+        <span class="brand-mark">E</span>
+        <span>ESTATE<span class="brand-light">INVEST</span></span>
+    </a>
+    <p>© 2026 EstateInvest · Secure Real Estate Management</p>
+    <a href="index.html">Return to Home ↗</a>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+/* COMMON HELPERS */
+
+function escapeAdminHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
+
+function formatAdminMoney(value) {
+    return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function adminHeaders(json = false) {
+    const token = localStorage.getItem("adminToken");
+
+    const headers = {
+        "Authorization":"Bearer " + (token || "")
+    };
+
+    if (json) headers["Content-Type"] = "application/json";
+
+    return headers;
+}
+
+/* DASHBOARD STATISTICS */
+
+async function loadDashboardStats() {
+    try {
+        const response = await fetch("/api/dashboard/stats");
+
+        if (!response.ok) {
+            throw new Error("Unable to load statistics");
+        }
+
+        const data = await response.json();
+        const stats = data.statistics || {};
+
+        document.getElementById("totalBuyers").textContent = stats.buyers ?? 0;
+        document.getElementById("totalSellers").textContent = stats.sellers ?? 0;
+        document.getElementById("totalProperties").textContent = stats.properties ?? 0;
+        document.getElementById("totalLoans").textContent = stats.loan_applications ?? 0;
+
+    } catch (error) {
+        console.error("Dashboard statistics error:", error);
+    }
+}
+
+/* LOANS */
+
+async function loadAdminLoans() {
+    const table = document.getElementById("adminLoanTable");
+    const message = document.getElementById("loanMessage");
+
+    table.innerHTML = `<tr><td colspan="10">Loading applications...</td></tr>`;
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/loans", {
+            headers:adminHeaders()
+        });
+
+        const loans = await response.json();
+
+        if (!response.ok || !Array.isArray(loans)) {
+            throw new Error(loans.message || "Unable to fetch loan applications");
+        }
+
+        document.getElementById("loanTotal").textContent = loans.length;
+        document.getElementById("loanPending").textContent = loans.filter(x => x.status === "Pending").length;
+        document.getElementById("loanApproved").textContent = loans.filter(x => x.status === "Approved").length;
+        document.getElementById("loanRejected").textContent = loans.filter(x => x.status === "Rejected").length;
+
+        if (!loans.length) {
+            table.innerHTML = `<tr><td colspan="10">No loan applications found.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = loans.map(loan => {
+            const status = loan.status || "Pending";
+
+            const statusClass = {
+                Pending:"status-pending",
+                Approved:"status-approved",
+                Rejected:"status-rejected"
+            }[status] || "status-pending";
+
+            return `
+            <tr>
+                <td>${escapeAdminHTML(loan.loan_id)}</td>
+                <td>${escapeAdminHTML(loan.applicant_name)}</td>
+                <td>${escapeAdminHTML(loan.phone)}</td>
+                <td>${formatAdminMoney(loan.property_price)}</td>
+                <td>${formatAdminMoney(loan.requested_loan)}</td>
+                <td>${escapeAdminHTML(loan.loan_tenure)} Years</td>
+                <td>${escapeAdminHTML(loan.employment_type)}</td>
+                <td>${formatAdminMoney(loan.monthly_income)}</td>
+                <td><span class="loan-status ${statusClass}">${escapeAdminHTML(status)}</span></td>
+                <td>
+                    <button class="loan-action approve-btn"
+                    onclick="updateLoanStatus(${Number(loan.loan_id)},'Approved')"
+                    ${status !== "Pending" ? "disabled" : ""}>Approve</button>
+
+                    <button class="loan-action reject-btn"
+                    onclick="updateLoanStatus(${Number(loan.loan_id)},'Rejected')"
+                    ${status !== "Pending" ? "disabled" : ""}>Reject</button>
+                </td>
+            </tr>`;
+        }).join("");
+
+    } catch (error) {
+        console.error("Loan loading error:", error);
+        table.innerHTML = `<tr><td colspan="10">Unable to load applications.</td></tr>`;
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+async function updateLoanStatus(loanId, newStatus) {
+    if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} Loan #${loanId}?`)) return;
+
+    const message = document.getElementById("loanMessage");
+
+    try {
+        const response = await fetch(`/api/loans/${loanId}/status`, {
+            method:"PUT",
+            headers:adminHeaders(true),
+            body:JSON.stringify({status:newStatus})
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Status update failed");
+        }
+
+        message.style.color = "green";
+        message.textContent = `Loan #${loanId} has been ${newStatus.toLowerCase()} successfully.`;
+
+        await loadAdminLoans();
+        await loadDashboardStats();
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+/* CIBIL */
+
+async function loadAdminCibil() {
+    const table = document.getElementById("adminCibilTable");
+    const message = document.getElementById("cibilAdminMessage");
+
+    table.innerHTML = `<tr><td colspan="7">Loading CIBIL records...</td></tr>`;
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/cibil", {
+            headers:adminHeaders()
+        });
+
+        const records = await response.json();
+
+        if (!response.ok || !Array.isArray(records)) {
+            throw new Error(records.message || "Unable to load CIBIL records.");
+        }
+
+        document.getElementById("cibilTotal").textContent = records.length;
+        document.getElementById("cibilGood").textContent = records.filter(r => r.check_status === "Good").length;
+        document.getElementById("cibilAverage").textContent = records.filter(r => r.check_status === "Average").length;
+        document.getElementById("cibilNeeds").textContent = records.filter(r => r.check_status === "Needs Improvement").length;
+
+        if (!records.length) {
+            table.innerHTML = `<tr><td colspan="7">No CIBIL records found.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = records.map(record => `
+            <tr>
+                <td>${escapeAdminHTML(record.cibil_id)}</td>
+                <td>${escapeAdminHTML(record.buyer_id)}</td>
+                <td>${escapeAdminHTML(record.buyer_name)}</td>
+                <td>${escapeAdminHTML(record.email)}</td>
+                <td>${escapeAdminHTML(record.cibil_score)}</td>
+                <td>${escapeAdminHTML(record.check_status)}</td>
+                <td>${escapeAdminHTML(record.checked_at)}</td>
+            </tr>
+        `).join("");
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+        table.innerHTML = `<tr><td colspan="7">Unable to load CIBIL records.</td></tr>`;
+    }
+}
+
+/* PAYMENTS */
+
+async function loadAdminPayments() {
+    const table = document.getElementById("adminPaymentTable");
+    const message = document.getElementById("adminPaymentMessage");
+
+    table.innerHTML = `<tr><td colspan="8">Loading payments...</td></tr>`;
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/payments", {
+            headers:adminHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load payments.");
+        }
+
+        const payments = Array.isArray(data) ? data : (data.payments || []);
+
+        document.getElementById("paymentTotal").textContent = payments.length;
+        document.getElementById("paymentPending").textContent = payments.filter(p => p.payment_status === "Pending").length;
+        document.getElementById("paymentCompleted").textContent = payments.filter(p => p.payment_status === "Completed").length;
+        document.getElementById("paymentFailed").textContent = payments.filter(p => p.payment_status === "Failed").length;
+
+        if (!payments.length) {
+            table.innerHTML = `<tr><td colspan="8">No payment requests found.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = payments.map(payment => {
+            const status = payment.payment_status || "Pending";
+
+            const statusClass = {
+                Pending:"status-pending",
+                Completed:"status-approved",
+                Failed:"status-rejected"
+            }[status] || "status-pending";
+
+            const paymentDate = payment.payment_date
+                ? new Date(payment.payment_date).toLocaleDateString("en-IN")
+                : "-";
+
+            let actionHTML = "";
+
+            if (status === "Pending") {
+                actionHTML = `
+                    <button class="loan-action approve-btn"
+                    onclick="updatePaymentStatus(${Number(payment.payment_id)},'Completed')">Complete</button>
+
+                    <button class="loan-action reject-btn"
+                    onclick="updatePaymentStatus(${Number(payment.payment_id)},'Failed')">Mark Failed</button>`;
+            } else if (status === "Completed" && payment.payment_type === "Full Payment") {
+                actionHTML = `
+                    <button class="loan-action approve-btn"
+                    onclick="generateSettlement(${Number(payment.payment_id)})">Generate Settlement</button>`;
+            } else if (status === "Completed" && payment.payment_type === "Token Advance") {
+                actionHTML = "Token advance – no final settlement";
+            } else {
+                actionHTML = "-";
+            }
+
+            return `
+            <tr>
+                <td>${escapeAdminHTML(payment.payment_id)}</td>
+                <td>${escapeAdminHTML(payment.buyer_name || "-")}</td>
+                <td>${escapeAdminHTML(payment.property_title || "-")}</td>
+                <td>${escapeAdminHTML(payment.payment_type || "-")}</td>
+                <td>${formatAdminMoney(payment.amount)}</td>
+                <td>${escapeAdminHTML(paymentDate)}</td>
+                <td><span class="loan-status ${statusClass}">${escapeAdminHTML(status)}</span></td>
+                <td>${actionHTML}</td>
+            </tr>`;
+        }).join("");
+
+    } catch (error) {
+        console.error("Payment loading error:", error);
+        table.innerHTML = `<tr><td colspan="8">Unable to load payments.</td></tr>`;
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+async function updatePaymentStatus(paymentId, newStatus) {
+    if (!confirm(`Are you sure you want to mark Payment #${paymentId} as ${newStatus}?`)) return;
+
+    const message = document.getElementById("adminPaymentMessage");
+
+    try {
+        const response = await fetch(`/api/payments/${paymentId}/status`, {
+            method:"PUT",
+            headers:adminHeaders(true),
+            body:JSON.stringify({status:newStatus})
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === false) {
+            throw new Error(result.message || "Unable to update payment status.");
+        }
+
+        message.style.color = "green";
+        message.textContent = `Payment #${paymentId} updated to ${newStatus}.`;
+
+        await loadAdminPayments();
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+/* SETTLEMENTS */
+
+async function generateSettlement(paymentId) {
+    if (!confirm("Generate settlement for Payment #" + paymentId + "?")) return;
+
+    const message = document.getElementById("settlementMessage");
+
+    try {
+        const response = await fetch(`/api/settlements/generate/${paymentId}`, {
+            method:"POST",
+            headers:adminHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to generate settlement");
+        }
+
+        message.style.color = "green";
+        message.textContent = data.message || "Settlement generated successfully.";
+
+        await loadAdminSettlements();
+        await loadAdminPayments();
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+async function loadAdminSettlements() {
+    const table = document.getElementById("adminSettlementTable");
+    const message = document.getElementById("settlementMessage");
+
+    table.innerHTML = `<tr><td colspan="9">Loading...</td></tr>`;
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/settlements", {
+            headers:adminHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load settlements");
+        }
+
+        const records = data.settlements || [];
+
+        document.getElementById("settlementTotal").textContent = records.length;
+        document.getElementById("settlementPending").textContent = records.filter(s => s.settlement_status === "Pending").length;
+        document.getElementById("settlementProcessing").textContent = records.filter(s => s.settlement_status === "Processing").length;
+        document.getElementById("settlementCompleted").textContent = records.filter(s => s.settlement_status === "Completed").length;
+
+        if (!records.length) {
+            table.innerHTML = `<tr><td colspan="9">No settlements generated yet.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = records.map(s => {
+            const status = s.settlement_status || "Pending";
+
+            return `
+            <tr>
+                <td>${escapeAdminHTML(s.settlement_id)}</td>
+                <td>${escapeAdminHTML(s.payment_id)}</td>
+                <td>${escapeAdminHTML(s.property_title || "Property")}</td>
+                <td>${escapeAdminHTML(s.buyer_name || "Buyer")}</td>
+                <td>${formatAdminMoney(s.seller_payout)}</td>
+                <td>${formatAdminMoney(s.admin_share)}</td>
+                <td>${formatAdminMoney(s.broker_share)}</td>
+                <td>${escapeAdminHTML(status)}</td>
+                <td>
+                    <select onchange="updateSettlementStatus(${Number(s.settlement_id)},this.value)">
+                        <option value="Pending" ${status === "Pending" ? "selected" : ""}>Pending</option>
+                        <option value="Processing" ${status === "Processing" ? "selected" : ""}>Processing</option>
+                        <option value="Completed" ${status === "Completed" ? "selected" : ""}>Completed</option>
+                        <option value="Failed" ${status === "Failed" ? "selected" : ""}>Failed</option>
+                    </select>
+                </td>
+            </tr>`;
+        }).join("");
+
+    } catch (error) {
+        console.error("Settlement error:", error);
+        message.style.color = "red";
+        message.textContent = error.message;
+        table.innerHTML = `<tr><td colspan="9">Unable to load settlements.</td></tr>`;
+    }
+}
+
+async function updateSettlementStatus(id, status) {
+    if (!confirm("Update this settlement to " + status + "?")) {
+        await loadAdminSettlements();
+        return;
+    }
+
+    const message = document.getElementById("settlementMessage");
+
+    try {
+        const response = await fetch(`/api/settlements/${id}/status`, {
+            method:"PUT",
+            headers:adminHeaders(true),
+            body:JSON.stringify({status})
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to update settlement");
+        }
+
+        message.style.color = "green";
+        message.textContent = data.message || "Settlement updated.";
+
+        await loadAdminSettlements();
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = error.message;
+        await loadAdminSettlements();
+    }
+}
+
+/* FLOOR AND SITE PLAN VERIFICATION */
+
+async function loadAdminPropertyPlans() {
+    const table = document.getElementById("adminPropertyPlansTable");
+    const message = document.getElementById("planAdminMessage");
+
+    table.innerHTML = `<tr><td colspan="9">Loading property plans...</td></tr>`;
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/admin/property-plans", {
+            headers:adminHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load property plans.");
+        }
+
+        const properties = Array.isArray(data.plans) ? data.plans : [];
+        const plans = [];
+
+        properties.forEach(property => {
+            if (property.floor_plan_path) {
+                plans.push({
+                    ...property,
+                    plan_type:"floor",
+                    plan_status:property.floor_plan_status || "Pending"
+                });
+            }
+
+            if (property.site_plan_path) {
+                plans.push({
+                    ...property,
+                    plan_type:"site",
+                    plan_status:property.site_plan_status || "Pending"
+                });
+            }
+        });
+
+        document.getElementById("totalAdminPlans").textContent = plans.length;
+
+        document.getElementById("pendingAdminPlans").textContent =
+            plans.filter(p => p.plan_status === "Pending").length;
+
+        document.getElementById("verifiedAdminPlans").textContent =
+            plans.filter(p => p.plan_status === "Verified").length;
+
+        document.getElementById("rejectedAdminPlans").textContent =
+            plans.filter(p => p.plan_status === "Rejected").length;
+
+        if (!plans.length) {
+            table.innerHTML = `<tr><td colspan="9">No uploaded floor plans or site plans found.</td></tr>`;
+            return;
+        }
+
+        table.innerHTML = plans.map(plan => {
+            const statusClass = {
+                Pending:"status-pending",
+                Verified:"status-approved",
+                Rejected:"status-rejected"
+            }[plan.plan_status] || "status-pending";
+
+            const planLabel = plan.plan_type === "floor" ? "Floor Plan" : "Site Plan";
+            const planType = plan.plan_type;
+
+            return `
+            <tr>
+                <td>${escapeAdminHTML(plan.property_id)}</td>
+                <td>${escapeAdminHTML(plan.title || "-")}</td>
+                <td>${escapeAdminHTML(plan.property_category || "-")}</td>
+                <td>${escapeAdminHTML(plan.listing_purpose || "-")}</td>
+                <td>${planLabel}</td>
+                <td>
+                    <span class="loan-status ${statusClass}">
+                        ${escapeAdminHTML(plan.plan_status)}
+                    </span>
+                </td>
+                <td>${escapeAdminHTML(plan.property_verification_status || "Pending")}</td>
+                <td>
+                    <button class="loan-action approve-btn"
+                    onclick="viewAdminPropertyPlan(${Number(plan.property_id)},'${planType}')">
+                        View
+                    </button>
+                </td>
+                <td>
+                    <button class="loan-action approve-btn"
+                    onclick="updateAdminPlanStatus(${Number(plan.property_id)},'${planType}','Verified')"
+                    ${plan.plan_status === "Verified" ? "disabled" : ""}>
+                        Approve
+                    </button>
+
+                    <button class="loan-action reject-btn"
+                    onclick="updateAdminPlanStatus(${Number(plan.property_id)},'${planType}','Rejected')"
+                    ${plan.plan_status === "Rejected" ? "disabled" : ""}>
+                        Reject
+                    </button>
+                </td>
+            </tr>`;
+        }).join("");
+
+    } catch (error) {
+        console.error("Property plan loading error:", error);
+        message.style.color = "red";
+        message.textContent = error.message;
+        table.innerHTML = `<tr><td colspan="9">Unable to load property plans. Check the backend API.</td></tr>`;
+    }
+}
+
+async function viewAdminPropertyPlan(propertyId, type) {
+    try {
+        const response = await fetch(
+            `/api/admin/properties/${propertyId}/plan/${type}`,
+            {headers:adminHeaders()}
+        );
+
+        if (!response.ok) {
+            const data = await response.json().catch(() => ({}));
+            throw new Error(data.message || "Unable to open plan.");
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const newWindow = window.open(url, "_blank");
+
+        if (!newWindow) {
+            URL.revokeObjectURL(url);
+            alert("Please allow pop-ups to view the uploaded plan.");
+            return;
+        }
+
+        newWindow.addEventListener("beforeunload", () => {
+            URL.revokeObjectURL(url);
+        });
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function updateAdminPlanStatus(propertyId, type, newStatus) {
+    let rejectionReason = "";
+
+    if (newStatus === "Rejected") {
+        rejectionReason = prompt("Enter the reason for rejecting this plan:");
+
+        if (rejectionReason === null) return;
+
+        if (!rejectionReason.trim()) {
+            alert("Please enter a rejection reason.");
+            return;
+        }
+    }
+
+    if (!confirm(`Are you sure you want to ${newStatus.toLowerCase()} this ${type} plan?`)) {
+        return;
+    }
+
+    const message = document.getElementById("planAdminMessage");
+
+    try {
+        const response = await fetch(
+            `/api/admin/properties/${propertyId}/plan/${type}/status`,
+            {
+                method:"PUT",
+                headers:adminHeaders(true),
+                body:JSON.stringify({
+                    verification_status:newStatus,
+                    rejection_reason:rejectionReason
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.success === false) {
+            throw new Error(data.message || "Unable to update plan status.");
+        }
+
+        message.style.color = "green";
+        message.textContent = `Property #${propertyId} ${type} plan marked ${newStatus}.`;
+
+        await loadAdminPropertyPlans();
+        await loadDashboardStats();
+
+    } catch (error) {
+        console.error("Plan status update error:", error);
+        message.style.color = "red";
+        message.textContent = error.message;
+    }
+}
+
+/* REPORTS AND ANALYTICS */
+
+let adminReportsForExport = null;
+
+async function loadAdminReports() {
+    const message = document.getElementById("reportsMessage");
+
+    try {
+        message.textContent = "Loading reports...";
+
+        const token = localStorage.getItem("adminToken");
+
+        if (!token) {
+            message.textContent = "Admin login required.";
+            return;
+        }
+
+        const response = await fetch("/api/admin/reports/summary", {
+            headers:adminHeaders()
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load reports.");
+        }
+
+        const r = data.reports;
+        adminReportsForExport = r;
+
+        const setValue = (id, value) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        };
+
+        const num = value => Number(value) || 0;
+        const money = value => formatAdminMoney(num(value));
+
+        setValue("reportPropertyValue", money(r.properties.total_property_value));
+        setValue("reportPaymentAmount", money(r.payments.completed_amount));
+        setValue("reportAdminEarnings", money(r.payments.admin_earnings));
+        setValue("reportBrokerEarnings", money(r.payments.broker_earnings));
+
+        setValue("reportTotalProperties", num(r.properties.total));
+        setValue("reportAvailableProperties", num(r.properties.available));
+        setValue("reportSoldProperties", num(r.properties.sold));
+        setValue("reportPendingProperties", num(r.properties.pending));
+
+        setValue("reportBuyers", num(r.users.buyers));
+        setValue("reportSellers", num(r.users.sellers));
+        setValue("reportBrokers", num(r.users.brokers));
+
+        setValue("reportTotalLoans", num(r.loans.total));
+        setValue("reportPendingLoans", num(r.loans.pending));
+        setValue("reportApprovedLoans", num(r.loans.approved));
+        setValue("reportRejectedLoans", num(r.loans.rejected));
+
+        setValue("reportTotalSettlements", num(r.settlements.total));
+        setValue("reportPendingSettlements", num(r.settlements.pending));
+        setValue("reportProcessingSettlements", num(r.settlements.processing));
+        setValue("reportCompletedSettlements", num(r.settlements.completed));
+
+        const monthlyTable = document.getElementById("reportMonthlyTable");
+        const monthlyData = r.monthly_payments || [];
+
+        if (!monthlyData.length) {
+            monthlyTable.innerHTML = `<tr><td colspan="3">No completed payment records available.</td></tr>`;
+        } else {
+            monthlyTable.innerHTML = monthlyData.map(item => `
+                <tr>
+                    <td>${escapeAdminHTML(item.month || "N/A")}</td>
+                    <td>${num(item.transactions ?? item.total_transactions)}</td>
+                    <td>${money(item.total_amount ?? item.amount)}</td>
+                </tr>
+            `).join("");
+        }
+
+        message.style.color = "green";
+        message.textContent = "Reports loaded successfully.";
+
+    } catch (error) {
+        console.error("Reports error:", error);
+        message.style.color = "red";
+        message.textContent = error.message || "Failed to load reports.";
+    }
+}
+
+function exportAdminReportsCSV() {
+    if (!adminReportsForExport) {
+        alert("Please refresh and load reports first.");
+        return;
+    }
+
+    const r = adminReportsForExport;
+
+    const rows = [
+        ["EstateInvest - Reports & Analytics"],
+        [],
+        ["Category","Metric","Value"],
+        ["Properties","Total Properties",r.properties.total],
+        ["Properties","Available Properties",r.properties.available],
+        ["Properties","Sold Properties",r.properties.sold],
+        ["Properties","Pending Properties",r.properties.pending],
+        ["Properties","Total Property Value",r.properties.total_property_value],
+        ["Users","Buyers",r.users.buyers],
+        ["Users","Sellers",r.users.sellers],
+        ["Users","Brokers",r.users.brokers],
+        ["Loans","Total Applications",r.loans.total],
+        ["Loans","Pending Applications",r.loans.pending],
+        ["Loans","Approved Applications",r.loans.approved],
+        ["Loans","Rejected Applications",r.loans.rejected],
+        ["Payments","Total Payments",r.payments.total],
+        ["Payments","Completed Payments",r.payments.completed],
+        ["Payments","Pending Payments",r.payments.pending],
+        ["Payments","Failed Payments",r.payments.failed],
+        ["Payments","Completed Amount",r.payments.completed_amount],
+        ["Payments","Admin Earnings",r.payments.admin_earnings],
+        ["Payments","Broker Earnings",r.payments.broker_earnings],
+        ["Settlements","Total Settlements",r.settlements.total],
+        ["Settlements","Pending Settlements",r.settlements.pending],
+        ["Settlements","Processing Settlements",r.settlements.processing],
+        ["Settlements","Completed Settlements",r.settlements.completed],
+        [],
+        ["Monthly Completed Payments"],
+        ["Month","Transactions","Total Amount"]
+    ];
+
+    (r.monthly_payments || []).forEach(item => {
+        rows.push([
+            item.month || "N/A",
+            item.transactions ?? item.total_transactions ?? 0,
+            item.total_amount ?? item.amount ?? 0
+        ]);
+    });
+
+    const csvContent = rows.map(row =>
+        row.map(value => {
+            const text = String(value ?? "");
+            return '"' + text.replace(/"/g,'""') + '"';
+        }).join(",")
+    ).join("\n");
+
+    const blob = new Blob(["\uFEFF" + csvContent], {
+        type:"text/csv;charset=utf-8;"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "EstateInvest_Reports.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+/* ADMIN PROPERTY LOCATION MAP */
+
+let adminPropertyMap = null;
+let adminPropertyMarkers = [];
+
+
+function initializeAdminPropertyMap() {
+    const mapElement = document.getElementById("adminPropertyMap");
+    if (!mapElement) return;
+
+    if (typeof L === "undefined") {
+        document.getElementById("adminMapMessage").textContent =
+            "Map library could not be loaded. Please refresh the page.";
+        return;
+    }
+
+    if (adminPropertyMap) {
+        adminPropertyMap.invalidateSize();
+        return;
+    }
+
+    adminPropertyMap = L.map("adminPropertyMap")
+        .setView([12.9716, 77.5946], 11);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(adminPropertyMap);
+}
+
+async function loadAdminPropertyMap() {
+    const message = document.getElementById("adminMapMessage");
+    if (!message) return;
+
+    message.textContent = "Loading property locations...";
+
+    try {
+        initializeAdminPropertyMap();
+        if (!adminPropertyMap) return;
+
+        const response = await fetch("/api/properties");
+        const properties = await response.json();
+
+        if (!response.ok || !Array.isArray(properties)) {
+            throw new Error("Unable to load property locations.");
+        }
+
+        adminPropertyMarkers.forEach(marker =>
+            adminPropertyMap.removeLayer(marker)
+        );
+        adminPropertyMarkers = [];
+
+        const validProperties = properties.filter(property => {
+            const lat = Number(property.latitude);
+            const lng = Number(property.longitude);
+
+            return Number.isFinite(lat) &&
+                Number.isFinite(lng) &&
+                property.latitude !== null &&
+                property.latitude !== "" &&
+                property.longitude !== null &&
+                property.longitude !== "";
+        });
+
+        if (!validProperties.length) {
+            message.textContent =
+                "No properties with saved latitude and longitude were found.";
+            adminPropertyMap.setView([12.9716, 77.5946], 11);
+            return;
+        }
+
+        validProperties.forEach(property => {
+            const marker = L.marker([
+                Number(property.latitude),
+                Number(property.longitude)
+            ]).addTo(adminPropertyMap);
+
+            marker.bindPopup(`
+                <strong>${escapeAdminHTML(property.title || "Property")}</strong><br>
+                Location: ${escapeAdminHTML(property.location || "-")}<br>
+                Price: ${formatAdminMoney(property.price)}<br>
+                Status: ${escapeAdminHTML(property.status || "-")}<br>
+                Property ID: ${escapeAdminHTML(property.property_id)}
+            `);
+
+            adminPropertyMarkers.push(marker);
+        });
+
+        const group = L.featureGroup(adminPropertyMarkers);
+        adminPropertyMap.fitBounds(group.getBounds().pad(0.15));
+
+        message.textContent =
+            `Showing ${validProperties.length} of ${properties.length} properties with saved map locations.`;
+
+        setTimeout(() => adminPropertyMap.invalidateSize(), 200);
+
+    } catch (error) {
+        console.error("Admin property map error:", error);
+        message.textContent =
+            error.message || "Unable to load property locations.";
+    }
+}
+/* LOAD ALL DASHBOARD DATA */
+
+document.addEventListener("DOMContentLoaded", function() {
+    loadDashboardStats();
+    loadAdminLoans();
+    loadAdminCibil();
+    loadAdminPayments();
+    loadAdminSettlements();
+    loadAdminReports();
+    loadAdminPropertyPlans();
+    loadAdminPropertyMap();
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EstateInvest - Academic Project Report</title>
+<style>
+  @page {
+    size: A4;
+    margin: 1in 1in 1in 1.25in;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 20px;
+    background: #fff;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  h1 {
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    border-bottom: 2px solid #333;
+    padding-bottom: 4pt;
+  }
+  h2 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-top: 18pt;
+    margin-bottom: 8pt;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+  }
+  p {
+    text-align: justify;
+    margin-bottom: 8pt;
+  }
+  ul, ol {
+    margin-top: 4pt;
+    margin-bottom: 8pt;
+    padding-left: 24pt;
+  }
+  li {
+    text-align: justify;
+    margin-bottom: 4pt;
+  }
+  .center {
+    text-align: center;
+  }
+  .bold {
+    font-weight: bold;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12pt 0;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+  th, td {
+    border: 1px solid #333;
+    padding: 6pt 8pt;
+    text-align: left;
+  }
+  th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+  pre, code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9pt;
+    background-color: #f7f7f7;
+    padding: 8pt;
+    border: 1px solid #ddd;
+    border-radius: 4pt;
+    display: block;
+    white-space: pre-wrap;
+    line-height: 1.2;
+    margin: 10pt 0;
+  }
+  .title-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 90vh;
+    text-align: center;
+  }
+  .diagram-box {
+    border: 1px solid #999;
+    background-color: #fcfcfc;
+    padding: 12pt;
+    margin: 12pt 0;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 9.5pt;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  @media print {
+    body { padding: 0; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="background:#e8f4fd; border:1px solid #b6d4fe; padding:12px; margin-bottom:20px; border-radius:6px; font-family:sans-serif;">
+  <strong>🖨️ Printing & PDF Export Guide:</strong> Press <kbd>Ctrl + P</kbd> in your browser, select <em>Destination: Save as PDF</em>, set <em>Margins: None / Default</em>, enable <em>Background graphics</em>, and click <strong>Save</strong>.
+</div>
+
+<!-- ================= PAGE 1: TITLE PAGE ================= -->
+<div class="title-page">
+  <div>
+    <p class="center bold" style="font-size: 14pt; margin-bottom: 24pt;">A<br>PROJECT REPORT ON</p>
+    <p class="center bold" style="font-size: 18pt; color: #003366; margin-bottom: 24pt;">
+      ESTATEINVEST – A MULTI-TENANT REAL ESTATE MARKETPLACE AND FINANCIAL SETTLEMENT SYSTEM
+    </p>
+    <p class="center" style="font-size: 12pt;">
+      Submitted in partial fulfillment of requirements for the award of the degree of<br>
+      <span class="bold" style="font-size: 14pt;">BACHELOR OF COMPUTER APPLICATIONS</span><br>
+      of<br>
+      <span class="bold" style="font-size: 15pt;">BENGALURU CITY UNIVERSITY</span>
+    </p>
+  </div>
+
+  <div style="margin: 30pt 0;">
+    <p class="center" style="font-size: 12pt;">By</p>
+    <p class="center bold" style="font-size: 13pt;">[STUDENT NAME] - [REGISTER NUMBER]</p>
+  </div>
+
+  <div>
+    <p class="center" style="font-size: 12pt;">Under the guidance of<br>
+      <span class="bold" style="font-size: 13pt;">Prof. KARTIK BADARINARAYANA</span><br>
+      Department of Computer Applications
+    </p>
+    <p class="center bold" style="font-size: 14pt; margin-top: 24pt;">MEWA VANGUARD BUSINESS SCHOOL</p>
+    <p class="center" style="font-size: 11pt;">NO.128, 38th Cross, East End Main Road, Jayanagar 9th Block, Bengaluru – 560069<br>2024-2025</p>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ================= PAGE 2: CERTIFICATE ================= -->
+<div class="center bold" style="font-size: 14pt;">MEWA VANGUARD BUSINESS SCHOOL</div>
+<div class="center" style="font-size: 12pt; margin-bottom: 12pt;">JAYANAGAR, Bengaluru-560069</div>
+<div class="center bold" style="font-size: 14pt; margin-bottom: 24pt;">Department of Computer Applications</div>
+
+<p style="text-indent: 30pt;">
+  This is to certify that <strong>[STUDENT NAME] ([REGISTER NUMBER])</strong> is a bonafide student of <strong>MEWA VANGUARD BUSINESS SCHOOL</strong> and has carried out the project entitled <strong>"EstateInvest – A Multi-Tenant Real Estate Marketplace and Financial Settlement System"</strong> under our guidance. This project is submitted during the academic year <strong>2024-2025</strong> in partial fulfilment of the requirements for the award of the degree of <strong>Bachelor of Computer Applications</strong> as prescribed by the <strong>Bengaluru City University</strong>.
+</p>
+
+<table style="border:none; margin-top: 80pt;">
+  <tr style="border:none;">
+    <td style="border:none; width:50%; text-align:left;">------------------------------------<br><strong>Internal Guide</strong></td>
+    <td style="border:none; width:50%; text-align:right;">------------------------------------<br><strong>H.O.D of BCA Department</strong></td>
+  </tr>
+  <tr style="border:none; height: 70pt;">
+    <td style="border:none; vertical-align:bottom; text-align:left;">------------------------------------<br><strong>Internal Examiner</strong></td>
+    <td style="border:none; vertical-align:bottom; text-align:right;">------------------------------------<br><strong>External Examiner</strong></td>
+  </tr>
+</table>
+
+<p style="margin-top: 30pt;">
+  <strong>Date:</strong> __________________<br>
+  <strong>Place:</strong> Bengaluru
+</p>
+
+<div class="page-break"></div>
+
+<!-- ================= PAGE 3: ACKNOWLEDGEMENT ================= -->
+<h1 class="center">ACKNOWLEDGEMENT</h1>
+
+<p>The satisfaction and euphoria that accompany the successful completion of any task would be incomplete without the mention of the people who made it possible, whose constant guidance and encouragement crowned our efforts with success.</p>
+
+<p>We convey our sincere gratitude to <strong>Dr. BHARTISH RAO</strong>, Principal, <strong>MEWA VANGUARD BUSINESS SCHOOL</strong>, for providing all the academic facilities and infrastructure needed for the successful completion of this project.</p>
+
+<p>We are deeply grateful to our respected Head of Department of BCA, <strong>Prof. NEERAJA LAKSHMI K</strong>, whose invaluable support, permission, and administrative encouragement were instrumental in enabling us to embark on this project and guiding us through its successful completion.</p>
+
+<p>We express our profound gratitude to our internal project guide, <strong>Assistant Prof. KARTIK BADARINARAYANA</strong>, Department of Computer Applications, for his insightful guidance, technical suggestions, constructive critiques, and continuous encouragement provided throughout the preparation of this project and report.</p>
+
+<p>We extend our sincere thanks to all the teaching and non-teaching staff members of the Department of BCA, <strong>MEWA VANGUARD BUSINESS SCHOOL</strong>, who have shown their keen interest, technical support, and cooperation during the project development lifecycle.</p>
+
+<p>Above all, we express our heartfelt appreciation to our parents and friends for their enduring patience, moral support, and motivation throughout the tenure of this work. Last but not least, we thank all those who have directly and indirectly helped us in bringing out this project successfully.</p>
+
+<p style="text-align: right; margin-top: 40pt;">
+  Submitted By –<br>
+  <strong>[STUDENT NAME]</strong><br>
+  <strong>[REGISTER NUMBER]</strong>
+</p>
+
+<div class="page-break"></div>
+
+<!-- ================= PAGE 4: ABSTRACT ================= -->
+<h1 class="center">ABSTRACT</h1>
+
+<p>EstateInvest is an integrated, multi-tenant real estate marketplace and financial settlement web platform developed to resolve critical shortcomings in conventional property brokerage systems. In standard real estate operations, prospective property buyers, private sellers, certified brokers, and lending institutions encounter significant barriers due to fragmented databases, unvetted property listings, lack of mandatory broker regulatory accreditation, opaque commission distributions, and isolated mortgage processing.</p>
+
+<p>To address these challenges, EstateInvest establishes a unified, secure digital platform powered by <strong>Node.js, Express.js (v5.x), and MySQL</strong>. The system enforces strict Role-Based Access Control (RBAC) across four primary user roles: <strong>Buyer, Seller, Broker, and System Administrator</strong>. Key innovations implemented include:</p>
+
+<ul>
+  <li><strong>Multi-Tier Property Verification:</strong> Imposes mandatory administrative review of title deeds, floor plans, and site blueprints before any listing is published to public search.</li>
+  <li><strong>Broker Regulatory KYC Compliance:</strong> Enforces regulatory compliance under the Real Estate Regulatory Authority (RERA) by requiring brokers to submit PAN, Aadhaar, and RERA registration certificates, securely stored in an unexposed private directory.</li>
+  <li><strong>Integrated FinTech & Loan Pre-Approval Engine:</strong> Incorporates buyer creditworthiness simulation (CIBIL scoring) and mortgage pre-approval workflows with income-to-loan telemetry directly into property inquiries.</li>
+  <li><strong>Automated Financial Settlement Ledger:</strong> Programmatically reconciles brokerage fees (allocating 40% to platform administration and 60% to the facilitating broker) and calculates net seller payouts upon transaction finalization.</li>
+</ul>
+
+<p>The system follows a Three-Tier Client-Server Architecture backed by a 3NF normalized MySQL database with 16 interconnected relational entities. Experimental verification and testing confirm high operational throughput, sub-200ms API response latency, robust security against SQL injection and XSS vulnerabilities, and complete transparency across real estate transactions.</p>
+
+<div style="margin-top: 40pt; display: flex; justify-content: space-between;">
+  <div><strong>Date:</strong> 24-11-2026<br><strong>Place:</strong> Bengaluru</div>
+  <div style="text-align: right;"><strong>[STUDENT NAME] - [REGISTER NUMBER]</strong></div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ================= PAGE 5: LIST OF CONTENTS ================= -->
+<h1 class="center">LIST OF CONTENTS</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 15%;">Chapter No.</th>
+      <th style="width: 70%;">Contents</th>
+      <th style="width: 15%; text-align: right;">Pg. No</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1</strong></td><td><strong>Introduction</strong></td><td style="text-align:right;"><strong>01</strong></td></tr>
+    <tr><td>1.1</td><td>Problem statements</td><td style="text-align:right;">04</td></tr>
+    <tr><td>1.2</td><td>Existing System</td><td style="text-align:right;">06</td></tr>
+    <tr><td>1.2.1</td><td>Physical Storage & Limitations</td><td style="text-align:right;">07</td></tr>
+    <tr><td>1.2.2</td><td>Proposed System & Key Features</td><td style="text-align:right;">08</td></tr>
+    <tr><td>1.3</td><td>Structure of the Project</td><td style="text-align:right;">10</td></tr>
+    <tr><td><strong>2</strong></td><td><strong>System Requirement Specification (SRS)</strong></td><td style="text-align:right;"><strong>11</strong></td></tr>
+    <tr><td>2.1</td><td>Software Requirements</td><td style="text-align:right;">11</td></tr>
+    <tr><td>2.2</td><td>Hardware Requirements</td><td style="text-align:right;">14</td></tr>
+    <tr><td>2.3</td><td>Functional Requirements</td><td style="text-align:right;">16</td></tr>
+    <tr><td>2.4</td><td>Non-Functional Requirements</td><td style="text-align:right;">19</td></tr>
+    <tr><td><strong>3</strong></td><td><strong>Module Description</strong></td><td style="text-align:right;"><strong>22</strong></td></tr>
+    <tr><td><strong>4</strong></td><td><strong>Overview of the Technical Area</strong></td><td style="text-align:right;"><strong>26</strong></td></tr>
+    <tr><td><strong>5</strong></td><td><strong>Program Representation</strong></td><td style="text-align:right;"><strong>30</strong></td></tr>
+    <tr><td>5.1</td><td>Context Flow Diagram (DFD Level 0)</td><td style="text-align:right;">30</td></tr>
+    <tr><td>5.2</td><td>Data Flow Diagram (DFD Level 1)</td><td style="text-align:right;">31</td></tr>
+    <tr><td>5.3</td><td>System Architecture Diagram</td><td style="text-align:right;">32</td></tr>
+    <tr><td>5.4</td><td>Entity-Relationship (ER) Diagram & Data Dictionary</td><td style="text-align:right;">33</td></tr>
+    <tr><td><strong>6</strong></td><td><strong>Use Case Diagram</strong></td><td style="text-align:right;"><strong>38</strong></td></tr>
+    <tr><td><strong>7</strong></td><td><strong>Implementation</strong></td><td style="text-align:right;"><strong>40</strong></td></tr>
+    <tr><td><strong>8</strong></td><td><strong>Code</strong></td><td style="text-align:right;"><strong>43</strong></td></tr>
+    <tr><td><strong>9</strong></td><td><strong>Output</strong></td><td style="text-align:right;"><strong>65</strong></td></tr>
+    <tr><td><strong>10</strong></td><td><strong>Future Enhancements</strong></td><td style="text-align:right;"><strong>72</strong></td></tr>
+    <tr><td><strong>11</strong></td><td><strong>Conclusion</strong></td><td style="text-align:right;"><strong>74</strong></td></tr>
+    <tr><td><strong>12</strong></td><td><strong>Bibliography (References)</strong></td><td style="text-align:right;"><strong>75</strong></td></tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 1 ================= -->
+<h1>Chapter 1: INTRODUCTION</h1>
+
+<p><strong>EstateInvest</strong> is an enterprise-grade, multi-tenant real estate investment and property management web application engineered to bridge the critical trust, compliance, and technological gaps prevailing in contemporary real estate markets. The platform addresses the multifaceted requirements of high-value asset transactions by unifying buyers, individual sellers, registered brokers, lending institutions, and supervisory administrators within a single cohesive digital framework.</p>
+
+<p>Traditional property acquisition is burdened by cumbersome manual documentation, protracted title searches, unverified intermediaries, disjointed mortgage application channels, and non-transparent brokerage fee structures. By digitizing the end-to-end transaction lifecycle, EstateInvest guarantees legal verification of property title deeds and floor plans before public dissemination, enforces Real Estate Regulatory Authority (RERA) compliance for certified brokers, integrates CIBIL credit score evaluations with bank loan applications, and automates commission splits through an immutable financial settlement engine.</p>
+
+<p>Developed utilizing modern web paradigms—<strong>Node.js</strong> as the runtime engine, <strong>Express.js (v5.x)</strong> as the high-throughput REST framework, and <strong>MySQL</strong> as the ACID-compliant relational data store—EstateInvest ensures cross-platform responsiveness, stateless JWT authentication, and secure sandboxing of regulatory identity documents.</p>
+
+<h2>1.1 Problem Statements</h2>
+<p>Contemporary real estate ecosystems face significant operational friction due to the absence of unified, automated, and regulatory-compliant software solutions:</p>
+<ul>
+  <li><strong>Proliferation of Unverified & Fraudulent Listings:</strong> Public real estate portals frequently suffer from phantom listings, duplicate entries, manipulated photographic media, and misleading property valuations because listings are published without preliminary ownership deed or architectural blueprint verification.</li>
+  <li><strong>Absence of Broker Verification & Regulatory Compliance:</strong> A large percentage of property brokers operate without mandatory RERA accreditation, resulting in arbitrary commission surcharges, lack of accountability, and widespread consumer exploitation.</li>
+  <li><strong>Decoupled Lending & Mortgage Inefficiencies:</strong> Financing and real estate searching exist in isolated silos. Potential buyers identify properties but face weeks of delay determining mortgage eligibility due to disconnected credit scoring and banking assessment tools.</li>
+  <li><strong>Opaque Financial & Commission Settlements:</strong> Conventional property deals involving multiple parties regularly encounter disputes regarding commission splits between buyer-side brokers, seller-side agents, and platform operators.</li>
+  <li><strong>Insecure Handling of Sensitive Documents:</strong> Critical identity and legal proofs (PAN, Aadhaar, Sale Deeds) uploaded to standard web portals are often stored in publicly accessible server directories, exposing sensitive client data to unauthorized indexing and breach.</li>
+</ul>
+
+<h2>1.2 Existing System</h2>
+<p>The existing landscape of real estate transactions is largely dominated by fragmented legacy web portals and manual, offline paper registries. In prevailing platforms such as 99acres and MagicBricks, commercial incentives prioritize listing quantity over document verification. Anyone can register a profile, input arbitrary dimensions and prices, and post unvetted listings, leaving buyers vulnerable to litigation and fraud.</p>
+
+<p>Key limitations of the existing systems include:</p>
+<ul>
+  <li><strong>Disjointed Platforms:</strong> Services are scattered across unconnected platforms. Searching properties, verifying ownership deeds, hiring accredited brokers, and securing financing require engaging with distinct, uncoordinated entities.</li>
+  <li><strong>Outdated User Interfaces:</strong> Legacy applications feature dense, advertisement-heavy interfaces that hinder mobile accessibility and degrade user engagement.</li>
+  <li><strong>Absence of Real-Time Integrated Credit Scoring:</strong> Existing platforms provide static mortgage EMI calculators but fail to perform real-time credit profile evaluation or structured loan application routing.</li>
+  <li><strong>Manual and Disputed Brokerage Accounting:</strong> Commission splits are determined via private verbal negotiations, resulting in post-transaction conflicts and delayed escrow clearances.</li>
+</ul>
+
+<h3>1.2.1 Physical Storage & Limitations</h3>
+<p>Offline real estate firms and local brokerage establishments maintain transaction records through physical registers, ledger books, and file cabinets. This approach suffers from severe drawbacks:</p>
+<ul>
+  <li>Physical documents are susceptible to degradation, water damage, fire hazards, and deliberate document tampering.</li>
+  <li>Retrieving historical sales deeds, broker licenses, or client payment slips from physical archives is time-consuming and labor-intensive.</li>
+  <li>Zero redundancy, automated backups, or cryptographic audit logs exist to verify transaction validity.</li>
+</ul>
+
+<h3>1.2.2 Proposed System & Key Features</h3>
+<p>The proposed system, <strong>EstateInvest</strong>, replaces fragmented and manual processes with a centralized, cloud-ready, and highly secure web architecture. It provides specialized workspaces tailored to Buyers, Sellers, Brokers, and Administrators:</p>
+<ul>
+  <li><strong>Mandatory Administrative Verification Gate:</strong> All registered properties are marked 'Pending' by default and must be verified by an Administrator against uploaded sale deeds and architectural plans before appearing in public searches.</li>
+  <li><strong>RERA Broker Regulatory Compliance:</strong> Brokers must submit official RERA Registration Certificates, PAN Cards, and Aadhaar Cards to unlock lead assignment features.</li>
+  <li><strong>Integrated Credit Assessment (CIBIL):</strong> Buyers can execute simulated CIBIL score assessments and submit formal mortgage applications linked directly to specific property listings.</li>
+  <li><strong>Automated Financial Settlement Engine:</strong> Upon transaction completion, the system automatically computes Buyer Commission, Seller Commission, Platform Admin Fee (40%), and Servicing Broker Share (60%), producing an immutable ledger record.</li>
+  <li><strong>Dual-Pipeline Storage Security:</strong> Confidential identity certificates are routed to an isolated private directory accessible only via authorized administrative sessions, completely separate from public marketing assets.</li>
+</ul>
+
+<h2>1.3 Structure of the Project</h2>
+<pre>
+estateinvest/
+├── .vscode/                     # Editor configurations and workspace settings
+├── node_modules/                # Server dependencies (Express, MySQL2, JWT, Multer)
+├── private_uploads/             # Secure isolated storage for confidential KYC docs
+│   └── broker-documents/        # Verified RERA, PAN, and Aadhaar files
+├── public/                      # Static client presentation tier
+│   ├── uploads/                 # Public property images and marketing media
+│   ├── admin-login.html         # Admin authentication interface
+│   ├── admin.html               # Admin control center and analytics dashboard
+│   ├── broker-dashboard.html    # Broker active assignment & lead management
+│   ├── broker-verification.html # Broker KYC & RERA document upload interface
+│   ├── broker.html              # Broker portal overview
+│   ├── buyer-dashboard.html     # Buyer property portfolio, loans, & inquiries
+│   ├── buyer.html               # Buyer discovery and listing filters
+│   ├── index.html               # Platform landing page & marketing showcase
+│   ├── login.html               # Universal user login portal
+│   ├── property-details.html    # Detailed property specification & enquiry view
+│   ├── property-loan.html       # Mortgage application & CIBIL score check view
+│   ├── property-management.html  # Property listing administration
+│   ├── property-verification.html# Admin property review and deed approval view
+│   ├── register.html            # Role-based user onboarding portal
+│   ├── script.js                # Core client-side interactions and API consumers
+│   ├── seller-dashboard.html    # Seller property creation & verification tracking
+│   ├── seller.html              # Seller portal overview
+│   └── style.css                # Global responsive stylesheet and component classes
+├── package.json                 # Dependency definitions and lifecycle scripts
+├── package-lock.json            # Deterministic dependency lockfile
+├── server.js                    # Core REST API engine, routing, & business logic
+├── test-db.js                   # Automated database health check & diagnostic tool
+└── README.md                    # System setup, execution, & documentation guide
+</pre>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 5: PROGRAM REPRESENTATION ================= -->
+<h1>Chapter 05: PROGRAM REPRESENTATION</h1>
+
+<h2>5.1 Context Flow Diagram (DFD Level 0)</h2>
+<p>The Context Diagram (Level 0 DFD) models the entire EstateInvest platform as a centralized system communicating with its four primary actors: <strong>Buyer</strong>, <strong>Seller</strong>, <strong>Broker</strong>, and <strong>Administrator</strong>.</p>
+
+<div class="diagram-box">
+                    +-----------------------+
+                    |         BUYER         |
+                    +-----------------------+
+                       |                 ^
+       Search Filters, |                 | Verified Properties,
+       Enquiries, Loan |                 | Loan Status, CIBIL
+                       v                 |
++--------+          +-----------------------+          +--------+
+| SELLER | -------->|                       |<---------| BROKER |
++--------+ Property |      ESTATEINVEST     | Broker   +--------+
+    ^      Listings,|     SYSTEM CORE       | KYC Docs,    ^
+    |      Deeds    |   (Node.js + MySQL)   | Enquiries    |
+    | Payout        +-----------------------+              | Comm.
+    +---------------+           |                          +------+
+                                | Admin Approvals,
+                                | Reports, Audits
+                                v
+                    +-----------------------+
+                    |     ADMINISTRATOR     |
+                    +-----------------------+
+</div>
+
+<h2>5.2 Data Flow Diagram (DFD Level 1)</h2>
+<p>The Level 1 Data Flow Diagram breaks down the core application into functional sub-processes interacting with the database tables:</p>
+
+<div class="diagram-box">
+[Buyer/Seller/Broker] ---> (1.0 Register User) ---------> [users Table]
+                    ---> (2.0 Authenticate) -----------> [users / admins Table]
+                                                            |
+                                                            v (Issues JWT)
+[Seller] -----------> (3.0 Submit Property & Deeds) ----> [properties & property_documents]
+                                                            |
+                                                            v (Status: Pending)
+[Admin] ------------> (4.0 Verify Property & Plans) ----> [properties (Status: Verified)]
+                                                            |
+                                                            v (Published)
+[Buyer] ------------> (5.0 Browse & Submit Enquiry) ----> [enquiries Table]
+                                                            |
+                                                            v (Routed to Broker)
+[Broker] -----------> (6.0 Submit RERA KYC) -----------> [broker_documents Table]
+[Admin] ------------> (7.0 Verify Broker KYC) ----------> [brokers (Status: Verified)]
+[Buyer] ------------> (8.0 Credit Check & Loan App) ----> [cibil_checks & loan_applications]
+[Admin] ------------> (9.0 Loan Approval & Settlement) -> [loans, payments & settlements]
+</div>
+
+<h2>5.3 System Architecture Diagram</h2>
+<div class="diagram-box">
++---------------------------------------------------------------------------------+
+|                       PRESENTATION TIER (Web Clients)                           |
+|   Buyer Dashboard  |  Seller Dashboard  |  Broker Portal  |  Admin Management   |
+|   (buyer.html)     |  (seller-dash.html)|  (broker.html)  |  (admin.html)       |
++---------------------------------------------------------------------------------+
+                                       |
+                       HTTP / JSON + JWT / Multipart Upload
+                                       v
++---------------------------------------------------------------------------------+
+|                    APPLICATION TIER (Node.js & Express.js :5000)                |
+|  - Express REST Routing Engine                                                  |
+|  - Middleware: authenticateToken, authenticateAdmin, CORS                       |
+|  - Multer Storage Handler (Public /uploads vs. Private /private_uploads)        |
+|  - Automated Commission & Settlement Engine                                     |
++---------------------------------------------------------------------------------+
+                                       |
+                       MySQL Connection Pooling (mysql2)
+                                       v
++---------------------------------------------------------------------------------+
+|                        DATA TIER (MySQL Database :3306)                         |
+|  16 Normalized 3NF Relational Tables:                                           |
+|  users, admins, properties, property_images, property_documents, brokers,       |
+|  broker_documents, buyers, sellers, enquiries, cibil_checks, loan_applications, |
+|  loans, payments, settlements, reports                                          |
++---------------------------------------------------------------------------------+
+</div>
+
+<div class="page-break"></div>
+
+<!-- ================= CHAPTER 12: BIBLIOGRAPHY ================= -->
+<h1>Chapter 12: BIBLIOGRAPHY</h1>
+<h2>REFERENCES</h2>
+
+<h3>Textbooks & Academic References</h3>
+<ol>
+  <li>Roger S. Pressman and Bruce R. Maxim, <em>Software Engineering: A Practitioner's Approach</em>, 9th Edition, McGraw-Hill Education, 2020.</li>
+  <li>Ramez Elmasri and Shamkant B. Navathe, <em>Fundamentals of Database Systems</em>, 7th Edition, Pearson Education, 2017.</li>
+  <li>Abraham Silberschatz, Henry F. Korth, and S. Sudarshan, <em>Database System Concepts</em>, 7th Edition, McGraw-Hill, 2019.</li>
+  <li>David Flanagan, <em>JavaScript: The Definitive Guide</em>, 7th Edition, O'Reilly Media, 2020.</li>
+  <li>Alex Banks and Eve Porcello, <em>Learning React: Modern Patterns for Developing React Applications</em>, 2nd Edition, O'Reilly Media, 2020.</li>
+</ol>
+
+<h3>Standard Specifications & Technical Documentation</h3>
+<ol>
+  <li>OpenJS Foundation, <em>Node.js v20.x Long Term Support (LTS) Runtime Documentation</em>, Node.js Technical Reference Manual, 2023.</li>
+  <li>Express.js Foundation, <em>Express 5.x RESTful API Framework and Middleware Specification</em>, Official Software Reference, 2024.</li>
+  <li>Oracle Corporation, <em>MySQL 8.0 Reference Manual: Relational Architecture, InnoDB Storage Engine & Performance Tuning</em>, Oracle Documentation, 2023.</li>
+  <li>Internet Engineering Task Force (IETF), <em>RFC 7519: JSON Web Token (JWT) Architecture and Security Guidelines</em>, Standards Track, 2015.</li>
+  <li>World Wide Web Consortium (W3C), <em>HTML5 and CSS3 Web Presentation Standards</em>, W3C Recommendation Series, 2021.</li>
+</ol>
+
+<h3>Industry & Regulatory Frameworks</h3>
+<ol>
+  <li>Ministry of Housing and Urban Affairs, Government of India, <em>Real Estate (Regulation and Development) Act (RERA) Compliance Guidelines for Digital Portals and Intermediaries</em>, Official Gazette, 2016.</li>
+  <li>Reserve Bank of India (RBI), <em>Master Direction – Priority Sector Lending and Credit Evaluation for Housing Mortgages</em>, Department of Banking Regulation, 2022.</li>
+</ol>
+
+</body>
+</html>

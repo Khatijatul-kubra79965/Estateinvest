@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Seller Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#243d32;--green2:#365846;--gold:#b99a64;--bg:#f4f6f5;--ink:#24312b;--muted:#718078;--line:#e2e9e4;--white:#fff}
+body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--green);color:#fff;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:0 3px 14px #17251e22}
+.brand{font-size:22px;font-weight:750;letter-spacing:.2px}
+.brand span{color:#d7bd8c}
+.header-right{display:flex;align-items:center;gap:16px}
+.welcome{color:#e8eee9;font-size:14px}
+button{border:0;border-radius:8px;padding:10px 15px;font:600 14px inherit;cursor:pointer;transition:.15s}
+button:disabled{opacity:.6;cursor:not-allowed}
+.logout{background:#fff;color:var(--green)}
+.primary{background:var(--green);color:#fff}
+.primary:hover{background:var(--green2)}
+.secondary{background:#edf2ee;color:var(--green);border:1px solid var(--line)}
+.edit-btn{background:#e9f0eb;color:#28523a;margin:2px}
+.delete-btn{background:#fff0ee;color:#a33b32;margin:2px}
+main{width:min(1240px,92%);margin:28px auto 60px}
+.intro{margin-bottom:22px}
+.intro h1{font-size:27px;color:var(--green);margin-bottom:4px}
+.intro p{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0 26px}
+.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 16px #20372a08}
+.stat{padding:18px}
+.stat small{color:var(--muted);display:block;font-size:13px}
+.stat strong{font-size:27px;color:var(--green);display:block;margin-top:4px}
+.panel{padding:22px;margin:18px 0}
+.panel h2{font-size:19px;color:var(--green);margin-bottom:5px}
+.subtext{color:var(--muted);font-size:13px;margin-bottom:17px}
+.profile-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.profile-item{background:#f7f9f7;border:1px solid var(--line);border-radius:9px;padding:12px}
+.profile-item small{display:block;color:var(--muted);font-size:12px}
+.profile-item strong{overflow-wrap:anywhere}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:650;color:#3e5146}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d6e0d9;border-radius:8px;background:#fff;color:var(--ink);font:14px "Segoe UI",Arial,sans-serif;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green2);box-shadow:0 0 0 3px #36584616}
+input[type=file]{padding:8px}
+input[type=hidden]{display:none}
+.inline{display:flex;gap:8px;align-items:center}
+.inline input{flex:1}
+.inline button{white-space:nowrap}
+#propertyMap{height:330px;width:100%;border-radius:10px;border:1px solid var(--line);z-index:1;margin-top:8px}
+.map-help{font-size:12px;color:var(--muted);margin-top:7px}
+.map-message{font-size:13px;color:var(--green2);margin-top:5px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.message{font-size:13px;margin-top:10px;min-height:18px}
+.success-message{color:#207443}
+.error-message{color:#b13c32}
+.table-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:#f5f8f5;color:#43574a;font-weight:700;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:25px;white-space:normal}
+.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#f2eee4;color:#866a32;font-size:11px;font-weight:700;text-transform:capitalize}
+.status.available,.status.verified,.status.completed{background:#e7f4eb;color:#267243}
+.status.sold{background:#e9edf5;color:#4b5e82}
+.status.rejected,.status.failed{background:#fdebea;color:#a33b32}
+.status.pending{background:#fff4df;color:#8b6724}
+.note{background:#f7f8f5;border-left:3px solid var(--gold);padding:11px 13px;border-radius:5px;color:#59665e;font-size:12px;margin-top:12px}
+footer{text-align:center;color:#849087;font-size:12px;padding:20px}
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+header{padding:15px 4%}
+.header-right{width:100%;justify-content:space-between}
+main{width:94%;margin-top:20px}
+.panel{padding:16px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.intro h1{font-size:23px}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat strong{font-size:23px}
+.profile-grid{grid-template-columns:1fr 1fr}
+#propertyMap{height:280px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">Estate<span>Invest</span></div>
+  <div class="header-right">
+    <div class="welcome">Welcome, <strong id="sellerName">Seller</strong></div>
+    <button class="logout" type="button" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<main>
+
+<section class="intro">
+  <h1>Seller Dashboard</h1>
+  <p>Manage your property listings, documents, photos and settlement details.</p>
+</section>
+
+<section class="stats" aria-label="Property summary">
+  <div class="stat"><small>Total Properties</small><strong id="totalCount">0</strong></div>
+  <div class="stat"><small>Available Properties</small><strong id="availableCount">0</strong></div>
+  <div class="stat"><small>Sold Properties</small><strong id="soldCount">0</strong></div>
+  <div class="stat"><small>Pending Properties</small><strong id="pendingCount">0</strong></div>
+</section>
+
+<section class="panel">
+  <h2>My Seller Profile</h2>
+  <p class="subtext">Your registered account details.</p>
+  <div class="profile-grid">
+    <div class="profile-item"><small>Full Name</small><strong id="profileName">-</strong></div>
+    <div class="profile-item"><small>Email</small><strong id="profileEmail">-</strong></div>
+    <div class="profile-item"><small>Phone</small><strong id="profilePhone">-</strong></div>
+    <div class="profile-item"><small>Seller ID</small><strong id="profileSellerId">Loading...</strong></div>
+  </div>
+</section>
+
+<section class="panel" id="propertyFormSection">
+  <h2 id="formHeading">Register New Property</h2>
+  <p class="subtext">Enter the property details and select its exact location on the map.</p>
+
+  <form id="propertyRegistrationForm">
+    <input type="hidden" id="propertyId">
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="propertyTitle">Property Title *</label>
+        <input id="propertyTitle" required maxlength="180" placeholder="e.g. 2 BHK Apartment">
+      </div>
+
+      <div class="field">
+        <label for="propertyType">Property Type *</label>
+        <select id="propertyType" required>
+          <option value="">Select property type</option>
+          <option value="Apartment">Apartment</option>
+          <option value="Independent House">Independent House</option>
+          <option value="Villa">Villa</option>
+          <option value="Commercial">Commercial</option>
+          <option value="Office Space">Office Space</option>
+          <option value="Shop">Shop</option>
+          <option value="Plot">Plot</option>
+          <option value="Agricultural Land">Agricultural Land</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="propertyCategory">Property Category *</label>
+        <select id="propertyCategory" required>
+          <option value="Built">Built</option>
+          <option value="Non-Built">Non-Built</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="listingPurpose">Listing Purpose *</label>
+        <select id="listingPurpose" required>
+          <option value="Sale">Sale</option>
+          <option value="Rent">Rent</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="propertyLocation">Full Property Address *</label>
+        <input id="propertyLocation" required placeholder="Street, area, city, state">
+      </div>
+
+      <div class="field full">
+        <label>Choose Property Location *</label>
+        <div class="inline">
+          <button class="secondary" id="findPropertyLocation" type="button">Find on Map</button>
+          <span class="map-help">Or click directly on the map to place the marker.</span>
+        </div>
+        <div id="propertyMap"></div>
+        <div class="map-message" id="mapLocationMessage">Please select the property's location on the map.</div>
+        <input type="hidden" id="propertyLatitude">
+        <input type="hidden" id="propertyLongitude">
+      </div>
+
+      <div class="field" id="priceGroup">
+        <label for="propertyPrice">Sale Price (₹) *</label>
+        <input type="number" id="propertyPrice" min="1" step="1" placeholder="Enter sale price">
+      </div>
+
+      <div class="field">
+        <label for="propertyStatus">Listing Status *</label>
+        <select id="propertyStatus">
+          <option value="Available">Available</option>
+          <option value="Pending">Pending</option>
+          <option value="Sold">Sold</option>
+        </select>
+      </div>
+
+      <div id="builtFields" class="field full">
+        <div class="form-grid">
+          <div class="field">
+            <label for="furnishingStatus">Furnishing Status *</label>
+            <select id="furnishingStatus">
+              <option value="">Select furnishing</option>
+              <option value="Furnished">Furnished</option>
+              <option value="Semi-Furnished">Semi-Furnished</option>
+              <option value="Unfurnished">Unfurnished</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="floorPlanFile">Floor Plan (PDF/JPG/PNG, max 5 MB)</label>
+            <input type="file" id="floorPlanFile" accept=".pdf,.jpg,.jpeg,.png">
+            <small id="floorPlanInfo" class="map-help"></small>
+          </div>
+        </div>
+      </div>
+
+      <div id="nonBuiltFields" class="field full">
+        <div class="form-grid">
+          <div class="field">
+            <label for="plotArea">Plot Area (sq. ft.) *</label>
+            <input type="number" id="plotArea" min="1" step="any" placeholder="Enter plot area">
+          </div>
+          <div class="field">
+            <label for="sitePlanFile">Site Plan (PDF/JPG/PNG, max 5 MB)</label>
+            <input type="file" id="sitePlanFile" accept=".pdf,.jpg,.jpeg,.png">
+            <small id="sitePlanInfo" class="map-help"></small>
+          </div>
+        </div>
+      </div>
+
+      <div id="rentalFields" class="field full">
+        <div class="form-grid">
+          <div class="field">
+            <label for="monthlyRent">Monthly Rent (₹) *</label>
+            <input type="number" id="monthlyRent" min="1" step="1">
+          </div>
+          <div class="field">
+            <label for="securityDeposit">Security Deposit (₹) *</label>
+            <input type="number" id="securityDeposit" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="availableFrom">Available From *</label>
+            <input type="date" id="availableFrom">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="note">
+      Property ownership documents (such as Sale Deed or Title Deed) must also be uploaded in the Property Documents section. Admin verification is required before a property can be shown as verified.
+    </div>
+
+    <div class="form-actions">
+      <button class="primary" id="saveButton" type="submit">Register Property</button>
+      <button class="secondary" id="cancelEditButton" type="button" hidden onclick="resetPropertyForm()">Cancel Edit</button>
+    </div>
+
+    <div id="formMessage" class="message"></div>
+    <div id="errorMessage" class="message error-message"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>My Properties</h2>
+  <p class="subtext">View, edit or delete your registered properties and check their verification status.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Title</th><th>Type</th><th>Location</th>
+          <th>Price</th><th>Listing Status</th><th>Verification</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="propertyTable">
+        <tr><td colspan="8" class="empty">Loading properties...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Upload Property Documents</h2>
+  <p class="subtext">Upload the applicable ownership and supporting documents for admin review.</p>
+
+  <form id="documentForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="documentProperty">Select Property *</label>
+        <select id="documentProperty" required>
+          <option value="">Loading properties...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="documentName">Document Type *</label>
+        <select id="documentName" required>
+          <option value="">Select document type</option>
+          <option value="Sale Deed">Sale Deed</option>
+          <option value="Title Deed">Title Deed</option>
+          <option value="Encumbrance Certificate">Encumbrance Certificate</option>
+          <option value="Khata Certificate">Khata Certificate</option>
+          <option value="Property Tax Receipt">Property Tax Receipt</option>
+          <option value="Approved Building Plan">Approved Building Plan</option>
+          <option value="Occupancy Certificate">Occupancy Certificate</option>
+          <option value="Completion Certificate">Completion Certificate</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="documentNumber">Document Number *</label>
+        <input id="documentNumber" required maxlength="100" placeholder="Enter document number">
+      </div>
+
+      <div class="field">
+        <label for="documentFile">Choose File * (PDF/JPG/PNG, max 5 MB)</label>
+        <input type="file" id="documentFile" accept=".pdf,.jpg,.jpeg,.png" required>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary" id="documentSubmitButton" type="submit">Upload Document</button>
+    </div>
+    <div id="documentMessage" class="message"></div>
+  </form>
+
+  <h3 style="font-size:15px;color:var(--green);margin-top:22px">Submitted Documents</h3>
+  <p id="documentListMessage" class="subtext" style="margin:4px 0"></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Document ID</th><th>Property</th><th>Document</th>
+          <th>Document Number</th><th>Status</th><th>Rejection Reason</th><th>File</th>
+        </tr>
+      </thead>
+      <tbody id="documentTable">
+        <tr><td colspan="7" class="empty">Loading documents...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">Upload clear scanned copies. Keep the original physical documents safely with you.</div>
+</section>
+
+<section class="panel">
+  <h2>Upload Property Photos</h2>
+  <p class="subtext">Add up to five property photos (JPG, PNG or WEBP; maximum 5 MB each).</p>
+
+  <form id="photoForm">
+    <div class="form-grid">
+      <div class="field">
+        <label for="photoProperty">Select Property *</label>
+        <select id="photoProperty" required>
+          <option value="">Loading properties...</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="propertyPhotos">Choose Photos *</label>
+        <input type="file" id="propertyPhotos" accept=".jpg,.jpeg,.png,.webp" multiple required>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="primary" id="photoSubmitButton" type="submit">Upload Property Photos</button>
+    </div>
+    <div id="photoMessage" class="message"></div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>My Settlements</h2>
+  <p class="subtext">Your seller payout and commission details appear here after a completed full payment and admin settlement generation.</p>
+  <p id="sellerSettlementMessage" class="subtext" style="margin:4px 0"></p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Settlement ID</th><th>Property</th><th>Property Price</th>
+          <th>Broker Commission</th><th>Seller Payout</th><th>Status</th><th>Settlement Date</th>
+        </tr>
+      </thead>
+      <tbody id="sellerSettlementTable">
+        <tr><td colspan="7" class="empty">Loading settlements...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>© EstateInvest · Seller Portal</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+"use strict";
+
+const user = JSON.parse(localStorage.getItem("estateUser") || "null");
+const token = localStorage.getItem("estateToken");
+
+const propertyForm = document.getElementById("propertyRegistrationForm");
+const propertyCategory = document.getElementById("propertyCategory");
+const listingPurpose = document.getElementById("listingPurpose");
+const priceInput = document.getElementById("propertyPrice");
+const priceGroup = document.getElementById("priceGroup");
+
+const documentForm = document.getElementById("documentForm");
+const photoForm = document.getElementById("photoForm");
+
+let sellerProperties = [];
+let propertyMap = null;
+let propertyMarker = null;
+
+// ============================================================
+// COMMON FUNCTIONS
+// ============================================================
+
+function escapeHTML(value) {
+    return String(value ?? "-").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function showMessage(id, message, success = false) {
+    const element = document.getElementById(id);
+    if (!element) return;
+
+    element.className = success
+        ? "message success-message"
+        : "message error-message";
+
+    element.textContent = message;
+}
+async function readJsonResponse(response) {
+    const responseText = await response.text();
+
+    try {
+        return JSON.parse(responseText);
+    } catch (error) {
+        console.error("API URL:", response.url);
+        console.error("HTTP Status:", response.status);
+        console.error("Server Response:", responseText.substring(0, 500));
+
+        throw new Error(
+            "Server API error. URL: " +
+            response.url +
+            " | HTTP Status: " +
+            response.status
+        );
+    }
+}
+// ============================================================
+// PROPERTY MAP
+// ============================================================
+
+function initializePropertyMap() {
+    const mapElement = document.getElementById("propertyMap");
+
+    if (!mapElement || propertyMap) return;
+
+    if (typeof L === "undefined") {
+        console.error("Leaflet library has not loaded.");
+        document.getElementById("mapLocationMessage").textContent =
+            "Map could not load. Please refresh the page.";
+        return;
+    }
+
+    propertyMap = L.map("propertyMap").setView(
+        [15.3173, 75.7139],
+        7
+    );
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(propertyMap);
+
+    propertyMap.on("click", function(event) {
+        setPropertyMapLocation(
+            event.latlng.lat,
+            event.latlng.lng
+        );
+    });
+
+    setTimeout(() => {
+        if (propertyMap) propertyMap.invalidateSize();
+    }, 300);
+}
+
+function setPropertyMapLocation(latitude, longitude) {
+    latitude = Number(latitude);
+    longitude = Number(longitude);
+
+    if (
+        !Number.isFinite(latitude) ||
+        !Number.isFinite(longitude) ||
+        latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180
+    ) {
+        return;
+    }
+
+    initializePropertyMap();
+
+    if (!propertyMap) return;
+
+    document.getElementById("propertyLatitude").value = latitude;
+    document.getElementById("propertyLongitude").value = longitude;
+
+    if (propertyMarker) {
+        propertyMarker.setLatLng([latitude, longitude]);
+    } else {
+        propertyMarker = L.marker([latitude, longitude])
+            .addTo(propertyMap);
+    }
+
+    propertyMap.setView([latitude, longitude], 16);
+
+    document.getElementById("mapLocationMessage").textContent =
+        "Location selected: " +
+        latitude.toFixed(6) + ", " +
+        longitude.toFixed(6);
+}
+
+// Find property address on map
+const findLocationButton = document.getElementById("findPropertyLocation");
+
+if (findLocationButton) {
+    findLocationButton.addEventListener("click", async function() {
+
+        const address = document.getElementById("propertyLocation")
+            .value.trim();
+
+        if (!address) {
+            alert("Please enter a property address first.");
+            return;
+        }
+
+        const button = this;
+        button.disabled = true;
+        button.textContent = "Searching...";
+
+        try {
+            const response = await fetch(
+                "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=" +
+                encodeURIComponent(address)
+            );
+
+            if (!response.ok) {
+                throw new Error("Address search service is unavailable.");
+            }
+
+            const results = await response.json();
+
+            if (!results.length) {
+                alert(
+                    "Location not found. Please enter a more complete address or click directly on the map."
+                );
+                return;
+            }
+
+            setPropertyMapLocation(
+                Number(results[0].lat),
+                Number(results[0].lon)
+            );
+
+        } catch (error) {
+            console.error("Map search error:", error);
+            alert("Unable to search this address. Please click directly on the map.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Find on Map";
+        }
+    });
+}
+
+function openPropertyForm() {
+    setTimeout(() => {
+        initializePropertyMap();
+
+        if (propertyMap) {
+            propertyMap.invalidateSize();
+        }
+    }, 300);
+}
+
+// ============================================================
+// CONDITIONAL PROPERTY FIELDS
+// ============================================================
+
+function updatePropertyFields() {
+    const category = propertyCategory.value;
+
+    const rentOption = listingPurpose.querySelector(
+        'option[value="Rent"]'
+    );
+
+    if (category === "Non-Built") {
+        rentOption.disabled = true;
+
+        if (listingPurpose.value === "Rent") {
+            listingPurpose.value = "Sale";
+        }
+    } else {
+        rentOption.disabled = false;
+    }
+
+    const purpose = listingPurpose.value;
+
+    priceGroup.style.display =
+        purpose === "Sale" ? "flex" : "none";
+
+    priceInput.required = purpose === "Sale";
+
+    document.getElementById("builtFields").style.display =
+        category === "Built" ? "block" : "none";
+
+    document.getElementById("nonBuiltFields").style.display =
+        category === "Non-Built" ? "block" : "none";
+
+    document.getElementById("rentalFields").style.display =
+        category === "Built" && purpose === "Rent"
+            ? "block"
+            : "none";
+
+    document.getElementById("furnishingStatus").required =
+        category === "Built";
+
+    document.getElementById("plotArea").required =
+        category === "Non-Built";
+
+    document.getElementById("monthlyRent").required =
+        category === "Built" && purpose === "Rent";
+
+    document.getElementById("securityDeposit").required =
+        category === "Built" && purpose === "Rent";
+
+    document.getElementById("availableFrom").required =
+        category === "Built" && purpose === "Rent";
+}
+
+propertyCategory.addEventListener("change", updatePropertyFields);
+listingPurpose.addEventListener("change", updatePropertyFields);
+
+updatePropertyFields();
+
+// ============================================================
+// LOGIN CHECK
+// ============================================================
+
+if (!user || user.role !== "seller" || !token) {
+    alert("Please login using your seller account.");
+    window.location.href = "login.html";
+} else {
+    document.getElementById("sellerName").textContent =
+        user.full_name || "Seller";
+
+    document.getElementById("profileName").textContent =
+        user.full_name || "-";
+
+    document.getElementById("profileEmail").textContent =
+        user.email || "-";
+
+    document.getElementById("profilePhone").textContent =
+        user.phone || "-";
+
+    loadSellerProfile();
+    loadDashboard();
+    loadSellerSettlements();
+}
+
+// ============================================================
+// SELLER PROFILE
+// ============================================================
+
+async function loadSellerProfile() {
+    const element = document.getElementById("profileSellerId");
+    element.textContent = "Loading...";
+
+    try {
+        const response = await fetch("/api/seller/profile", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+       const result = await readJsonResponse(response);
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to load Seller ID"
+            );
+        }
+
+        element.textContent = result.seller_id;
+
+    } catch (error) {
+        console.error("Seller profile error:", error);
+        element.textContent = "Unavailable";
+    }
+}
+
+// ============================================================
+// ADD / UPDATE PROPERTY
+// ============================================================
+
+propertyForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const propertyId =
+        document.getElementById("propertyId").value;
+
+    const category = propertyCategory.value;
+    const purpose = listingPurpose.value;
+
+    const saveButton = document.getElementById("saveButton");
+
+    const propertyData = {
+        title: document.getElementById("propertyTitle").value.trim(),
+
+        property_type:
+            document.getElementById("propertyType").value,
+
+        location:
+            document.getElementById("propertyLocation").value.trim(),
+
+        latitude:
+            document.getElementById("propertyLatitude").value,
+
+        longitude:
+            document.getElementById("propertyLongitude").value,
+
+        price: purpose === "Sale"
+            ? Number(priceInput.value)
+            : null,
+
+        status:
+            document.getElementById("propertyStatus").value,
+
+        property_category: category,
+        listing_purpose: purpose,
+
+        plot_area: category === "Non-Built"
+            ? Number(document.getElementById("plotArea").value)
+            : null,
+
+        furnishing_status: category === "Built"
+            ? document.getElementById("furnishingStatus").value
+            : null,
+
+        monthly_rent: purpose === "Rent"
+            ? Number(document.getElementById("monthlyRent").value)
+            : null,
+
+        security_deposit: purpose === "Rent"
+            ? Number(document.getElementById("securityDeposit").value || 0)
+            : null,
+
+        available_from: purpose === "Rent"
+            ? document.getElementById("availableFrom").value
+            : null
+    };
+
+    if (
+        !propertyData.title ||
+        !propertyData.property_type ||
+        !propertyData.location ||
+        !["Built", "Non-Built"].includes(category) ||
+        !["Sale", "Rent"].includes(purpose)
+    ) {
+        showMessage(
+            "formMessage",
+            "Please complete all required property details."
+        );
+        return;
+    }
+
+    if (
+        propertyData.latitude === "" ||
+        propertyData.longitude === "" ||
+        !Number.isFinite(Number(propertyData.latitude)) ||
+        !Number.isFinite(Number(propertyData.longitude))
+    ) {
+        showMessage(
+            "formMessage",
+            "Please select the exact property location on the map."
+        );
+        return;
+    }
+
+    if (category === "Non-Built" && purpose === "Rent") {
+        showMessage(
+            "formMessage",
+            "Non-Built properties can only be listed for sale."
+        );
+        return;
+    }
+
+    if (
+        purpose === "Sale" &&
+        (!Number.isFinite(propertyData.price) || propertyData.price <= 0)
+    ) {
+        showMessage("formMessage", "Please enter a valid sale price.");
+        return;
+    }
+
+    if (
+        category === "Built" &&
+        !["Furnished", "Semi-Furnished", "Unfurnished"].includes(
+            propertyData.furnishing_status
+        )
+    ) {
+        showMessage(
+            "formMessage",
+            "Please select a valid furnishing status."
+        );
+        return;
+    }
+
+    if (
+        category === "Non-Built" &&
+        (!Number.isFinite(propertyData.plot_area) ||
+            propertyData.plot_area <= 0)
+    ) {
+        showMessage("formMessage", "Please enter a valid plot area.");
+        return;
+    }
+
+    if (purpose === "Rent") {
+        if (
+            !Number.isFinite(propertyData.monthly_rent) ||
+            propertyData.monthly_rent <= 0 ||
+            !Number.isFinite(propertyData.security_deposit) ||
+            propertyData.security_deposit < 0 ||
+            !propertyData.available_from
+        ) {
+            showMessage(
+                "formMessage",
+                "Please enter valid monthly rent, security deposit and available date."
+            );
+            return;
+        }
+    }
+
+    const floorFile =
+        document.getElementById("floorPlanFile").files[0];
+
+    const siteFile =
+        document.getElementById("sitePlanFile").files[0];
+
+    const selectedPlan =
+        category === "Built" ? floorFile : siteFile;
+
+    if (selectedPlan) {
+        const extension =
+            selectedPlan.name.split(".").pop().toLowerCase();
+
+        if (!["pdf", "jpg", "jpeg", "png"].includes(extension)) {
+            showMessage(
+                "formMessage",
+                "Only PDF, JPG, JPEG and PNG plans are allowed."
+            );
+            return;
+        }
+
+        if (selectedPlan.size > 5 * 1024 * 1024) {
+            showMessage(
+                "formMessage",
+                "Plan file must not exceed 5 MB."
+            );
+            return;
+        }
+    }
+
+    if (category === "Built" && siteFile) {
+        showMessage(
+            "formMessage",
+            "Please upload a Floor Plan, not a Site Plan, for a Built property."
+        );
+        return;
+    }
+
+    if (category === "Non-Built" && floorFile) {
+        showMessage(
+            "formMessage",
+            "Please upload a Site Plan, not a Floor Plan, for a Non-Built property."
+        );
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent =
+        propertyId ? "Updating..." : "Registering...";
+
+    try {
+        const url = propertyId
+            ? `/api/seller/my-properties/${encodeURIComponent(propertyId)}`
+            : "/api/seller/my-properties";
+
+        const response = await fetch(url, {
+            method: propertyId ? "PUT" : "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+
+            body: JSON.stringify(propertyData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to save property."
+            );
+        }
+
+        const savedPropertyId = propertyId
+            ? Number(propertyId)
+            : Number(result.property_id);
+
+        if (!savedPropertyId) {
+            throw new Error(
+                "Property saved, but property ID was not returned."
+            );
+        }
+
+        document.getElementById("propertyId").value =
+            savedPropertyId;
+
+        if (selectedPlan) {
+            const planFormData = new FormData();
+
+            if (category === "Built") {
+                planFormData.append("floorPlanFile", selectedPlan);
+            } else {
+                planFormData.append("sitePlanFile", selectedPlan);
+            }
+
+            const planResponse = await fetch(
+                `/api/seller/my-properties/${savedPropertyId}/plan`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    },
+                    body: planFormData
+                }
+            );
+
+           const planResult = await readJsonResponse(planResponse);
+
+            if (!planResponse.ok) {
+                throw new Error(
+                    "Property saved, but plan upload failed: " +
+                    (planResult.message ||
+                        "Please try uploading the plan again.")
+                );
+            }
+        }
+
+        const successMessage = selectedPlan
+            ? "Property and plan saved successfully. Plan verification is pending."
+            : (result.message || "Property saved successfully.");
+
+        resetPropertyForm();
+
+        showMessage("formMessage", successMessage, true);
+
+        await loadDashboard();
+
+    } catch (error) {
+        showMessage("formMessage", error.message);
+
+    } finally {
+        saveButton.disabled = false;
+
+        saveButton.textContent =
+            document.getElementById("propertyId").value
+                ? "Update Property"
+                : "Register Property";
+    }
+});
+
+// ============================================================
+// LOAD SELLER DASHBOARD
+// ============================================================
+
+async function loadDashboard() {
+    const table = document.getElementById("propertyTable");
+    const error = document.getElementById("errorMessage");
+
+    table.innerHTML =
+        '<tr><td colspan="8" class="empty">Loading...</td></tr>';
+
+    error.textContent = "";
+
+    try {
+        const response = await fetch("/api/seller/my-properties", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to load properties."
+            );
+        }
+
+        sellerProperties = Array.isArray(result)
+            ? result
+            : result.properties || [];
+
+        const properties = sellerProperties;
+
+        document.getElementById("totalCount").textContent =
+            properties.length;
+
+        document.getElementById("availableCount").textContent =
+            properties.filter(
+                p => String(p.status).toLowerCase() === "available"
+            ).length;
+
+        document.getElementById("soldCount").textContent =
+            properties.filter(
+                p => String(p.status).toLowerCase() === "sold"
+            ).length;
+
+        document.getElementById("pendingCount").textContent =
+            properties.filter(
+                p => String(p.status).toLowerCase() === "pending"
+            ).length;
+
+        if (!properties.length) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="8" class="empty">
+                        You have not registered any properties yet.
+                    </td>
+                </tr>`;
+
+        } else {
+            table.innerHTML = properties.map(property => {
+                const status =
+                    String(property.status || "Pending");
+
+                const statusClass = status.toLowerCase();
+
+                const verification = String(
+                    property.property_verification_status || "Pending"
+                );
+
+                const verificationClass =
+                    verification.toLowerCase();
+
+                const priceText =
+                    property.listing_purpose === "Rent"
+                        ? "₹" +
+                          Number(property.monthly_rent || 0)
+                            .toLocaleString("en-IN") +
+                          " / month"
+                        : "₹" +
+                          Number(property.price || 0)
+                            .toLocaleString("en-IN");
+
+                return `
+                    <tr>
+                        <td>${escapeHTML(property.property_id)}</td>
+                        <td>${escapeHTML(property.title)}</td>
+                        <td>${escapeHTML(property.property_type)}</td>
+                        <td>${escapeHTML(property.location)}</td>
+                        <td>${escapeHTML(priceText)}</td>
+                        <td>
+                            <span class="status ${escapeHTML(statusClass)}">
+                                ${escapeHTML(status)}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status ${escapeHTML(verificationClass)}">
+                                ${escapeHTML(verification)}
+                            </span>
+                        </td>
+                        <td>
+                            <button
+                                type="button"
+                                class="edit-btn"
+                                onclick="editProperty(${Number(property.property_id)})">
+                                Edit
+                            </button>
+
+                            <button
+                                type="button"
+                                class="delete-btn"
+                                onclick="deleteProperty(${Number(property.property_id)})">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>`;
+            }).join("");
+        }
+
+        populatePropertyDropdown();
+        await loadMyDocuments();
+
+    } catch (err) {
+        table.innerHTML =
+            '<tr><td colspan="8" class="empty">Could not load properties.</td></tr>';
+
+        error.textContent = err.message;
+    }
+}
+
+// ============================================================
+// PROPERTY DROPDOWNS
+// ============================================================
+
+function populatePropertyDropdown() {
+    const dropdowns = [
+        document.getElementById("documentProperty"),
+        document.getElementById("photoProperty")
+    ];
+
+    dropdowns.forEach(dropdown => {
+        if (!dropdown) return;
+
+        dropdown.innerHTML = sellerProperties.length
+            ? '<option value="">Select Your Property</option>'
+            : '<option value="">No registered properties found</option>';
+
+        sellerProperties.forEach(property => {
+            const option = document.createElement("option");
+
+            option.value = property.property_id;
+
+            option.textContent =
+                `${property.title} - ${property.location}`;
+
+            dropdown.appendChild(option);
+        });
+    });
+}
+// ============================================================
+// UPLOAD PROPERTY DOCUMENT
+// ============================================================
+
+documentForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button =
+        document.getElementById("documentSubmitButton");
+
+    const propertyId =
+        document.getElementById("documentProperty").value;
+
+    const documentName =
+        document.getElementById("documentName").value;
+
+    const documentNumber =
+        document.getElementById("documentNumber").value.trim();
+
+    const documentFile =
+        document.getElementById("documentFile").files[0];
+
+    if (!propertyId || !documentName || !documentNumber || !documentFile) {
+        showMessage(
+            "documentMessage",
+            "Please complete all fields and select a document."
+        );
+        return;
+    }
+
+    const extension =
+        documentFile.name.split(".").pop().toLowerCase();
+
+    if (!["pdf", "jpg", "jpeg", "png"].includes(extension)) {
+        showMessage(
+            "documentMessage",
+            "Only PDF, JPG and PNG files are allowed."
+        );
+        return;
+    }
+
+    if (documentFile.size > 5 * 1024 * 1024) {
+        showMessage(
+            "documentMessage",
+            "File size must not exceed 5 MB."
+        );
+        return;
+    }
+
+    const selectedProperty = sellerProperties.find(
+        p => Number(p.property_id) === Number(propertyId)
+    );
+
+    if (!selectedProperty) {
+        showMessage(
+            "documentMessage",
+            "Please select one of your registered properties."
+        );
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("property_id", propertyId);
+    formData.append("document_name", documentName);
+    formData.append("document_number", documentNumber);
+    formData.append("documentFile", documentFile);
+
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+        const response = await fetch("/api/seller/my-documents", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to upload document."
+            );
+        }
+
+        showMessage(
+            "documentMessage",
+            result.message || "Document uploaded successfully.",
+            true
+        );
+
+        documentForm.reset();
+
+        await loadMyDocuments();
+
+    } catch (error) {
+        showMessage("documentMessage", error.message);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Upload Document";
+    }
+});
+
+// ============================================================
+// UPLOAD PROPERTY PHOTOS
+// ============================================================
+
+photoForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button =
+        document.getElementById("photoSubmitButton");
+
+    const files =
+        document.getElementById("propertyPhotos").files;
+
+    const propertyId =
+        document.getElementById("photoProperty").value;
+
+    if (!propertyId || files.length === 0) {
+        showMessage(
+            "photoMessage",
+            "Please select a property and choose photos."
+        );
+        return;
+    }
+
+    if (files.length > 5) {
+        showMessage(
+            "photoMessage",
+            "You can upload a maximum of 5 photos."
+        );
+        return;
+    }
+
+    const allowedExtensions = ["jpg", "jpeg", "png", "webp"];
+
+    for (const file of files) {
+        const extension =
+            file.name.split(".").pop().toLowerCase();
+
+        if (!allowedExtensions.includes(extension)) {
+            showMessage(
+                "photoMessage",
+                "Only JPG, PNG and WEBP photos are allowed."
+            );
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            showMessage(
+                "photoMessage",
+                "Each photo must be below 5 MB."
+            );
+            return;
+        }
+    }
+
+    const formData = new FormData();
+
+    for (const file of files) {
+        formData.append("propertyImages", file);
+    }
+
+    button.disabled = true;
+    button.textContent = "Uploading...";
+
+    try {
+        const response = await fetch(
+            `/api/seller/my-properties/${encodeURIComponent(propertyId)}/images`,
+            {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                },
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to upload photos."
+            );
+        }
+
+        showMessage(
+            "photoMessage",
+            result.message || "Property photos uploaded successfully.",
+            true
+        );
+
+        document.getElementById("propertyPhotos").value = "";
+
+        await loadDashboard();
+
+    } catch (error) {
+        showMessage("photoMessage", error.message);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Upload Property Photos";
+    }
+});
+
+// ============================================================
+// LOAD SELLER DOCUMENTS
+// ============================================================
+
+async function loadMyDocuments() {
+    const table = document.getElementById("documentTable");
+    const message = document.getElementById("documentListMessage");
+
+    table.innerHTML =
+        '<tr><td colspan="7" class="empty">Loading documents...</td></tr>';
+
+    message.textContent = "";
+
+    try {
+        const response = await fetch("/api/seller/my-documents", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const documents = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                documents.message || "Unable to load your documents."
+            );
+        }
+
+        if (!Array.isArray(documents) || documents.length === 0) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        You have not submitted any documents yet.
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        table.innerHTML = documents.map(document => {
+            const status =
+                String(document.verification_status || "Pending");
+
+            const statusClass = status.toLowerCase();
+
+            return `
+                <tr>
+                    <td>${escapeHTML(document.document_id)}</td>
+                    <td>${escapeHTML(document.property_title)}</td>
+                    <td>${escapeHTML(document.document_name)}</td>
+                    <td>${escapeHTML(document.document_number)}</td>
+                    <td>
+                        <span class="status ${escapeHTML(statusClass)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+                    <td>${escapeHTML(document.rejection_reason || "-")}</td>
+                    <td>
+                        <button
+                            type="button"
+                            onclick="viewSellerDocument(${Number(document.document_id)})">
+                            View Document
+                        </button>
+                    </td>
+                </tr>`;
+        }).join("");
+
+    } catch (error) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    Could not load documents.
+                </td>
+            </tr>`;
+
+        message.textContent = error.message;
+    }
+}
+
+// ============================================================
+// VIEW SELLER DOCUMENT
+// ============================================================
+
+async function viewSellerDocument(documentId) {
+    try {
+        const response = await fetch(
+            `/api/seller/my-documents/${documentId}/file`,
+            {
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        if (!response.ok) {
+            let errorMessage = "Unable to open document.";
+
+            try {
+                const errorData = await response.json();
+                errorMessage = errorData.message || errorMessage;
+            } catch (error) {
+                // Keep default message.
+            }
+
+            throw new Error(errorMessage);
+        }
+
+        const blob = await response.blob();
+        const fileURL = URL.createObjectURL(blob);
+
+        const newWindow = window.open(fileURL, "_blank");
+
+        if (!newWindow) {
+            URL.revokeObjectURL(fileURL);
+            throw new Error(
+                "Please allow pop-ups to view your document."
+            );
+        }
+
+        newWindow.onload = function() {
+            URL.revokeObjectURL(fileURL);
+        };
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+// ============================================================
+// EDIT PROPERTY
+// ============================================================
+
+async function editProperty(id) {
+    try {
+        const response = await fetch("/api/seller/my-properties", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to load properties."
+            );
+        }
+
+        const properties = Array.isArray(result)
+            ? result
+            : result.properties || [];
+
+        const property = properties.find(
+            item => Number(item.property_id) === Number(id)
+        );
+
+        if (!property) {
+            throw new Error("Property not found.");
+        }
+
+        document.getElementById("propertyId").value =
+            property.property_id;
+
+        document.getElementById("propertyTitle").value =
+            property.title || "";
+
+        document.getElementById("propertyType").value =
+            property.property_type || "";
+
+        document.getElementById("propertyLocation").value =
+            property.location || "";
+
+        document.getElementById("propertyLatitude").value =
+            property.latitude ?? "";
+
+        document.getElementById("propertyLongitude").value =
+            property.longitude ?? "";
+
+        priceInput.value = property.price ?? "";
+
+        document.getElementById("propertyStatus").value =
+            property.status || "Available";
+
+        propertyCategory.value =
+            property.property_category || "Built";
+
+        listingPurpose.value =
+            property.listing_purpose || "Sale";
+
+        document.getElementById("furnishingStatus").value =
+            property.furnishing_status || "";
+
+        document.getElementById("plotArea").value =
+            property.plot_area ?? "";
+
+        document.getElementById("monthlyRent").value =
+            property.monthly_rent ?? "";
+
+        document.getElementById("securityDeposit").value =
+            property.security_deposit ?? "";
+
+        document.getElementById("availableFrom").value =
+            property.available_from
+                ? String(property.available_from).substring(0, 10)
+                : "";
+
+        document.getElementById("floorPlanFile").value = "";
+        document.getElementById("sitePlanFile").value = "";
+
+        updatePropertyFields();
+
+        initializePropertyMap();
+
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        if (
+            property.latitude !== null &&
+            property.latitude !== undefined &&
+            property.longitude !== null &&
+            property.longitude !== undefined &&
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude)
+        ) {
+            setPropertyMapLocation(latitude, longitude);
+
+        } else {
+            if (propertyMarker && propertyMap) {
+                propertyMap.removeLayer(propertyMarker);
+                propertyMarker = null;
+            }
+
+            document.getElementById("mapLocationMessage").textContent =
+                "No map location saved. Please select one.";
+        }
+
+        setTimeout(() => {
+            if (propertyMap) {
+                propertyMap.invalidateSize();
+            }
+        }, 500);
+
+        document.getElementById("floorPlanInfo").textContent =
+            property.floor_plan_path
+                ? "Existing Floor Plan: " +
+                  (property.floor_plan_status || "Pending")
+                : "No Floor Plan uploaded yet.";
+
+        document.getElementById("sitePlanInfo").textContent =
+            property.site_plan_path
+                ? "Existing Site Plan: " +
+                  (property.site_plan_status || "Pending")
+                : "No Site Plan uploaded yet.";
+
+        document.getElementById("formHeading").textContent =
+            "Edit Property Details";
+
+        document.getElementById("saveButton").textContent =
+            "Update Property";
+
+        document.getElementById("cancelEditButton").hidden = false;
+
+        document.getElementById("formMessage").textContent = "";
+        document.getElementById("errorMessage").textContent = "";
+
+        propertyForm.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    } catch (error) {
+        document.getElementById("errorMessage").textContent =
+            error.message;
+    }
+}
+
+// ============================================================
+// DELETE PROPERTY
+// ============================================================
+
+async function deleteProperty(id) {
+    if (!confirm("Are you sure you want to delete this property?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `/api/seller/my-properties/${encodeURIComponent(id)}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.message || "Unable to delete property."
+            );
+        }
+
+        showMessage(
+            "formMessage",
+            result.message || "Property deleted successfully.",
+            true
+        );
+
+        resetPropertyForm();
+        await loadDashboard();
+
+    } catch (error) {
+        document.getElementById("errorMessage").textContent =
+            error.message;
+    }
+}
+
+// ============================================================
+// RESET PROPERTY FORM
+// ============================================================
+
+function resetPropertyForm() {
+    propertyForm.reset();
+
+    document.getElementById("propertyId").value = "";
+
+    document.getElementById("formHeading").textContent =
+        "Register New Property";
+
+    document.getElementById("saveButton").textContent =
+        "Register Property";
+
+    document.getElementById("cancelEditButton").hidden = true;
+
+    document.getElementById("floorPlanInfo").textContent = "";
+    document.getElementById("sitePlanInfo").textContent = "";
+
+    document.getElementById("propertyLatitude").value = "";
+    document.getElementById("propertyLongitude").value = "";
+
+    if (propertyMarker && propertyMap) {
+        propertyMap.removeLayer(propertyMarker);
+        propertyMarker = null;
+    }
+
+    document.getElementById("mapLocationMessage").textContent =
+        "Please select the property's location on the map.";
+
+    updatePropertyFields();
+
+    initializePropertyMap();
+
+    if (propertyMap) {
+        setTimeout(() => {
+            propertyMap.invalidateSize();
+        }, 300);
+    }
+
+    document.getElementById("formMessage").textContent = "";
+}
+
+// ============================================================
+// SELLER SETTLEMENTS
+// ============================================================
+
+async function loadSellerSettlements() {
+    const table =
+        document.getElementById("sellerSettlementTable");
+
+    const message =
+        document.getElementById("sellerSettlementMessage");
+
+    table.innerHTML =
+        '<tr><td colspan="7" class="empty">Loading settlements...</td></tr>';
+
+    try {
+        const response = await fetch("/api/settlements/my", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to load settlements."
+            );
+        }
+
+        const settlements = result.settlements || [];
+
+        if (!settlements.length) {
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        No settlements are available yet.
+                        Your settlement details will appear after a completed
+                        full payment and admin settlement generation.
+                    </td>
+                </tr>`;
+
+            message.textContent =
+                "Your settlement details will appear here.";
+
+            return;
+        }
+
+        message.textContent =
+            "Your property settlement records.";
+
+        table.innerHTML = settlements.map(item => {
+            const status =
+                String(item.settlement_status || "Pending");
+
+            const statusClass =
+                status.toLowerCase() === "completed"
+                    ? "verified"
+                    : status.toLowerCase() === "failed"
+                        ? "rejected"
+                        : "pending";
+
+            const settlementDate = item.settled_at
+                ? new Date(item.settled_at).toLocaleDateString("en-IN")
+                : "Not completed yet";
+
+            return `
+                <tr>
+                    <td>${escapeHTML(item.settlement_id)}</td>
+                    <td>${escapeHTML(item.property_title || "Property")}</td>
+                    <td>₹${Number(item.property_price || 0).toLocaleString("en-IN")}</td>
+                    <td>₹${Number(item.seller_commission || 0).toLocaleString("en-IN")}</td>
+                    <td>₹${Number(item.seller_payout || 0).toLocaleString("en-IN")}</td>
+                    <td>
+                        <span class="status ${escapeHTML(statusClass)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+                    <td>${escapeHTML(settlementDate)}</td>
+                </tr>`;
+        }).join("");
+
+    } catch (error) {
+        console.error("Seller settlements error:", error);
+
+        table.innerHTML =
+            '<tr><td colspan="7" class="empty">Could not load settlement details.</td></tr>';
+
+        message.textContent = error.message;
+    }
+}
+
+// ============================================================
+// LOGOUT
+// ============================================================
+
+function logout() {
+    localStorage.removeItem("estateToken");
+    localStorage.removeItem("estateUser");
+
+    window.location.href = "login.html";
+}
+
+// ============================================================
+// AUTOMATIC MAP INITIALIZATION
+// ============================================================
+
+window.addEventListener("load", function() {
+    setTimeout(function() {
+        initializePropertyMap();
+
+        if (propertyMap) {
+            propertyMap.invalidateSize();
+        }
+    }, 500);
+});
+
+</script>
+</body>
+</html>

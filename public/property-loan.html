@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Loans | EstateInvest</title>
+
+    <style
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f5f2e9;
+    color: #263c32;
+    font-size: 16px;
+}
+
+/* HEADER */
+
+header {
+    background: #173e32;
+    color: #fff;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+header h2 {
+    margin: 0;
+    color: #f0d99a;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.back-btn {
+    background: #d6b66c;
+    color: #173e32;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #f0d99a;
+    transform: translateY(-1px);
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width: 1180px;
+    margin: 38px auto;
+    padding: 0 25px;
+}
+
+/* WELCOME */
+
+.welcome {
+    background: linear-gradient(120deg, #173e32, #315d49);
+    color: white;
+    padding: 38px 35px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(23,62,50,0.14);
+}
+
+.welcome h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    color: #f0d99a;
+}
+
+.welcome p {
+    margin: 0;
+    font-size: 17px;
+    color: #edf1e9;
+    line-height: 1.7;
+}
+
+/* SECTIONS */
+
+.section {
+    background: #fffefa;
+    padding: 30px;
+    border: 1px solid #e9e0cd;
+    border-radius: 13px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 18px rgba(44,58,45,0.06);
+}
+
+.section h2 {
+    margin: 0 0 12px;
+    color: #214b3a;
+    font-size: 24px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #e9e0cd;
+}
+
+.section > p {
+    color: #68756d;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* FORMS */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 23px;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.form-group label {
+    margin-bottom: 9px;
+    color: #294b3b;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d9ddcf;
+    border-radius: 7px;
+    background: #fff;
+    color: #263c32;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #b7954d;
+    box-shadow: 0 0 0 3px rgba(183,149,77,0.13);
+}
+
+input[readonly] {
+    background: #f0eee5;
+    color: #536257;
+    cursor: not-allowed;
+}
+
+/* BUTTONS */
+
+.main-btn {
+    display: inline-block;
+    background: #214b3a;
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 23px;
+    transition: 0.2s;
+}
+
+.main-btn:hover {
+    background: #173629;
+    transform: translateY(-1px);
+}
+
+.main-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* EMI RESULT */
+
+.emi-result {
+    margin-top: 23px;
+    padding: 22px;
+    background: #f3edda;
+    border-left: 5px solid #c29e51;
+    border-radius: 8px;
+    color: #214b3a;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* MESSAGES */
+
+.message {
+    margin-top: 17px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* TABLE */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+    border: 1px solid #e9e0cd;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    background: #fffefa;
+}
+
+th, td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee9dd;
+    font-size: 15px;
+}
+
+th {
+    background: #214b3a;
+    color: #fff;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+td {
+    color: #46564b;
+}
+
+tbody tr:hover {
+    background: #f7f4eb;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* APPLICATION STATUS */
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #f8edcf;
+    color: #85651e;
+}
+
+.status.approved {
+    background: #e2f1e5;
+    color: #24683a;
+}
+
+.status.rejected {
+    background: #fbe5e3;
+    color: #a52c26;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 22px auto;
+        padding: 0 14px;
+    }
+
+    .section {
+        padding: 22px 17px;
+    }
+
+    .welcome {
+        padding: 28px 22px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    header h2 {
+        font-size: 21px;
+    }
+
+    .back-btn {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .section h2 {
+        font-size: 21px;
+    }
+
+    .main-btn {
+        width: 100%;
+    }
+}
+
+/* CENTER PROPERTY LOAN PAGE */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.welcome {
+    text-align: center;
+}
+
+.section {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section h2 {
+    text-align: center;
+}
+
+.section > p {
+    text-align: center;
+}
+
+.emi-result {
+    text-align: center;
+}
+
+#loanForm {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+#loanForm .main-btn {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#calculateEmi,
+#refreshLoans {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+header h2 {
+    text-align: left;
+    margin: 0;
+}
+
+.back-btn {
+    margin-left: auto;
+}
+
+.back-btn {
+    background: #214b3a;
+    color: #ffffff;
+    border: 1px solid #d6b66c;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.back-btn:hover {
+    background: #d6b66c;
+    color: #173e32;
+}
+
+</style>
+
+        </head>
+
+<body>
+
+<header>
+    <h2>🏠 EstateInvest</h2>
+
+    <button class="back-btn"
+        onclick="window.location.href='buyer-dashboard.html'">
+        Back to Dashboard
+    </button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Property Loan</h1>
+        <p>Apply for financial assistance to purchase your property.</p>
+    </section>
+
+    <!-- EMI CALCULATOR -->
+
+    <section class="section">
+
+        <h2>EMI Calculator</h2>
+        <p>Calculate your estimated monthly loan payment.</p>
+
+        <div class="calculator-grid">
+
+            <div class="form-group">
+                <label for="loanAmount">Loan Amount (₹)</label>
+                <input type="number" id="loanAmount"
+                    min="1" placeholder="Enter loan amount">
+            </div>
+
+            <div class="form-group">
+                <label for="interestRate">Interest Rate (%)</label>
+                <input type="number" id="interestRate"
+                    min="0" step="0.01" value="8.5">
+            </div>
+
+            <div class="form-group">
+                <label for="loanYears">Loan Period (Years)</label>
+                <input type="number" id="loanYears"
+                    min="1" max="40" value="20">
+            </div>
+
+        </div>
+
+        <button type="button" class="main-btn"
+            id="calculateEmi">
+            Calculate EMI
+        </button>
+
+        <div class="emi-result" id="emiResult">
+            Your estimated EMI will appear here.
+        </div>
+
+    </section>
+
+
+    <!-- LOAN APPLICATION FORM -->
+
+    <section class="section">
+
+        <h2>Apply for Property Loan</h2>
+
+        <form id="loanForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="applicantName">Full Name</label>
+                    <input type="text" id="applicantName"
+                        required maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicantEmail">Email Address</label>
+                    <input type="email" id="applicantEmail"
+                        required maxlength="150">
+                </div>
+
+                <div class="form-group">
+                    <label for="applicantPhone">Phone Number</label>
+                    <input type="tel" id="applicantPhone"
+                        pattern="[0-9]{10}" maxlength="10"
+                        minlength="10" required
+                        placeholder="10-digit mobile number">
+                </div>
+
+               <div class="form-group">
+    <label for="loanProperty">Select Property</label>
+    <select id="loanProperty" required>
+        <option value="">Loading properties...</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label for="propertyPrice">Property Price (₹)</label>
+    <input type="number" id="propertyPrice"
+        min="1" readonly required>
+</div>
+
+                <div class="form-group">
+                    <label for="requestedLoan">Requested Loan (₹)</label>
+                    <input type="number" id="requestedLoan"
+                        min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loanTenure">Loan Tenure (Years)</label>
+                    <input type="number" id="loanTenure"
+                        min="1" max="40" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="employmentType">Employment Type</label>
+                    <select id="employmentType" required>
+                        <option value="">Select employment type</option>
+                        <option value="Salaried">Salaried</option>
+                        <option value="Self Employed">Self Employed</option>
+                        <option value="Business">Business</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="monthlyIncome">Monthly Income (₹)</label>
+                    <input type="number" id="monthlyIncome"
+                        min="1" required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="main-btn"
+                id="submitLoan">
+                Submit Loan Application
+            </button>
+
+            <p class="message" id="loanMessage"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- MY LOAN APPLICATIONS -->
+
+    <section class="section">
+
+        <h2>My Loan Applications</h2>
+
+        <p id="directoryMessage">Loading your applications...</p>
+
+        <button type="button" class="main-btn"
+            id="refreshLoans">
+            Refresh Applications
+        </button>
+
+        <div class="table-wrapper" style="margin-top:20px;">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loan ID</th>
+                        <th>Applicant Name</th>
+                        <th>Requested Loan</th>
+                        <th>Tenure</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="loanList">
+                    <tr>
+                        <td colspan="5">Loading...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // =====================================
+    // CHECK BUYER LOGIN
+    // =====================================
+
+    const user = JSON.parse(
+        localStorage.getItem("estateUser") || "null"
+    );
+
+    const token = localStorage.getItem("estateToken");
+
+    if (!user || user.role !== "buyer" || !token) {
+        alert("Please login as a buyer first.");
+        window.location.href = "login.html?role=buyer";
+        return;
+    }
+
+    // =====================================
+    // RESPONSE HANDLER
+    // =====================================
+
+    async function readResponse(response) {
+
+        const contentType =
+            response.headers.get("content-type") || "";
+
+        if (!contentType.includes("application/json")) {
+            throw new Error(
+                "Server returned an unexpected response. Please check the server."
+            );
+        }
+
+        return await response.json();
+    }
+
+    // =====================================
+    // LOAD AVAILABLE PROPERTIES
+    // =====================================
+
+    async function loadLoanProperties() {
+
+        const select = document.getElementById("loanProperty");
+        const priceInput = document.getElementById("propertyPrice");
+
+        select.innerHTML =
+            '<option value="">Loading properties...</option>';
+
+        try {
+
+            const response = await fetch("/api/properties");
+            const properties = await readResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    properties.message || "Unable to load properties."
+                );
+            }
+
+            if (!Array.isArray(properties)) {
+                throw new Error("Unexpected property data received.");
+            }
+
+            select.innerHTML =
+                '<option value="">Select a property</option>';
+
+            const availableProperties = properties.filter(property =>
+                String(property.status).toLowerCase() === "available"
+            );
+
+            availableProperties.forEach(property => {
+
+                const option = document.createElement("option");
+
+                option.value = property.property_id;
+
+                option.textContent =
+                    `${property.title} - ₹${Number(property.price).toLocaleString("en-IN")}`;
+
+                option.dataset.price = property.price;
+
+                select.appendChild(option);
+
+            });
+
+            if (availableProperties.length === 0) {
+
+                select.innerHTML =
+                    '<option value="">No available properties</option>';
+
+            }
+
+        } catch (error) {
+
+            console.error("Property loading error:", error);
+
+            select.innerHTML =
+                '<option value="">Unable to load properties</option>';
+
+        }
+
+        select.addEventListener("change", function () {
+
+            const selectedOption =
+                select.options[select.selectedIndex];
+
+            priceInput.value =
+                selectedOption.dataset.price || "";
+
+        });
+
+    }
+
+    // =====================================
+    // EMI CALCULATOR
+    // =====================================
+
+    function calculateEmi() {
+
+        const amount = Number(
+            document.getElementById("loanAmount").value
+        );
+
+        const annualRate = Number(
+            document.getElementById("interestRate").value
+        );
+
+        const years = Number(
+            document.getElementById("loanYears").value
+        );
+
+        const result = document.getElementById("emiResult");
+
+        if (
+            !Number.isFinite(amount) || amount <= 0 ||
+            !Number.isFinite(annualRate) || annualRate < 0 ||
+            !Number.isInteger(years) || years < 1 || years > 40
+        ) {
+
+            result.textContent =
+                "Please enter valid loan amount, interest rate and period.";
+
+            return;
+        }
+
+        const months = years * 12;
+        const monthlyRate = annualRate / 12 / 100;
+
+        let emi;
+
+        if (monthlyRate === 0) {
+            emi = amount / months;
+        } else {
+
+            const power = Math.pow(1 + monthlyRate, months);
+
+            emi = amount * monthlyRate * power / (power - 1);
+
+        }
+
+        result.textContent =
+            "Estimated Monthly EMI: ₹" +
+            emi.toLocaleString("en-IN", {
+                maximumFractionDigits: 2
+            });
+
+    }
+
+    document.getElementById("calculateEmi")
+        .addEventListener("click", calculateEmi);
+
+
+    // =====================================
+    // LOAD BUYER'S LOAN APPLICATIONS
+    // =====================================
+
+    async function loadLoans() {
+
+        const loanList = document.getElementById("loanList");
+
+        const message =
+            document.getElementById("directoryMessage");
+
+        loanList.replaceChildren();
+
+        message.textContent = "Loading your applications...";
+
+        try {
+
+            const currentToken =
+                localStorage.getItem("estateToken");
+
+            const response = await fetch("/api/buyer/my-loans", {
+
+                method: "GET",
+
+                headers: {
+                    "Authorization": "Bearer " + currentToken
+                }
+
+            });
+
+            const loans = await readResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    loans.message || "Unable to load your applications."
+                );
+            }
+
+            if (!Array.isArray(loans)) {
+                throw new Error("Unexpected loan data received from server.");
+            }
+
+            if (loans.length === 0) {
+
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 5;
+
+                cell.textContent =
+                    "You have not submitted any loan applications yet.";
+
+                row.appendChild(cell);
+                loanList.appendChild(row);
+
+                message.textContent = "No loan applications found.";
+
+                return;
+            }
+
+            loans.forEach(loan => {
+
+                const row = document.createElement("tr");
+
+                const idCell = document.createElement("td");
+                idCell.textContent = loan.loan_id ?? "N/A";
+
+                const nameCell = document.createElement("td");
+                nameCell.textContent = loan.applicant_name || "N/A";
+
+                const amountCell = document.createElement("td");
+
+                const amount = Number(loan.requested_loan);
+
+                amountCell.textContent =
+                    Number.isFinite(amount)
+                        ? "₹" + amount.toLocaleString("en-IN")
+                        : "N/A";
+
+                const tenureCell = document.createElement("td");
+
+                tenureCell.textContent =
+                    (loan.loan_tenure ?? "N/A") +
+                    (loan.loan_tenure ? " Years" : "");
+
+                const statusCell = document.createElement("td");
+
+                const status = document.createElement("span");
+
+                const statusText = String(
+                    loan.status || "Pending"
+                );
+
+                status.className = "status";
+
+                if (statusText.toLowerCase() === "approved") {
+                    status.classList.add("approved");
+                } else if (statusText.toLowerCase() === "rejected") {
+                    status.classList.add("rejected");
+                }
+
+                status.textContent = statusText;
+
+                statusCell.appendChild(status);
+
+                row.append(
+                    idCell,
+                    nameCell,
+                    amountCell,
+                    tenureCell,
+                    statusCell
+                );
+
+                loanList.appendChild(row);
+
+            });
+
+            message.textContent =
+                "Your loan applications are displayed below.";
+
+        } catch (error) {
+
+            console.error("Loan loading error:", error);
+
+            message.textContent = error.message;
+
+            loanList.replaceChildren();
+
+        }
+
+    }
+
+    // =====================================
+    // SUBMIT LOAN APPLICATION
+    // =====================================
+
+    document.getElementById("loanForm")
+        .addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message =
+            document.getElementById("loanMessage");
+
+        const submitButton =
+            document.getElementById("submitLoan");
+
+        const currentToken =
+            localStorage.getItem("estateToken");
+
+        if (!currentToken) {
+
+            alert("Please login again.");
+
+            window.location.href = "login.html?role=buyer";
+
+            return;
+        }
+
+        const application = {
+
+            property_id:
+                Number(document.getElementById("loanProperty").value),
+
+            applicant_name:
+                document.getElementById("applicantName").value.trim(),
+
+            email:
+                document.getElementById("applicantEmail").value.trim(),
+
+            phone:
+                document.getElementById("applicantPhone").value.trim(),
+
+            requested_loan:
+                Number(document.getElementById("requestedLoan").value),
+
+            loan_tenure:
+                Number(document.getElementById("loanTenure").value),
+
+            employment_type:
+                document.getElementById("employmentType").value,
+
+            monthly_income:
+                Number(document.getElementById("monthlyIncome").value)
+
+        };
+
+        const propertyPrice = Number(
+            document.getElementById("propertyPrice").value
+        );
+        console.log("LOAN VALIDATION DEBUG:", {
+    application,
+    propertyPrice,
+    propertyIdValid: Number.isInteger(application.property_id) && application.property_id > 0,
+    nameValid: !!application.applicant_name,
+    emailValid: !!application.email,
+    phoneValid: /^[0-9]{10}$/.test(application.phone),
+    priceValid: Number.isFinite(propertyPrice) && propertyPrice > 0,
+    loanValid: Number.isFinite(application.requested_loan) &&
+        application.requested_loan > 0 &&
+        application.requested_loan <= propertyPrice,
+    tenureValid: Number.isInteger(application.loan_tenure) &&
+        application.loan_tenure >= 1 &&
+        application.loan_tenure <= 40,
+    employmentValid: !!application.employment_type,
+    incomeValid: Number.isFinite(application.monthly_income) &&
+        application.monthly_income > 0
+});
+        if (
+            !Number.isInteger(application.property_id) ||
+            application.property_id <= 0 ||
+            !application.applicant_name ||
+            !application.email ||
+            !/^[0-9]{10}$/.test(application.phone) ||
+            !Number.isFinite(propertyPrice) ||
+            propertyPrice <= 0 ||
+            !Number.isFinite(application.requested_loan) ||
+            application.requested_loan <= 0 ||
+            application.requested_loan > propertyPrice ||
+            !Number.isInteger(application.loan_tenure) ||
+            application.loan_tenure < 1 ||
+            application.loan_tenure > 40 ||
+            !application.employment_type ||
+            !Number.isFinite(application.monthly_income) ||
+            application.monthly_income <= 0
+        ) {
+
+            message.style.color = "#b42318";
+
+            message.textContent =
+                "Please enter valid details. Select a property and ensure the loan amount does not exceed its price.";
+
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch("/api/loans", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + currentToken
+                },
+
+                body: JSON.stringify(application)
+
+            });
+
+            const result = await readResponse(response);
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to submit loan application."
+                );
+            }
+
+            message.style.color = "#187b39";
+
+            message.textContent =
+                result.message || "Loan application submitted successfully!";
+
+            document.getElementById("loanForm").reset();
+
+            await loadLoans();
+
+        } catch (error) {
+
+            console.error("Loan submission error:", error);
+
+            message.style.color = "#b42318";
+
+            message.textContent = error.message;
+
+        } finally {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent =
+                "Submit Loan Application";
+
+        }
+
+    });
+
+    // =====================================
+    // REFRESH APPLICATIONS
+    // =====================================
+
+    document.getElementById("refreshLoans")
+        .addEventListener("click", loadLoans);
+
+    // =====================================
+    // INITIAL LOAD
+    // =====================================
+
+    loadLoanProperties();
+    loadLoans();
+
+});
+</script>
+
+
+</body>
+</html>

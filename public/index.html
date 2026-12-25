@@ -1,0 +1,1511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EstateInvest | Discover Your Next Property</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- LEAFLET MAP CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+
+<style>
+:root {
+    --forest: #243d32;
+    --forest-light: #365846;
+    --gold: #b99a64;
+    --cream: #f5f2eb;
+    --ink: #292d28;
+    --muted: #77796f;
+    --border: #e8e2d7;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+    background: var(--white);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.ei-header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ei-logo {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.ei-logo span {
+    color: var(--gold);
+}
+
+.ei-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.ei-nav a {
+    color: #454b43;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.ei-nav a:hover {
+    color: var(--gold);
+}
+
+.ei-admin {
+    background: var(--forest);
+    color: white !important;
+    padding: 12px 19px;
+}
+
+.ei-admin:hover {
+    background: var(--gold);
+}
+/* LOGIN DROPDOWN */
+
+.ei-login-dropdown {
+    position: relative;
+}
+
+.ei-login-button {
+    display: inline-block;
+    background: var(--forest);
+    color: white;
+    padding: 12px 19px;
+    cursor: pointer;
+    font-size: 14px;
+    list-style: none;
+}
+
+.ei-login-button::-webkit-details-marker {
+    display: none;
+}
+
+.ei-login-button:hover {
+    background: var(--gold);
+}
+
+.ei-login-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 170px;
+    background: white;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 20px #00000018;
+    z-index: 200;
+}
+
+.ei-login-dropdown[open] .ei-login-menu {
+    display: block;
+}
+
+.ei-login-menu a {
+    display: block;
+    padding: 13px 16px;
+    color: var(--forest);
+    font-size: 14px;
+}
+
+.ei-login-menu a:hover {
+    background: var(--cream);
+    color: var(--gold);
+}
+/* HERO */
+
+.ei-hero {
+    min-height: 590px;
+    padding: 90px 7%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(22,43,32,.94), rgba(22,43,32,.62)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+}
+
+.ei-hero-content {
+    max-width: 760px;
+    color: white;
+}
+
+.ei-eyebrow {
+    color: #dfc89e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.ei-hero h1 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: clamp(40px, 5.5vw, 68px);
+    line-height: 1.13;
+    margin: 0 0 22px;
+}
+
+.ei-hero p {
+    color: #eeeae1;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 600px;
+}
+
+.ei-primary-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    padding: 16px 28px;
+    margin-top: 22px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.ei-primary-btn:hover {
+    background: white;
+    color: var(--forest);
+}
+
+/* SEARCH */
+
+.ei-search-section {
+    position: relative;
+    z-index: 2;
+    margin: -55px auto 0;
+    width: 86%;
+    max-width: 1250px;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 12px 40px #00000012;
+    border: 1px solid var(--border);
+}
+
+.ei-search-section h2 {
+    margin: 0 0 20px;
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 25px;
+}
+
+.ei-search-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.ei-field label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.ei-field input,
+.ei-field select {
+    width: 100%;
+    height: 46px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+}
+
+.ei-field input:focus,
+.ei-field select:focus {
+    border-color: var(--gold);
+}
+
+.ei-search-btn {
+    height: 46px;
+    border: none;
+    background: var(--forest);
+    color: white;
+    padding: 0 22px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ei-search-btn:hover {
+    background: var(--gold);
+}
+
+/* GENERAL SECTIONS */
+
+.ei-section {
+    padding: 85px 7%;
+}
+
+.ei-section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.ei-section-heading span {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.ei-section-heading h2 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: normal;
+    margin: 13px 0;
+}
+
+.ei-section-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* HOMEPAGE PROPERTY MAP */
+
+.ei-map-section {
+    padding: 75px 7%;
+    background: white;
+}
+
+.ei-map-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+#homepagePropertyMap {
+    width: 100%;
+    height: 430px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    z-index: 1;
+}
+
+.ei-map-message {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 15px 0 0;
+    line-height: 1.7;
+}
+
+.ei-map-popup h3 {
+    color: var(--forest);
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.ei-map-popup p {
+    color: #555;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.ei-map-popup a {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: var(--forest);
+    color: white;
+    font-size: 12px;
+}
+
+.ei-map-popup a:hover {
+    background: var(--gold);
+}
+
+/* PROPERTY LISTINGS */
+
+.ei-properties {
+    background: var(--cream);
+}
+
+.ei-property-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.ei-property-card {
+    background: white;
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.ei-property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #243d3215;
+}
+
+.ei-property-image {
+    height: 190px;
+    background: linear-gradient(135deg, #d9dfd7, #f0eadf);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forest);
+    font-size: 48px;
+    overflow: hidden;
+}
+
+.ei-property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ei-property-info {
+    padding: 23px;
+}
+
+.ei-property-info h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: var(--forest);
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.ei-property-info p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 7px 0;
+}
+
+.ei-property-price {
+    color: var(--gold) !important;
+    font-size: 21px !important;
+    font-weight: bold;
+    margin-top: 16px !important;
+}
+
+.ei-property-status {
+    display: inline-block;
+    padding: 7px 11px;
+    background: #eaf2eb;
+    color: #315b3d;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.ei-property-action {
+    display: block;
+    text-align: center;
+    background: var(--forest);
+    color: white;
+    padding: 13px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.ei-property-action:hover {
+    background: var(--gold);
+}
+
+.ei-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    grid-column: 1 / -1;
+    line-height: 1.8;
+}
+
+.ei-view-all {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.ei-view-all a {
+    display: inline-block;
+    color: var(--forest);
+    border: 1px solid var(--forest);
+    padding: 14px 28px;
+}
+
+.ei-view-all a:hover {
+    background: var(--forest);
+    color: white;
+}
+
+/* INTRODUCTION */
+
+.ei-about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.ei-about-image {
+    min-height: 420px;
+    background:
+        url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+}
+
+.ei-about-content span {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.ei-about-content h2 {
+    font-family: Georgia, serif;
+    color: var(--forest);
+    font-weight: normal;
+    font-size: 38px;
+    line-height: 1.3;
+}
+
+.ei-about-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.ei-about-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--forest);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 7px;
+}
+
+/* FEATURES */
+
+.ei-features {
+    background: var(--cream);
+}
+
+.ei-feature-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.ei-feature {
+    padding: 28px 10px;
+    border-top: 2px solid var(--gold);
+}
+
+.ei-feature-number {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.ei-feature h3 {
+    color: var(--forest);
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 23px;
+}
+
+.ei-feature p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* PORTALS */
+
+.ei-portals {
+    background: var(--forest);
+    color: white;
+}
+
+.ei-portals .ei-section-heading h2 {
+    color: white;
+}
+
+.ei-portals .ei-section-heading p {
+    color: #d9dfd7;
+}
+
+.ei-portal-grid {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.ei-portal {
+    padding: 35px 28px;
+    border: 1px solid #ffffff35;
+    transition: .2s;
+}
+
+.ei-portal:hover {
+    background: #ffffff0d;
+    border-color: var(--gold);
+}
+
+.ei-portal h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: normal;
+    color: white;
+}
+
+.ei-portal p {
+    color: #d9dfd7;
+    line-height: 1.8;
+    font-size: 14px;
+    min-height: 75px;
+}
+
+.ei-portal a {
+    display: inline-block;
+    color: #dfc89e;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.ei-cta {
+    text-align: center;
+    padding: 75px 7%;
+    background: #f7f5ef;
+}
+
+.ei-cta h2 {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    font-weight: normal;
+    color: var(--forest);
+}
+
+.ei-cta p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+.ei-footer {
+    background: #192c23;
+    color: white;
+    padding: 45px 7% 25px;
+}
+
+.ei-footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.ei-footer h3 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+}
+
+.ei-footer p {
+    color: #c7cec8;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.ei-footer-links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ei-footer-links a {
+    color: #e2d4b7;
+    font-size: 13px;
+}
+
+.ei-footer-bottom {
+    border-top: 1px solid #ffffff25;
+    margin-top: 30px;
+    padding-top: 20px;
+    color: #aeb8b0;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+    .ei-search-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ei-property-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    .ei-header {
+        height: auto;
+        min-height: 75px;
+        padding: 17px 5%;
+        align-items: flex-start;
+        gap: 18px;
+        flex-direction: column;
+    }
+
+    .ei-nav {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .ei-nav a {
+        font-size: 12px;
+    }
+
+    .ei-hero {
+        min-height: 480px;
+        padding: 65px 6%;
+    }
+
+    .ei-search-section {
+        width: 92%;
+        padding: 22px;
+    }
+
+    .ei-search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ei-about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .ei-about-image {
+        min-height: 300px;
+    }
+
+    .ei-feature-grid,
+    .ei-portal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-section {
+        padding: 65px 6%;
+    }
+}
+
+@media(max-width: 600px) {
+    #homepagePropertyMap {
+        height: 320px;
+    }
+
+    .ei-map-section {
+        padding: 55px 6%;
+    }
+}
+
+@media(max-width: 520px) {
+    .ei-search-grid,
+    .ei-property-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ei-search-btn {
+        width: 100%;
+    }
+
+    .ei-hero h1 {
+        font-size: 40px;
+    }
+
+    .ei-section-heading h2,
+    .ei-about-content h2 {
+        font-size: 29px;
+    }
+
+    .ei-footer-links {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="ei-header">
+    <a href="index.html" class="ei-logo">
+        ESTATE<span>INVEST</span>
+    </a>
+
+    <nav class="ei-nav">
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#property-map-section">Map</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+       <details class="ei-login-dropdown">
+    <summary class="ei-login-button">Login ▾</summary>
+
+    <div class="ei-login-menu">
+        <a href="login.html">User Login</a>
+        <a href="admin-login.html">Admin Login</a>
+    </div>
+</details>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="ei-hero" id="home">
+    <div class="ei-hero-content">
+        <div class="ei-eyebrow">A smarter way to explore real estate</div>
+
+        <h1>Find the right property. Build your future.</h1>
+
+        <p>
+            Discover property opportunities, connect with trusted brokers
+            and manage your real estate journey through one platform.
+        </p>
+
+        <a href="#properties" class="ei-primary-btn">
+            Explore Properties →
+        </a>
+    </div>
+</section>
+
+<!-- PROPERTY SEARCH -->
+<section class="ei-search-section">
+    <h2>Find a Property</h2>
+
+    <form id="propertySearchForm">
+        <div class="ei-search-grid">
+
+            <div class="ei-field">
+                <label for="searchLocation">Location</label>
+                <input
+                    type="text"
+                    id="searchLocation"
+                    placeholder="Enter location"
+                >
+            </div>
+
+            <div class="ei-field">
+                <label for="searchType">Property Type</label>
+                <select id="searchType">
+                    <option value="">All Types</option>
+                </select>
+            </div>
+
+            <div class="ei-field">
+                <label for="searchMinPrice">Minimum Price (₹)</label>
+                <input
+                    type="number"
+                    id="searchMinPrice"
+                    min="0"
+                    placeholder="Minimum"
+                >
+            </div>
+
+            <div class="ei-field">
+                <label for="searchMaxPrice">Maximum Price (₹)</label>
+                <input
+                    type="number"
+                    id="searchMaxPrice"
+                    min="0"
+                    placeholder="Maximum"
+                >
+            </div>
+
+            <div class="ei-field">
+                <label for="searchSort">Sort By</label>
+                <select id="searchSort">
+                    <option value="">Default</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <button type="submit" class="ei-search-btn">
+                Search
+            </button>
+
+        </div>
+    </form>
+</section>
+
+<!-- PROPERTY MAP -->
+<section class="ei-map-section" id="property-map-section">
+
+    <div class="ei-section-heading">
+        <span>Explore by location</span>
+        <h2>Find Properties on the Map</h2>
+        <p>
+            View available EstateInvest properties and explore their locations.
+        </p>
+    </div>
+
+    <div class="ei-map-container">
+        <div id="homepagePropertyMap"></div>
+
+        <p id="homepageMapMessage" class="ei-map-message">
+            Loading property locations...
+        </p>
+    </div>
+
+</section>
+
+<!-- FEATURED PROPERTIES -->
+<section class="ei-section ei-properties" id="properties">
+
+    <div class="ei-section-heading">
+        <span>Explore opportunities</span>
+        <h2>Discover Available Properties</h2>
+        <p>
+            Explore properties currently available on EstateInvest.
+        </p>
+    </div>
+
+    <div id="homepagePropertyMessage" class="ei-message">
+        Loading available properties...
+    </div>
+
+    <div class="ei-property-grid" id="homepagePropertyList"></div>
+
+    <div class="ei-view-all">
+        <a href="login.html?role=buyer">
+            View Properties in Buyer Portal →
+        </a>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="ei-section" id="about">
+
+    <div class="ei-about">
+
+        <div class="ei-about-image"></div>
+
+        <div class="ei-about-content">
+            <span>About EstateInvest</span>
+
+            <h2>Your real estate journey, made simpler.</h2>
+
+            <p>
+                EstateInvest is a real estate management platform designed
+                to bring buyers, sellers, brokers and administrators
+                together in one place.
+            </p>
+
+            <p>
+                From discovering properties and submitting enquiries to
+                managing documents, loan applications, payments and
+                settlements, the platform supports the complete property
+                investment journey.
+            </p>
+
+            <a href="#services" class="ei-about-link">
+    Explore our services →
+</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SERVICES -->
+<section class="ei-section ei-features" id="services">
+
+    <div class="ei-section-heading">
+        <span>What we offer</span>
+        <h2>One Platform. Multiple Solutions.</h2>
+        <p>
+            Tools to support every stage of a property transaction.
+        </p>
+    </div>
+
+    <div class="ei-feature-grid">
+
+        <div class="ei-feature">
+            <div class="ei-feature-number">01</div>
+            <h3>Property Discovery</h3>
+            <p>
+                Explore available properties, compare prices and submit
+                enquiries to begin your buying journey.
+            </p>
+        </div>
+
+        <div class="ei-feature">
+            <div class="ei-feature-number">02</div>
+            <h3>Document Verification</h3>
+            <p>
+                Manage property and broker documents through an
+                administrator-led verification process.
+            </p>
+        </div>
+
+        <div class="ei-feature">
+            <div class="ei-feature-number">03</div>
+            <h3>Financial Management</h3>
+            <p>
+                Manage simulated loan applications, payment records,
+                commission calculations and settlements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<!-- CTA -->
+<section class="ei-cta">
+    <h2>Start Exploring Real Estate Opportunities</h2>
+
+    <p>
+        Sign in to EstateInvest and take the next step in your property journey.
+    </p>
+
+    <a href="login.html" class="ei-primary-btn">
+    Get Started →
+</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="ei-footer">
+
+    <div class="ei-footer-top">
+
+        <div>
+            <h3>ESTATEINVEST</h3>
+            <p>
+                A unified platform for property discovery,
+                management and investment.
+            </p>
+        </div>
+
+        <div class="ei-footer-links">
+            <a href="#home">Home</a>
+            <a href="#properties">Properties</a>
+            <a href="#property-map-section">Map</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="admin-login.html">Admin Login</a>
+        </div>
+
+    </div>
+
+    <div class="ei-footer-bottom">
+        © 2026 EstateInvest. Academic Project Demonstration.
+    </div>
+
+</footer>
+
+<!-- LEAFLET MAP LIBRARY -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+let homepageProperties = [];
+
+let homepageMap = null;
+let homepageMapMarkers = [];
+
+const propertyList =
+    document.getElementById("homepagePropertyList");
+
+const propertyMessage =
+    document.getElementById("homepagePropertyMessage");
+
+const homepageMapMessage =
+    document.getElementById("homepageMapMessage");
+
+
+/* FORMAT PRICE */
+
+function formatRupees(value) {
+    const amount = Number(value);
+
+    if (!Number.isFinite(amount)) {
+        return "Price not available";
+    }
+
+    return "₹" + amount.toLocaleString("en-IN");
+}
+
+
+/* PROPERTY CARD */
+
+function createPropertyCard(property) {
+    const card = document.createElement("article");
+    card.className = "ei-property-card";
+
+    const image = document.createElement("div");
+    image.className = "ei-property-image";
+
+    if (property.image_url) {
+        const img = document.createElement("img");
+
+        img.src = property.image_url;
+        img.alt = property.title || "Property image";
+
+        img.onerror = function () {
+            image.replaceChildren();
+            image.textContent = "⌂";
+        };
+
+        image.appendChild(img);
+    } else {
+        image.textContent = "⌂";
+    }
+
+    const info = document.createElement("div");
+    info.className = "ei-property-info";
+
+    const title = document.createElement("h3");
+    title.textContent = property.title || "Property";
+
+    const type = document.createElement("p");
+    type.textContent =
+        "Property Type: " +
+        (property.property_type || "Not specified");
+
+    const location = document.createElement("p");
+    location.textContent =
+        "Location: " +
+        (property.location || "Not specified");
+
+    const price = document.createElement("p");
+    price.className = "ei-property-price";
+    price.textContent = formatRupees(property.price);
+
+    const status = document.createElement("span");
+    status.className = "ei-property-status";
+    status.textContent = property.status || "Available";
+
+    const action = document.createElement("a");
+    action.className = "ei-property-action";
+
+    action.href =
+        "property-details.html?id=" +
+        encodeURIComponent(property.property_id);
+
+    action.textContent = "View Property Details →";
+
+    info.append(title, type, location, price, status, action);
+
+    card.append(image, info);
+
+    return card;
+}
+
+
+/* PROPERTY TYPE DROPDOWN */
+
+function populatePropertyTypes(properties) {
+    const dropdown = document.getElementById("searchType");
+    const selectedValue = dropdown.value;
+
+    const types = [
+        ...new Set(
+            properties
+                .map(property => property.property_type)
+                .filter(type => type && String(type).trim())
+        )
+    ];
+
+    dropdown.replaceChildren();
+
+    const allOption = document.createElement("option");
+    allOption.value = "";
+    allOption.textContent = "All Types";
+
+    dropdown.appendChild(allOption);
+
+    types.sort().forEach(type => {
+        const option = document.createElement("option");
+
+        option.value = type;
+        option.textContent = type;
+
+        dropdown.appendChild(option);
+    });
+
+    if (types.includes(selectedValue)) {
+        dropdown.value = selectedValue;
+    }
+}
+
+
+/* DISPLAY PROPERTY CARDS */
+
+function displayHomepageProperties(properties) {
+    propertyList.replaceChildren();
+
+    if (properties.length === 0) {
+        propertyMessage.textContent =
+            "No properties match your search. Try changing your filters.";
+
+        return;
+    }
+
+    propertyMessage.textContent =
+        properties.length + " available properties found.";
+
+    properties.slice(0, 6).forEach(property => {
+        propertyList.appendChild(createPropertyCard(property));
+    });
+}
+
+
+/* INITIALIZE HOMEPAGE MAP */
+
+function initializeHomepageMap() {
+    if (homepageMap) {
+        return;
+    }
+
+    const mapElement =
+        document.getElementById("homepagePropertyMap");
+
+    if (!mapElement || typeof L === "undefined") {
+        homepageMapMessage.textContent =
+            "The map could not be initialized. Please check your internet connection.";
+
+        return;
+    }
+
+    homepageMap = L.map("homepagePropertyMap").setView(
+        [20.5937, 78.9629],
+        5
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+
+            maxZoom: 19
+        }
+    ).addTo(homepageMap);
+}
+
+
+/* DISPLAY AVAILABLE PROPERTIES ON MAP */
+
+function renderHomepagePropertyMap(properties) {
+    initializeHomepageMap();
+
+    if (!homepageMap) {
+        return;
+    }
+
+    // Remove previous markers.
+    homepageMapMarkers.forEach(marker => {
+        homepageMap.removeLayer(marker);
+    });
+
+    homepageMapMarkers = [];
+
+    // Only properties with valid coordinates can appear on the map.
+    const mappedProperties = properties.filter(property => {
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        return (
+            property.latitude !== null &&
+            property.latitude !== undefined &&
+            property.latitude !== "" &&
+
+            property.longitude !== null &&
+            property.longitude !== undefined &&
+            property.longitude !== "" &&
+
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude) &&
+
+            latitude >= -90 &&
+            latitude <= 90 &&
+
+            longitude >= -180 &&
+            longitude <= 180
+        );
+    });
+
+    if (mappedProperties.length === 0) {
+        homepageMapMessage.textContent =
+            "No available properties with map locations have been added yet.";
+
+        homepageMap.setView([20.5937, 78.9629], 5);
+
+        return;
+    }
+
+    const bounds = [];
+
+    mappedProperties.forEach(property => {
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        const marker = L.marker([
+            latitude,
+            longitude
+        ]).addTo(homepageMap);
+
+        // Create popup elements safely.
+        const popup = document.createElement("div");
+        popup.className = "ei-map-popup";
+
+        const title = document.createElement("h3");
+        title.textContent =
+            property.title || "Property";
+
+        const location = document.createElement("p");
+        location.textContent =
+            "Location: " +
+            (property.location || "Not specified");
+
+        const price = document.createElement("p");
+        price.textContent =
+            "Price: " + formatRupees(property.price);
+
+        const link = document.createElement("a");
+
+        link.href =
+            "property-details.html?id=" +
+            encodeURIComponent(property.property_id);
+
+        link.textContent = "View Property Details";
+
+        popup.append(title, location, price, link);
+
+        marker.bindPopup(popup);
+
+        homepageMapMarkers.push(marker);
+
+        bounds.push([latitude, longitude]);
+    });
+
+    // Automatically zoom to the property markers.
+    if (bounds.length === 1) {
+        homepageMap.setView(bounds[0], 14);
+    } else {
+        homepageMap.fitBounds(bounds, {
+            padding: [40, 40],
+            maxZoom: 14
+        });
+    }
+
+    homepageMapMessage.textContent =
+        mappedProperties.length +
+        " available properties shown on the map.";
+}
+
+
+/* SEARCH AND FILTER PROPERTIES */
+
+function filterHomepageProperties() {
+    const location =
+        document.getElementById("searchLocation").value
+            .trim()
+            .toLowerCase();
+
+    const type =
+        document.getElementById("searchType").value
+            .toLowerCase();
+
+    const minInput =
+        document.getElementById("searchMinPrice").value;
+
+    const maxInput =
+        document.getElementById("searchMaxPrice").value;
+
+    const sort =
+        document.getElementById("searchSort").value;
+
+    const minPrice =
+        minInput === "" ? null : Number(minInput);
+
+    const maxPrice =
+        maxInput === "" ? null : Number(maxInput);
+
+    if (
+        minPrice !== null &&
+        maxPrice !== null &&
+        minPrice > maxPrice
+    ) {
+        propertyMessage.textContent =
+            "Minimum price cannot be greater than maximum price.";
+
+        propertyList.replaceChildren();
+
+        return;
+    }
+
+    let filtered = homepageProperties.filter(property => {
+        const propertyLocation =
+            String(property.location || "").toLowerCase();
+
+        const propertyType =
+            String(property.property_type || "").toLowerCase();
+
+        const price = Number(property.price);
+
+        const matchesLocation =
+            !location || propertyLocation.includes(location);
+
+        const matchesType =
+            !type || propertyType === type;
+
+        const matchesMin =
+            minPrice === null ||
+            (Number.isFinite(price) && price >= minPrice);
+
+        const matchesMax =
+            maxPrice === null ||
+            (Number.isFinite(price) && price <= maxPrice);
+
+        return (
+            matchesLocation &&
+            matchesType &&
+            matchesMin &&
+            matchesMax
+        );
+    });
+
+    if (sort === "low") {
+        filtered.sort(
+            (a, b) => Number(a.price) - Number(b.price)
+        );
+    }
+
+    if (sort === "high") {
+        filtered.sort(
+            (a, b) => Number(b.price) - Number(a.price)
+        );
+    }
+
+    displayHomepageProperties(filtered);
+}
+
+
+/* LOAD HOMEPAGE PROPERTIES */
+
+async function loadHomepageProperties() {
+    try {
+        propertyMessage.textContent =
+            "Loading available properties...";
+
+        homepageMapMessage.textContent =
+            "Loading property locations...";
+
+        const response = await fetch("/api/properties");
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve properties.");
+        }
+
+        const properties = await response.json();
+
+        if (!Array.isArray(properties)) {
+            throw new Error("Unexpected property data received.");
+        }
+
+        // Only available properties appear on homepage.
+        homepageProperties = properties.filter(property =>
+            String(property.status || "").toLowerCase() === "available"
+        );
+
+        populatePropertyTypes(homepageProperties);
+
+        displayHomepageProperties(homepageProperties);
+
+        // Display available properties on the map.
+        renderHomepagePropertyMap(homepageProperties);
+
+    } catch (error) {
+        console.error(
+            "Homepage property loading error:",
+            error
+        );
+
+        propertyList.replaceChildren();
+
+        propertyMessage.textContent =
+            "Property listings could not be loaded right now. Please visit the Buyer Portal to explore properties.";
+
+        homepageMapMessage.textContent =
+            "Property locations could not be loaded right now.";
+    }
+}
+
+
+/* PROPERTY SEARCH FORM */
+
+document.getElementById("propertySearchForm")
+    .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        filterHomepageProperties();
+
+        document.getElementById("properties")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+    });
+
+
+/* LOAD PROPERTIES WHEN PAGE OPENS */
+
+loadHomepageProperties();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard | EstateInvest</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- LEAFLET MAP CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --buyer-green: #263f33;
+            --buyer-green-light: #3c604b;
+            --buyer-gold: #b99a64;
+            --buyer-cream: #f5f2eb;
+            --buyer-white: #ffffff;
+            --buyer-text: #30372f;
+            --buyer-muted: #77796f;
+            --buyer-border: #e7e0d3;
+        }
+
+        html, body {
+            margin: 0 !important;
+            width: 100%;
+            min-width: 0;
+        }
+
+        body {
+            background: var(--buyer-cream) !important;
+            color: var(--buyer-text) !important;
+            font-family: Arial, sans-serif !important;
+            font-size: 15px;
+        }
+
+        /* HEADER */
+
+        .buyer-header {
+            background: var(--buyer-white) !important;
+            padding: 20px 5% !important;
+            min-height: 85px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #263f3310 !important;
+            border-bottom: 1px solid var(--buyer-border);
+        }
+
+        .buyer-header h2 {
+            margin: 0;
+            color: var(--buyer-green) !important;
+            font-family: Georgia, serif;
+            font-size: 27px !important;
+            letter-spacing: 1px;
+        }
+
+        .logout {
+            background: var(--buyer-green) !important;
+            color: white !important;
+            border: 1px solid var(--buyer-green) !important;
+            border-radius: 2px !important;
+            padding: 12px 23px !important;
+            font-size: 14px !important;
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: var(--buyer-gold) !important;
+            border-color: var(--buyer-gold) !important;
+        }
+
+        /* MAIN CONTENT */
+
+        .buyer-container {
+            max-width: 1450px !important;
+            width: 90%;
+            margin: 38px auto !important;
+            padding: 0 !important;
+        }
+
+        .welcome {
+            min-height: 260px;
+            padding: 45px 6%;
+            margin-bottom: 35px;
+            background:
+                linear-gradient(90deg, rgba(29,53,40,.94), rgba(29,53,40,.55)),
+                url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1500&q=85")
+                center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            color: white;
+        }
+
+        .welcome h1 {
+            color: white !important;
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 4vw, 46px) !important;
+            font-weight: normal;
+            margin: 0 0 14px;
+        }
+
+        .welcome p {
+            color: #f0eadf;
+            font-size: 16px !important;
+            line-height: 1.8;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            gap: 18px !important;
+            margin-bottom: 45px !important;
+        }
+
+        .stat-card,
+        .property-card {
+            background: var(--buyer-white) !important;
+            border: 1px solid var(--buyer-border);
+            border-radius: 3px !important;
+            box-shadow: 0 5px 20px #263f3308 !important;
+            padding: 25px !important;
+        }
+
+        .stat-card h3 {
+            color: var(--buyer-muted) !important;
+            font-size: 14px !important;
+            font-weight: normal;
+            letter-spacing: .5px;
+        }
+
+        .stat-card p {
+            color: var(--buyer-green) !important;
+            font-size: 32px !important;
+            font-weight: normal;
+            font-family: Georgia, serif;
+        }
+
+        /* SECTION HEADINGS */
+
+        .section-heading {
+            color: var(--buyer-green) !important;
+            font-family: Georgia, serif;
+            font-size: 29px !important;
+            font-weight: normal;
+            margin: 45px 0 20px !important;
+            padding-bottom: 13px;
+            border-bottom: 1px solid var(--buyer-border);
+        }
+
+        /* PROPERTY LISTINGS */
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+            gap: 22px !important;
+        }
+
+        .property-card {
+            padding: 25px !important;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px #263f3315 !important;
+        }
+
+        .property-card h3 {
+            margin-top: 0;
+            color: var(--buyer-green) !important;
+            font-family: Georgia, serif;
+            font-size: 22px !important;
+            font-weight: normal;
+            line-height: 1.4;
+        }
+
+        .property-card p {
+            color: var(--buyer-muted);
+            font-size: 14px !important;
+            line-height: 1.8;
+        }
+
+        .property-price {
+            color: var(--buyer-gold) !important;
+            font-size: 23px !important;
+            font-weight: bold !important;
+        }
+
+        .property-status {
+            display: inline-block;
+            background: #eaf2eb !important;
+            color: #315b3d !important;
+            padding: 8px 14px !important;
+            font-size: 13px !important;
+            border-radius: 2px !important;
+        }
+
+        /* BUTTONS */
+
+        .enquire-btn {
+            width: 100%;
+            background: var(--buyer-green) !important;
+            color: white !important;
+            border: 1px solid var(--buyer-green) !important;
+            border-radius: 2px !important;
+            padding: 14px 18px !important;
+            font-size: 14px !important;
+            letter-spacing: .3px;
+            transition: .2s;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .enquire-btn:hover {
+            background: var(--buyer-gold) !important;
+            border-color: var(--buyer-gold) !important;
+        }
+
+        .enquire-btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+
+        /* PROPERTY MAP */
+
+        .buyer-map-container {
+            background: white;
+            padding: 22px;
+            border: 1px solid var(--buyer-border);
+            box-shadow: 0 5px 20px #263f3308;
+        }
+
+        .map-info {
+            color: var(--buyer-muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0 0 15px;
+        }
+
+        #buyerPropertyMap {
+            width: 100%;
+            height: 420px;
+            border-radius: 3px;
+            z-index: 1;
+            background: #e8ece8;
+        }
+
+        .leaflet-popup-content {
+            line-height: 1.7;
+            font-size: 14px;
+            min-width: 170px;
+        }
+
+        .leaflet-popup-content p {
+            margin: 6px 0;
+        }
+
+        .map-details-button {
+            width: 100%;
+            background: var(--buyer-green);
+            color: white;
+            border: none;
+            padding: 9px 12px;
+            margin-top: 8px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .map-details-button:hover {
+            background: var(--buyer-gold);
+        }
+
+        /* ENQUIRIES AND BROKER DETAILS */
+
+        .enquiry-card {
+            border-left: 4px solid var(--buyer-gold) !important;
+        }
+
+        .broker-details {
+            background: #f7f5ef !important;
+            border: 1px solid var(--buyer-border);
+            border-radius: 2px !important;
+            padding: 18px !important;
+            margin-top: 15px;
+        }
+
+        .broker-details h4 {
+            margin-top: 0;
+            color: var(--buyer-green) !important;
+            font-family: Georgia, serif;
+            font-size: 19px !important;
+        }
+
+        .broker-details p {
+            font-size: 14px !important;
+        }
+
+        .enquiry-status {
+            display: inline-block;
+            background: #f8efd9 !important;
+            color: #8b682c !important;
+            padding: 8px 14px !important;
+            font-size: 13px !important;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .contact-link {
+            color: var(--buyer-green) !important;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CIBIL, LOAN AND PAYMENT SECTIONS */
+
+        .buyer-container > section.stat-card {
+            margin-top: 30px;
+            padding: 30px !important;
+        }
+
+        .buyer-container > section.stat-card h2,
+        .buyer-container > section.stat-card h3 {
+            color: var(--buyer-green) !important;
+            font-family: Georgia, serif;
+            font-weight: normal;
+            font-size: 25px !important;
+        }
+
+        .buyer-container > section.stat-card p {
+            font-size: 15px !important;
+            line-height: 1.8;
+        }
+
+        .buyer-container label {
+            display: block;
+            color: var(--buyer-green);
+            font-size: 14px !important;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        .buyer-container input,
+        .buyer-container select {
+            border: 1px solid #d9d3c7 !important;
+            border-radius: 2px !important;
+            background: #fff !important;
+            color: var(--buyer-text);
+            font-size: 15px !important;
+            padding: 14px !important;
+        }
+
+        .buyer-container input:focus,
+        .buyer-container select:focus {
+            outline: 2px solid #b99a6450;
+            border-color: var(--buyer-gold) !important;
+        }
+
+        .payment-form-card {
+            display: block !important;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .payment-form-card label {
+            display: block;
+            margin: 14px 0 6px;
+        }
+
+        .payment-form-card select,
+        .payment-form-card input {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 12px;
+            margin: 10px 0;
+        }
+
+        .payment-form-card .enquire-btn {
+            max-width: 280px;
+        }
+
+        .payment-form-card p {
+            overflow-wrap: break-word;
+        }
+
+        #paymentCalculation,
+        #cibilResult {
+            background: #f7f5ef !important;
+            border-radius: 2px !important;
+            padding: 18px !important;
+            line-height: 1.9;
+        }
+
+        #propertyMessage,
+        #enquiryMessage,
+        #paymentMessage,
+        #paymentHistoryMessage,
+        #cibilMessage,
+        #buyerSettlementMessage {
+            color: var(--buyer-muted);
+            font-size: 14px !important;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+            .buyer-container {
+                width: 92%;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .welcome {
+                min-height: 220px;
+                padding: 30px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .buyer-header {
+                padding: 15px 4% !important;
+            }
+
+            .buyer-header h2 {
+                font-size: 21px !important;
+            }
+
+            .buyer-container {
+                width: 92%;
+                margin-top: 20px !important;
+            }
+
+            .stats,
+            .property-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 30px !important;
+            }
+
+            .section-heading {
+                font-size: 25px !important;
+            }
+
+            #buyerPropertyMap {
+                height: 320px;
+            }
+
+            .buyer-map-container {
+                padding: 12px;
+            }
+        }
+        /* ADMIN PROPERTY MAP */
+
+.admin-property-map-container {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #e7e0d3;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(38, 63, 51, 0.06);
+    margin-bottom: 30px;
+}
+
+.admin-map-info {
+    color: #77796f;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+#adminPropertyMap {
+    width: 100%;
+    height: 420px;
+    border-radius: 5px;
+    background: #e8ece8;
+    z-index: 1;
+}
+
+.admin-map-popup p {
+    margin: 6px 0;
+    font-size: 13px;
+}
+    </style>
+    <!-- LEAFLET MAP CSS -->
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<header class="buyer-header">
+    <h2>🏠 EstateInvest</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<main class="buyer-container">
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+        <h1 id="welcomeName">Welcome, Buyer!</h1>
+        <p>Explore properties and manage your investment journey.</p>
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Available Properties</h3>
+            <p id="propertyCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Your Account</h3>
+            <p style="font-size:18px;">Active</p>
+            <p style="font-size:16px;">
+                Buyer ID: <span id="buyerId">Loading...</span>
+            </p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Your Enquiries</h3>
+            <p id="enquiryCount">0</p>
+        </div>
+
+    </section>
+
+    <!-- AVAILABLE PROPERTY MAP -->
+
+    <section>
+
+        <h2 class="section-heading">Explore Properties on Map</h2>
+
+        <div class="buyer-map-container">
+
+            <p class="map-info" id="buyerMapMessage" aria-live="polite">
+                Loading property locations...
+            </p>
+
+            <div id="buyerPropertyMap"></div>
+
+        </div>
+
+    </section>
+
+    <!-- EXPLORE PROPERTIES -->
+
+    <section>
+
+        <h2 class="section-heading">Explore Properties</h2>
+
+        <p id="propertyMessage">Loading properties...</p>
+
+        <div class="property-grid" id="propertyList"></div>
+
+    </section>
+
+    <!-- BUYER ENQUIRIES -->
+
+    <section>
+
+        <h2 class="section-heading">My Enquiries</h2>
+
+        <p id="enquiryMessage">Loading your enquiries...</p>
+
+        <div id="myEnquiryList" class="property-grid"></div>
+
+    </section>
+
+    <!-- CIBIL SCORE CHECK -->
+
+    <section class="stat-card" style="margin-bottom:25px;">
+
+        <h2>CIBIL Score Check</h2>
+
+        <p>
+            Check your simulated credit score and property loan eligibility.
+        </p>
+
+        <label for="cibilScore">Your CIBIL Score (300–900)</label>
+
+        <input
+            type="number"
+            id="cibilScore"
+            min="300"
+            max="900"
+            placeholder="Enter your score"
+            style="display:block;width:100%;padding:12px;margin:12px 0;"
+        >
+
+        <button
+            class="enquire-btn"
+            id="cibilCheckButton"
+            onclick="submitCibilScore()"
+        >
+            Check My Score
+        </button>
+
+        <div
+            id="cibilResult"
+            style="display:none;margin-top:20px;"
+            aria-live="polite"
+        >
+            <h3 id="cibilResultTitle"></h3>
+            <p id="cibilResultScore"></p>
+            <p id="cibilEligibility"></p>
+            <p id="cibilResultMessage"></p>
+        </div>
+
+        <p id="cibilMessage" aria-live="polite"></p>
+
+    </section>
+
+    <!-- PROPERTY LOAN -->
+
+    <section class="stat-card" style="margin-bottom:25px;">
+
+        <h3>Property Loan</h3>
+
+        <p style="font-size:16px;font-weight:normal;">
+            Need financial assistance to purchase a property?
+        </p>
+
+        <button
+            class="enquire-btn"
+            onclick="window.location.href='property-loan.html'"
+        >
+            Apply for Property Loan →
+        </button>
+
+    </section>
+
+    <!-- MY PAYMENTS -->
+
+    <section>
+
+        <h2 class="section-heading">My Payments</h2>
+
+        <div class="stat-card payment-form-card">
+
+            <h3>Make a Property Payment</h3>
+
+            <p>
+                Select an available property and submit a simulated payment request.
+            </p>
+
+            <label for="paymentProperty">Select Property</label>
+
+            <select id="paymentProperty">
+                <option value="">Select a property</option>
+            </select>
+
+            <p id="selectedPropertyPrice">
+                Property Price: Not selected
+            </p>
+
+            <label for="paymentType">Payment Type</label>
+
+            <select id="paymentType">
+
+                <option value="Full Payment">
+                    Full Payment (property price + 1% buyer commission)
+                </option>
+
+                <option value="Token Advance">
+                    Token Advance
+                </option>
+
+            </select>
+
+            <label for="paymentAmount">Payment Amount (₹)</label>
+
+            <input
+                type="number"
+                id="paymentAmount"
+                min="1"
+                step="0.01"
+                placeholder="Automatically calculated"
+            >
+
+            <p id="paymentCalculation"></p>
+
+            <button
+                class="enquire-btn"
+                id="submitPaymentButton"
+                onclick="submitPropertyPayment()"
+            >
+                Submit Simulated Payment
+            </button>
+
+            <p id="paymentMessage" aria-live="polite"></p>
+
+            <p style="font-size:13px;color:#777;">
+                Demo only: This is a simulated payment for academic demonstration.
+                No actual money is transferred.
+            </p>
+
+        </div>
+
+        <h3 class="section-heading">Payment History</h3>
+
+        <p id="paymentHistoryMessage">
+            Loading payment history...
+        </p>
+
+        <div class="property-grid" id="buyerPaymentHistory"></div>
+
+    </section>
+
+    <!-- MY SETTLEMENTS -->
+
+    <section>
+
+        <h2 class="section-heading">My Settlements</h2>
+
+        <p id="buyerSettlementMessage">
+            Loading your settlement details...
+        </p>
+
+        <div class="property-grid" id="buyerSettlementList"></div>
+
+    </section>
+
+</main>
+
+<!-- LEAFLET MAP JAVASCRIPT: MUST LOAD BEFORE DASHBOARD SCRIPT -->
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// ==========================================
+// LOGGED-IN USER
+// ==========================================
+
+const user = JSON.parse(localStorage.getItem("estateUser") || "null");
+const token = localStorage.getItem("estateToken");
+
+let buyerPaymentRecords = [];
+
+if (!user || user.role !== "buyer" || !token) {
+    alert("Please login as a buyer first.");
+    window.location.href = "login.html?role=buyer";
+}
+
+if (user) {
+    document.getElementById("welcomeName").textContent =
+        "Welcome, " + (user.full_name || "Buyer") + "!";
+}
+
+
+// ==========================================
+// BUYER PROPERTY MAP
+// ==========================================
+
+let buyerPropertyMap = null;
+let buyerPropertyMarkers = [];
+
+
+function initializeBuyerPropertyMap() {
+
+    const mapElement = document.getElementById("buyerPropertyMap");
+    const mapMessage = document.getElementById("buyerMapMessage");
+
+    if (!mapElement || buyerPropertyMap) {
+        return;
+    }
+
+    if (typeof L === "undefined") {
+
+        mapMessage.textContent =
+            "Map library could not load. Please check your internet connection and refresh the page.";
+
+        return;
+    }
+
+    // Initial map centered on Karnataka
+
+    buyerPropertyMap = L.map("buyerPropertyMap").setView(
+        [15.3173, 75.7139],
+        7
+    );
+
+    // OpenStreetMap tiles
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 19
+        }
+    ).addTo(buyerPropertyMap);
+
+    // Correct map display after page layout loads
+
+    setTimeout(function() {
+
+        if (buyerPropertyMap) {
+            buyerPropertyMap.invalidateSize();
+        }
+
+    }, 300);
+
+}
+
+
+function renderBuyerPropertyMap(properties) {
+
+    initializeBuyerPropertyMap();
+
+    if (!buyerPropertyMap) {
+        return;
+    }
+
+    const mapMessage = document.getElementById("buyerMapMessage");
+
+    // Remove old markers before adding new ones
+
+    buyerPropertyMarkers.forEach(marker => {
+        buyerPropertyMap.removeLayer(marker);
+    });
+
+    buyerPropertyMarkers = [];
+
+    // Keep only properties with valid coordinates
+
+    const validProperties = properties.filter(property => {
+
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        return (
+            property.latitude !== null &&
+            property.latitude !== undefined &&
+            property.latitude !== "" &&
+            property.longitude !== null &&
+            property.longitude !== undefined &&
+            property.longitude !== "" &&
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude) &&
+            latitude >= -90 &&
+            latitude <= 90 &&
+            longitude >= -180 &&
+            longitude <= 180
+        );
+
+    });
+
+    // No properties have coordinates
+
+    if (validProperties.length === 0) {
+
+        mapMessage.textContent =
+            "No property locations are available on the map yet. Properties must have latitude and longitude saved by the seller.";
+
+        buyerPropertyMap.setView([15.3173, 75.7139], 7);
+
+        return;
+    }
+
+    const bounds = [];
+
+    validProperties.forEach(property => {
+
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        // Add marker
+
+        const marker = L.marker([
+            latitude,
+            longitude
+        ]).addTo(buyerPropertyMap);
+
+        const title = String(property.title || "Property");
+        const location = String(property.location || "Location unavailable");
+
+        const price = Number(property.price);
+
+        const priceText =
+            Number.isFinite(price) && price > 0
+                ? "₹" + price.toLocaleString("en-IN")
+                : "Price unavailable";
+
+        // Build popup safely using DOM elements
+
+        const popup = document.createElement("div");
+
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+
+        const locationText = document.createElement("p");
+        locationText.textContent = "Location: " + location;
+
+        const priceElement = document.createElement("p");
+        priceElement.textContent = "Price: " + priceText;
+
+        const detailsButton = document.createElement("button");
+
+        detailsButton.type = "button";
+        detailsButton.textContent = "View Property Details";
+        detailsButton.className = "map-details-button";
+
+        detailsButton.addEventListener("click", function() {
+
+            window.location.href =
+                "property-details.html?id=" +
+                encodeURIComponent(property.property_id);
+
+        });
+
+        popup.append(
+            heading,
+            locationText,
+            priceElement,
+            detailsButton
+        );
+
+        marker.bindPopup(popup);
+
+        buyerPropertyMarkers.push(marker);
+
+        bounds.push([latitude, longitude]);
+
+    });
+
+    // Zoom to show all available property markers
+
+    buyerPropertyMap.fitBounds(bounds, {
+        padding: [35, 35],
+        maxZoom: 15
+    });
+
+    mapMessage.textContent =
+        validProperties.length +
+        " available propert" +
+        (validProperties.length === 1 ? "y" : "ies") +
+        " displayed on the map.";
+
+}
+
+
+// ==========================================
+// LOAD BUYER PROFILE
+// ==========================================
+
+async function loadBuyerProfile() {
+
+    const buyerIdElement = document.getElementById("buyerId");
+
+    try {
+
+        const response = await fetch("/api/buyer/profile", {
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to load Buyer ID");
+        }
+
+        buyerIdElement.textContent = result.buyer.buyer_id;
+
+    } catch (error) {
+
+        buyerIdElement.textContent = "Unavailable";
+        console.error("Buyer profile error:", error);
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD AVAILABLE PROPERTIES
+// ==========================================
+
+async function loadProperties() {
+
+    const list = document.getElementById("propertyList");
+    const message = document.getElementById("propertyMessage");
+
+    try {
+
+        const response = await fetch("/api/properties");
+
+        if (!response.ok) {
+            throw new Error("Unable to load properties.");
+        }
+
+        const properties = await response.json();
+
+        const available = properties.filter(property =>
+            String(property.status || "").toLowerCase() === "available"
+        );
+
+        document.getElementById("propertyCount").textContent =
+            available.length;
+
+        // DISPLAY AVAILABLE PROPERTIES ON MAP
+
+        renderBuyerPropertyMap(available);
+
+        list.replaceChildren();
+
+        if (available.length === 0) {
+
+            message.textContent = "No available properties currently.";
+
+            return;
+        }
+
+        message.textContent = "Properties available for you.";
+
+        available.forEach(property => {
+
+            const card = document.createElement("div");
+            card.className = "property-card";
+
+            const title = document.createElement("h3");
+            title.textContent = property.title || "Property";
+
+            const type = document.createElement("p");
+            type.textContent =
+                "Type: " + (property.property_type || "N/A");
+
+            const location = document.createElement("p");
+            location.textContent =
+                "Location: " + (property.location || "N/A");
+
+            const price = document.createElement("p");
+            price.className = "property-price";
+
+            const numericPrice = Number(property.price);
+
+            price.textContent =
+                property.price !== null &&
+                property.price !== undefined &&
+                property.price !== "" &&
+                Number.isFinite(numericPrice)
+                    ? "₹" + numericPrice.toLocaleString("en-IN")
+                    : "Price not available";
+
+            const status = document.createElement("span");
+            status.className = "property-status";
+            status.textContent = property.status || "Available";
+
+            // VIEW PROPERTY DETAILS BUTTON
+
+            const detailsButton = document.createElement("button");
+
+            detailsButton.textContent = "View Property Details";
+            detailsButton.className = "enquire-btn";
+
+            detailsButton.addEventListener("click", function() {
+
+                window.location.href =
+                    "property-details.html?id=" +
+                    encodeURIComponent(property.property_id);
+
+            });
+
+            // ENQUIRY BUTTON
+
+            const enquireButton = document.createElement("button");
+
+            enquireButton.textContent = "Enquire Now";
+            enquireButton.className = "enquire-btn";
+
+            enquireButton.addEventListener("click", function() {
+
+                sendEnquiry(property.property_id, enquireButton);
+
+            });
+
+            card.append(
+                title,
+                type,
+                location,
+                price,
+                status,
+                detailsButton,
+                enquireButton
+            );
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        document.getElementById("buyerMapMessage").textContent =
+            "Unable to load property locations.";
+
+        console.error("Property loading error:", error);
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD PAYMENT PROPERTIES
+// ==========================================
+
+async function loadPaymentProperties() {
+
+    const dropdown = document.getElementById("paymentProperty");
+    const message = document.getElementById("paymentMessage");
+
+    try {
+
+        const response = await fetch("/api/properties");
+
+        if (!response.ok) {
+            throw new Error("Unable to load payment properties.");
+        }
+
+        const properties = await response.json();
+
+        const available = properties.filter(property =>
+            String(property.status || "").toLowerCase() === "available" &&
+            Number.isFinite(Number(property.price)) &&
+            Number(property.price) > 0
+        );
+
+        dropdown.replaceChildren();
+
+        const defaultOption = document.createElement("option");
+
+        defaultOption.value = "";
+        defaultOption.textContent = "Select a property";
+
+        dropdown.appendChild(defaultOption);
+
+        available.forEach(property => {
+
+            const option = document.createElement("option");
+
+            option.value = property.property_id;
+
+            option.textContent =
+                (property.title || "Property") +
+                " - ₹" +
+                Number(property.price).toLocaleString("en-IN");
+
+            option.dataset.price = property.price;
+
+            dropdown.appendChild(option);
+
+        });
+
+        if (available.length === 0) {
+
+            message.textContent =
+                "No available properties for payment.";
+
+        }
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// CALCULATE PROPERTY PAYMENT
+// ==========================================
+
+function calculatePropertyPayment() {
+
+    const propertyDropdown =
+        document.getElementById("paymentProperty");
+
+    const paymentType =
+        document.getElementById("paymentType").value;
+
+    const amountInput =
+        document.getElementById("paymentAmount");
+
+    const priceMessage =
+        document.getElementById("selectedPropertyPrice");
+
+    const calculationMessage =
+        document.getElementById("paymentCalculation");
+
+    const selectedOption =
+        propertyDropdown.options[propertyDropdown.selectedIndex];
+
+    if (!propertyDropdown.value) {
+
+        priceMessage.textContent = "Property Price: Not selected";
+
+        calculationMessage.textContent = "";
+
+        amountInput.value = "";
+        amountInput.readOnly = false;
+
+        return;
+    }
+
+    const propertyPrice = Number(selectedOption.dataset.price);
+
+    if (!Number.isFinite(propertyPrice) || propertyPrice <= 0) {
+
+        priceMessage.textContent = "Property price is unavailable.";
+
+        calculationMessage.textContent = "";
+
+        amountInput.value = "";
+        amountInput.readOnly = false;
+
+        return;
+    }
+
+    const buyerCommission =
+        Number((propertyPrice * 0.01).toFixed(2));
+
+    const sellerCommission =
+        Number((propertyPrice * 0.01).toFixed(2));
+
+    priceMessage.textContent =
+        "Property Price: ₹" +
+        propertyPrice.toLocaleString("en-IN");
+
+    if (paymentType === "Full Payment") {
+
+        const totalAmount = propertyPrice + buyerCommission;
+
+        amountInput.value = totalAmount.toFixed(2);
+
+        amountInput.readOnly = true;
+
+        calculationMessage.textContent =
+            "Property Price: ₹" +
+            propertyPrice.toLocaleString("en-IN") +
+            " | Buyer Commission (1%): ₹" +
+            buyerCommission.toLocaleString("en-IN") +
+            " | Total Buyer Payment: ₹" +
+            totalAmount.toLocaleString("en-IN") +
+            " | Seller Commission (1%): ₹" +
+            sellerCommission.toLocaleString("en-IN") +
+            " will be deducted from the original property price, not added to buyer payment.";
+
+    } else {
+
+        amountInput.readOnly = false;
+
+        amountInput.value = "";
+
+        amountInput.placeholder =
+            "Enter token advance amount";
+
+        calculationMessage.textContent =
+            "Enter your token advance amount. It must not exceed ₹" +
+            propertyPrice.toLocaleString("en-IN");
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD BUYER ENQUIRIES AND BROKER DETAILS
+// ==========================================
+
+async function loadBuyerEnquiries() {
+
+    const enquiryList =
+        document.getElementById("myEnquiryList");
+
+    const message =
+        document.getElementById("enquiryMessage");
+
+    const currentToken =
+        localStorage.getItem("estateToken");
+
+    try {
+
+        const response = await fetch("/api/buyer/enquiries", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + currentToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to load your enquiries."
+            );
+
+        }
+
+        enquiryList.replaceChildren();
+
+        const enquiries = data.enquiries || [];
+
+        document.getElementById("enquiryCount").textContent =
+            enquiries.length;
+
+        if (enquiries.length === 0) {
+
+            message.textContent =
+                "You haven't made any enquiries yet.";
+
+            return;
+        }
+
+        message.textContent =
+            "Your enquiries and assigned broker details.";
+
+        enquiries.forEach(enquiry => {
+
+            const card = document.createElement("div");
+            card.className = "property-card enquiry-card";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                enquiry.property_title || "Property";
+
+            const type = document.createElement("p");
+
+            type.textContent =
+                "Type: " + (enquiry.property_type || "N/A");
+
+            const location = document.createElement("p");
+
+            location.textContent =
+                "Location: " + (enquiry.location || "N/A");
+
+            const price = document.createElement("p");
+
+            price.className = "property-price";
+
+            const numericPrice = Number(enquiry.price);
+
+            price.textContent =
+                enquiry.price !== null &&
+                enquiry.price !== undefined &&
+                enquiry.price !== "" &&
+                Number.isFinite(numericPrice)
+                    ? "₹" + numericPrice.toLocaleString("en-IN")
+                    : "Price not available";
+
+            // BROKER DETAILS
+
+            const brokerBox = document.createElement("div");
+
+            brokerBox.className = "broker-details";
+
+            const brokerHeading = document.createElement("h4");
+
+            brokerHeading.textContent = "Assigned Broker";
+
+            const brokerName = document.createElement("p");
+
+            brokerName.textContent =
+                "Name: " + (enquiry.broker_name || "Not available");
+
+            const brokerEmail = document.createElement("p");
+
+            brokerEmail.append("Email: ");
+
+            if (enquiry.broker_email) {
+
+                const emailLink = document.createElement("a");
+
+                emailLink.className = "contact-link";
+                emailLink.href = "mailto:" + enquiry.broker_email;
+                emailLink.textContent = enquiry.broker_email;
+
+                brokerEmail.appendChild(emailLink);
+
+            } else {
+
+                brokerEmail.append("Not available");
+
+            }
+
+            const brokerPhone = document.createElement("p");
+
+            brokerPhone.append("Phone: ");
+
+            if (enquiry.broker_phone) {
+
+                const phoneLink = document.createElement("a");
+
+                phoneLink.className = "contact-link";
+                phoneLink.href = "tel:" + enquiry.broker_phone;
+                phoneLink.textContent = enquiry.broker_phone;
+
+                brokerPhone.appendChild(phoneLink);
+
+            } else {
+
+                brokerPhone.append("Not available");
+
+            }
+
+            const brokerCompany = document.createElement("p");
+
+            brokerCompany.textContent =
+                "Company: " +
+                (enquiry.broker_company || "Not available");
+
+            brokerBox.append(
+                brokerHeading,
+                brokerName,
+                brokerEmail,
+                brokerPhone,
+                brokerCompany
+            );
+
+            // ENQUIRY STATUS
+
+            const statusLabel = document.createElement("p");
+
+            statusLabel.style.marginTop = "18px";
+
+            const statusText = document.createElement("span");
+
+            statusText.className = "enquiry-status";
+
+            statusText.textContent =
+                "Status: " + (enquiry.status || "Pending");
+
+            statusLabel.appendChild(statusText);
+
+            card.append(
+                title,
+                type,
+                location,
+                price,
+                brokerBox,
+                statusLabel
+            );
+
+            enquiryList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Buyer enquiries error:", error);
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// DISPLAY CIBIL RESULT
+// ==========================================
+
+function displayCibilResult(result) {
+
+    const resultBox =
+        document.getElementById("cibilResult");
+
+    document.getElementById("cibilResultTitle").textContent =
+        result.eligibility_status ||
+        "CIBIL Assessment Completed";
+
+    document.getElementById("cibilResultScore").textContent =
+        "Your CIBIL Score: " + result.cibil_score;
+
+    document.getElementById("cibilEligibility").textContent =
+        result.eligible
+            ? "You can apply for a property loan."
+            : "You are not eligible to apply for a property loan.";
+
+    document.getElementById("cibilResultMessage").textContent =
+        result.message || "";
+
+    resultBox.style.display = "block";
+
+    resultBox.style.borderLeft =
+        result.eligible
+            ? "5px solid #187b39"
+            : "5px solid #dc3545";
+
+    const input =
+        document.getElementById("cibilScore");
+
+    input.value = result.cibil_score;
+    input.disabled = true;
+
+    const button =
+        document.getElementById("cibilCheckButton");
+
+    button.disabled = true;
+    button.textContent = "CIBIL Check Completed";
+
+}
+
+
+// ==========================================
+// SUBMIT ONE-TIME CIBIL SCORE CHECK
+// ==========================================
+
+async function submitCibilScore() {
+
+    const input =
+        document.getElementById("cibilScore");
+
+    const button =
+        document.getElementById("cibilCheckButton");
+
+    const message =
+        document.getElementById("cibilMessage");
+
+    const score = Number(input.value);
+
+    if (!Number.isInteger(score) || score < 300 || score > 900) {
+
+        message.textContent =
+            "Please enter a valid score between 300 and 900.";
+
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Checking...";
+
+    message.textContent = "Checking your CIBIL score...";
+
+    try {
+
+        const response = await fetch("/api/cibil", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                cibil_score: score
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "Unable to check CIBIL score."
+            );
+
+        }
+
+        displayCibilResult(result);
+
+        message.textContent =
+            result.already_checked
+                ? "Your CIBIL check was already completed."
+                : "Your CIBIL assessment is completed.";
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+        button.disabled = false;
+        button.textContent = "Check My Score";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD SAVED CIBIL RESULT
+// ==========================================
+
+async function loadCibilResult() {
+
+    try {
+
+        const response = await fetch("/api/buyer/cibil", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.message || "Unable to load CIBIL result."
+            );
+
+        }
+
+        if (result.checked) {
+
+            displayCibilResult(result);
+
+            document.getElementById("cibilMessage").textContent =
+                "Your one-time CIBIL check is already completed.";
+
+        }
+
+    } catch (error) {
+
+        console.error("CIBIL loading error:", error);
+
+    }
+
+}
+
+
+// ==========================================
+// SUBMIT PROPERTY PAYMENT
+// ==========================================
+
+async function submitPropertyPayment() {
+
+    const propertyDropdown =
+        document.getElementById("paymentProperty");
+
+    const paymentType =
+        document.getElementById("paymentType").value;
+
+    const amountInput =
+        document.getElementById("paymentAmount");
+
+    const message =
+        document.getElementById("paymentMessage");
+
+    const button =
+        document.getElementById("submitPaymentButton");
+
+    const propertyId = propertyDropdown.value;
+
+    if (!propertyId) {
+
+        message.textContent = "Please select a property.";
+
+        return;
+    }
+
+    const selectedOption =
+        propertyDropdown.options[propertyDropdown.selectedIndex];
+
+    const amount = Number(amountInput.value);
+
+    const propertyPrice =
+        Number(selectedOption.dataset.price);
+
+    const existingPayment = buyerPaymentRecords.find(payment =>
+
+        Number(payment.property_id) === Number(propertyId) &&
+
+        payment.payment_type === paymentType &&
+
+        ["pending", "completed"].includes(
+            String(payment.payment_status || "").toLowerCase()
+        )
+
+    );
+
+    if (existingPayment) {
+
+        message.textContent =
+            "You have already submitted this payment type for this property. Please check your Payment History.";
+
+        return;
+    }
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+
+        message.textContent =
+            "Please enter a valid payment amount.";
+
+        return;
+    }
+
+    if (
+        paymentType === "Full Payment" &&
+        Math.abs(amount - propertyPrice * 1.01) > 0.01
+    ) {
+
+        message.textContent =
+            "Full payment must include the property price and 1% buyer commission only.";
+
+        return;
+    }
+
+    if (
+        paymentType === "Token Advance" &&
+        amount > propertyPrice
+    ) {
+
+        message.textContent =
+            "Token advance cannot exceed the property price.";
+
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+
+    message.textContent =
+        "Submitting your payment request...";
+
+    try {
+
+        const response = await fetch("/api/payments", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " +
+                    localStorage.getItem("estateToken")
+            },
+            body: JSON.stringify({
+                property_id: Number(propertyId),
+                payment_type: paymentType,
+                amount: amount
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === false) {
+
+            throw new Error(
+                result.message || "Unable to submit payment request."
+            );
+
+        }
+
+        message.textContent =
+            "Payment request submitted successfully! Status: Pending Admin Review.";
+
+        amountInput.value = "";
+
+        await loadBuyerPayments();
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent = "Submit Simulated Payment";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD BUYER PAYMENT HISTORY
+// ==========================================
+
+async function loadBuyerPayments() {
+
+    const historyList =
+        document.getElementById("buyerPaymentHistory");
+
+    const message =
+        document.getElementById("paymentHistoryMessage");
+
+    const currentToken =
+        localStorage.getItem("estateToken");
+
+    try {
+
+        const response = await fetch("/api/buyer/payments", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + currentToken
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to load payment history."
+            );
+
+        }
+
+        historyList.replaceChildren();
+
+        const payments = data.payments || [];
+
+        buyerPaymentRecords = payments;
+
+        if (payments.length === 0) {
+
+            message.textContent =
+                "You have not made any payment requests yet.";
+
+            return;
+        }
+
+        message.textContent = "Your payment history.";
+
+        payments.forEach(payment => {
+
+            const card = document.createElement("div");
+
+            card.className = "property-card";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                payment.property_title || "Property";
+
+            const type = document.createElement("p");
+
+            type.textContent =
+                "Payment Type: " + payment.payment_type;
+
+            const amount = document.createElement("p");
+
+            amount.className = "property-price";
+
+            amount.textContent =
+                "Amount: ₹" +
+                Number(payment.amount).toLocaleString("en-IN");
+
+            const status = document.createElement("p");
+
+            status.textContent =
+                "Payment Status: " +
+                (payment.payment_status || "Pending");
+
+            const date = document.createElement("p");
+
+            date.textContent =
+                "Payment Date: " +
+                (payment.payment_date
+                    ? new Date(payment.payment_date).toLocaleString("en-IN")
+                    : "Not available");
+
+            card.append(title, type, amount, status, date);
+
+            historyList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// SEND PROPERTY ENQUIRY
+// ==========================================
+
+async function sendEnquiry(propertyId, button) {
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
+    try {
+
+        const response = await fetch("/api/enquiries", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({
+                property_id: propertyId
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || result.success === false) {
+
+            throw new Error(
+                result.message || "Unable to submit enquiry."
+            );
+
+        }
+
+        document.getElementById("propertyMessage").textContent =
+            "Your enquiry has been submitted successfully.";
+
+        button.textContent = "Enquiry Submitted";
+
+        await loadBuyerEnquiries();
+
+    } catch (error) {
+
+        alert(error.message);
+
+        button.disabled = false;
+        button.textContent = "Enquire Now";
+
+    }
+
+}
+
+
+// ==========================================
+// LOAD BUYER SETTLEMENTS
+// ==========================================
+
+async function loadBuyerSettlements() {
+
+    const list =
+        document.getElementById("buyerSettlementList");
+
+    const message =
+        document.getElementById("buyerSettlementMessage");
+
+    try {
+
+        const response = await fetch("/api/settlements/my", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " +
+                    localStorage.getItem("estateToken")
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to load settlement details."
+            );
+
+        }
+
+        const settlements = data.settlements || [];
+
+        list.replaceChildren();
+
+        if (settlements.length === 0) {
+
+            message.textContent =
+                "No settlements are available yet. Your settlement details will appear here after your full property payment is completed and the admin generates the settlement.";
+
+            return;
+        }
+
+        message.textContent =
+            "Your property settlement details.";
+
+        settlements.forEach(settlement => {
+
+            const card = document.createElement("div");
+
+            card.className = "property-card";
+
+            const title = document.createElement("h3");
+
+            title.textContent =
+                settlement.property_title || "Property Settlement";
+
+            const paymentId = document.createElement("p");
+
+            paymentId.textContent =
+                "Payment ID: " +
+                (settlement.payment_id || "N/A");
+
+            const amount = document.createElement("p");
+
+            amount.textContent =
+                "Full Payment Amount: ₹" +
+                Number(settlement.payment_amount || 0)
+                    .toLocaleString("en-IN");
+
+            const commission = document.createElement("p");
+
+            commission.textContent =
+                "Broker Commission (1%): ₹" +
+                Number(settlement.buyer_commission || 0)
+                    .toLocaleString("en-IN");
+
+            const status = document.createElement("p");
+
+            status.textContent =
+                "Settlement Status: " +
+                (settlement.settlement_status || "Pending");
+
+            const statusBadge = document.createElement("span");
+
+            statusBadge.className = "property-status";
+
+            statusBadge.textContent =
+                settlement.settlement_status || "Pending";
+
+            const date = document.createElement("p");
+
+            date.textContent =
+                "Settlement Date: " +
+                (settlement.settled_at
+                    ? new Date(settlement.settled_at)
+                        .toLocaleDateString("en-IN")
+                    : "Not completed yet");
+
+            card.append(
+                title,
+                paymentId,
+                amount,
+                commission,
+                status,
+                statusBadge,
+                date
+            );
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Buyer settlements error:", error);
+
+        message.textContent = error.message;
+
+    }
+
+}
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+function logout() {
+
+    localStorage.removeItem("estateToken");
+    localStorage.removeItem("estateUser");
+
+    window.location.href = "login.html?role=buyer";
+
+}
+
+
+// ==========================================
+// START DASHBOARD
+// ==========================================
+
+if (user && user.role === "buyer" && token) {
+
+    loadBuyerProfile();
+
+    loadBuyerPayments();
+
+    loadProperties();
+
+    loadBuyerEnquiries();
+
+    loadPaymentProperties();
+
+    loadCibilResult();
+
+    loadBuyerSettlements();
+
+    // Payment calculation when property changes
+
+    document.getElementById("paymentProperty")
+        .addEventListener("change", calculatePropertyPayment);
+
+    // Payment calculation when payment type changes
+
+    document.getElementById("paymentType")
+        .addEventListener("change", calculatePropertyPayment);
+
+}
+
+</script>
+
+</body>
+</html>

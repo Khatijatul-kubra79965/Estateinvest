@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EstateInvest | Admin Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f2eb;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            background: white;
+            border-top: 4px solid #b99a64;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .brand {
+            text-align: center;
+            color: #243d32;
+            font-family: Georgia, serif;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .brand span {
+            color: #b99a64;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #243d32;
+            font-family: Georgia, serif;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+            font-size: 13px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #b99a64;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #243d32;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #365846;
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .back {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        a {
+            color: #a17c43;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="brand">
+            ESTATE<span>INVEST</span>
+        </div>
+
+        <p class="subtitle">
+            REAL ESTATE MANAGEMENT PLATFORM
+        </p>
+
+        <h2>Admin Login</h2>
+
+        <form id="adminLoginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <div class="back">
+            <a href="index.html">← Back to Home</a>
+        </div>
+
+    </div>
+
+<script>
+
+    const loginForm = document.getElementById("adminLoginForm");
+    const message = document.getElementById("message");
+    const loginButton = document.getElementById("loginButton");
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        loginButton.disabled = true;
+
+        message.textContent = "Checking login...";
+        message.style.color = "#555";
+
+        try {
+
+            const response = await fetch("/api/admin/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    username,
+                    password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Login failed");
+            }
+
+            localStorage.setItem("adminToken", data.token);
+            localStorage.setItem("estateAdmin", JSON.stringify(data.admin));
+
+            message.style.color = "green";
+            message.textContent = "Login successful! Opening Admin Dashboard...";
+
+            window.location.href = "Admin.html";
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = "red";
+
+            loginButton.disabled = false;
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

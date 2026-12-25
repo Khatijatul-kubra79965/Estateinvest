@@ -1,0 +1,647 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3900" height="2760" viewBox="0 0 3900 2760">
+<defs>
+  <style>
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 36px; font-weight: 800; fill: #0F2942; letter-spacing: 1px; }
+    .subtitle { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 500; fill: #4A6075; }
+    .entity-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 20px; font-weight: 800; fill: #12263A; text-anchor: middle; dominant-baseline: central; }
+    .attr-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #16324F; text-anchor: middle; dominant-baseline: central; }
+    .attr-pk { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13.5px; font-weight: 700; fill: #0B2545; text-anchor: middle; dominant-baseline: central; text-decoration: underline; }
+    .rel-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .card-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #0F2942; text-anchor: middle; dominant-baseline: central; }
+    .caption { font-family: 'Georgia', 'Times New Roman', serif; font-size: 22px; font-style: italic; font-weight: 700; fill: #12263A; text-anchor: middle; }
+    .note { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; fill: #3E5469; text-anchor: middle; }
+    .legend-text { font-family: 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #1E354D; dominant-baseline: central; }
+  </style>
+  <filter id="shadow" x="-10%" y="-10%" width="125%" height="125%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F2942" flood-opacity="0.14"/>
+  </filter>
+</defs>
+<rect x="0" y="0" width="3900" height="2760" fill="#FFFFFF"/>
+<rect x="28" y="24" width="3844" height="2712" rx="12" fill="none" stroke="#183B5B" stroke-width="3"/>
+<rect x="38" y="34" width="3824" height="2692" rx="8" fill="none" stroke="#8FB0CE" stroke-width="1.2"/>
+<text x="1950" y="82" text-anchor="middle" class="title">ESTATEINVEST — NORMALIZED ENTITY-RELATIONSHIP (ER) DIAGRAM</text>
+<text x="1950" y="114" text-anchor="middle" class="subtitle">Chen Notation Schema Model • 16 Entities • 15 Declared MySQL Foreign-Key Relationships</text>
+<line x1="460" y1="380" x2="305" y2="265" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="460" y2="255" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="615" y2="265" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="675" y2="380" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="605" y2="495" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="315" y2="495" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="460" y1="380" x2="245" y2="380" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="380" y1="1050" x2="270" y2="935" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="380" y1="1050" x2="490" y2="935" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="380" y1="1050" x2="270" y2="1165" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="380" y1="1050" x2="490" y2="1165" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1335" y2="355" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1370.6176471710205" y2="285" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1512.6500280380249" y2="275" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1655.6500280380249" y2="275" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1797.6824089050292" y2="285" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1835" y2="355" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1218.6851821899413" y2="275" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1323.73125" y2="205" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1494.475" y2="190" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1670.175" y2="190" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1836.61875" y2="205" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1580" y1="400" x2="1939.714705657959" y2="275" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2445" y2="285" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2625" y2="275" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2795" y2="280" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2930" y2="345" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2935" y2="445" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2825" y2="525" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2650" y2="530" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2660" y1="400" x2="2475" y2="520" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2200.7875" y2="640" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2362.80625" y2="605" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2511.40625" y2="601" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2625" y2="654" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2650" y2="735" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2605" y2="825" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2420" y1="730" x2="2195" y2="730" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="665" y2="1005" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="760" y2="945" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="905" y2="945" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="645" y2="1090" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="684.95" y2="1185" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="880" y1="1080" x2="855.05" y2="1215" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1275" y2="705" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1345" y2="635" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1720.8" y2="635" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1765" y2="705" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1275" y2="795" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1365" y2="900" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1520" y1="780" x2="1755" y2="800" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2098.6" y2="1105" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2093.6" y2="1035" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2492.2" y2="1040" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2510" y2="1110" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1932.8" y2="1078" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2658.4875" y2="1040" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2672" y2="1110" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2695" y2="1180" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2515" y2="1180" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2625" y2="1250" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2685" y2="1315" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2630" y2="1435" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2620" y2="1505" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2465" y2="1460" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2455" y2="1535" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2280" y2="1515" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2105" y2="1521.5" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2485" y2="1605" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2295" y2="1590" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2105" y2="1590" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1925" y2="1575" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2385" y2="1670" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2205" y2="1670" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="2015" y2="1670" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1845" y2="1130.0656127929688" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1845" y2="1182.1312255859375" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1845" y2="1330" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1795" y2="1405" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1760.6" y2="1475" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1260" x2="1969.4" y2="1468.5" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3139.45" y2="805" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3327.425" y2="795" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3503.125" y2="800" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3630" y2="870" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3630" y2="965" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3535.75" y2="1045" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3334.25" y2="1050" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="920" x2="3165" y2="1040" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="1500" x2="3200" y2="1385" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="1500" x2="3400" y2="1375" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="1500" x2="3585" y2="1445" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="1500" x2="3570" y2="1575" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3360" y1="1500" x2="3360" y2="1625" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="1700" x2="245" y2="1595" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="1700" x2="410" y2="1575" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="1700" x2="210" y2="1700" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="1700" x2="295" y2="1815" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="1700" x2="515" y2="1815" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="935" y2="1805" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="915" y2="1885" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="948.590625" y2="1965" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="1115.690625" y2="1990" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="1260.71875" y2="1980" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="1340" y2="1920" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1140" y1="1860" x2="1025" y2="2055" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2005" y2="2045" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2043.009375" y2="2115" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2217.7953125" y2="2125" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2389.1953125" y2="2126.5" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2500" y2="2073.5" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2525" y2="1995" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2525" y2="1915" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2475" y2="1840" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="1958.9546875" y2="2185" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2151.3" y2="2205" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2322.7" y2="2205" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="2240" y1="1960" x2="2472.0453125" y2="2180" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="2320" x2="315" y2="2210" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="2320" x2="545" y2="2210" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="2320" x2="315" y2="2430" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="430" y1="2320" x2="545" y2="2430" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1060" y2="2365" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1070" y2="2445" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1095.404592895508" y2="2520" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1237.447863006592" y2="2540" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1393.873851776123" y2="2545" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1565.273851776123" y2="2540" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1722.9998405456543" y2="2510" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1715" y2="2435" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1705" y2="2355" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1185" y2="2290" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1329.2749999999999" y2="2280" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1473.575" y2="2280" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1380" y1="2410" x2="1617.15" y2="2290" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="2920.5640625" y2="2055" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3112.6499999999996" y2="2025" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3274.1499999999996" y2="2015" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3417.6359374999997" y2="2025" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3565" y2="2060" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="2905" y2="2140" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="2905" y2="2220" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3605" y2="2140" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3605" y2="2220" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="2940" y2="2296" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3063.890625" y2="2349" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3255.95" y2="2355" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3423.05" y2="2345" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3572.109375" y2="2305" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3001.84375" y2="2425" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3181.84375" y2="2440" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3351.3125" y2="2440" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="3250" y1="2180" x2="3505" y2="2425" stroke="#4E6B88" stroke-width="1.5"/>
+<line x1="1690" y1="400" x2="2110" y2="400" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="2110" y1="400" x2="2525" y2="400" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="1726" cy="422" r="13" fill="#FFFFFF"/>
+<text x="1726" y="422" class="card-text">1</text>
+<circle cx="2489" cy="422" r="13" fill="#FFFFFF"/>
+<text x="2489" y="422" class="card-text">N</text>
+<line x1="1574.6315789473683" y1="434" x2="1550" y2="590" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1550" y1="590" x2="1525.2105263157894" y2="747" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="1547.2861410651003" cy="466.1282901354403" r="13" fill="#FFFFFF"/>
+<text x="1547.2861410651003" y="466.1282901354403" class="card-text">1</text>
+<circle cx="1509.0943937235782" cy="708.0093566317473" r="13" fill="#FFFFFF"/>
+<text x="1509.0943937235782" y="708.0093566317473" class="card-text">N</text>
+<line x1="1609.0243902439024" y1="434" x2="1930" y2="810" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1930" y1="810" x2="2211.7555555555555" y2="1219" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="1615.665416872885" cy="475.6640944376947" r="13" fill="#FFFFFF"/>
+<text x="1615.665416872885" y="475.6640944376947" class="card-text">1</text>
+<circle cx="2173.215399828276" cy="1201.8344415611643" r="13" fill="#FFFFFF"/>
+<text x="2173.215399828276" y="1201.8344415611643" class="card-text">N</text>
+<line x1="2408.3529411764707" y1="763" x2="2330" y2="985" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="2330" y1="985" x2="2253.418181818182" y2="1219" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2375.6256295991825" cy="789.625609418811" r="13" fill="#FFFFFF"/>
+<text x="2375.6256295991825" y="789.625609418811" class="card-text">1</text>
+<circle cx="2243.706851154125" cy="1177.9428440252696" r="13" fill="#FFFFFF"/>
+<text x="2243.706851154125" y="1177.9428440252696" class="card-text">N</text>
+<line x1="950" y1="1045" x2="1200" y2="920" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1200" y1="920" x2="1444.5714285714287" y2="813" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="992.0380779769961" cy="1048.5777087639997" r="13" fill="#FFFFFF"/>
+<text x="992.0380779769961" y="1048.5777087639997" class="card-text">1</text>
+<circle cx="1420.4077788633833" cy="847.5849393925577" r="13" fill="#FFFFFF"/>
+<text x="1420.4077788633833" y="847.5849393925577" class="card-text">N</text>
+<line x1="990" y1="1095.2307692307693" x2="1530" y2="1170" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1530" y1="1170" x2="2110" y2="1243.5211267605634" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="1022.6424279171315" cy="1121.9603764047415" r="13" fill="#FFFFFF"/>
+<text x="1022.6424279171315" y="1121.9603764047415" class="card-text">1</text>
+<circle cx="2071.5191949856944" cy="1260.8193245120922" r="13" fill="#FFFFFF"/>
+<text x="2071.5191949856944" y="1260.8193245120922" class="card-text">N</text>
+<line x1="854.5967741935484" y1="1115" x2="655" y2="1390" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="655" y1="1390" x2="453.9516129032258" y2="1667" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="815.645939925169" cy="1131.212109973635" r="13" fill="#FFFFFF"/>
+<text x="815.645939925169" y="1131.212109973635" class="card-text">1</text>
+<circle cx="457.2932394356337" cy="1624.9424973147725" r="13" fill="#FFFFFF"/>
+<text x="457.2932394356337" y="1624.9424973147725" class="card-text">N</text>
+<line x1="891.6666666666666" y1="1115" x2="1010" y2="1470" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1010" y1="1470" x2="1129" y2="1827" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="882.1798336861615" cy="1156.1096095821888" r="13" fill="#FFFFFF"/>
+<text x="882.1798336861615" y="1156.1096095821888" class="card-text">1</text>
+<circle cx="1096.7447678662827" cy="1799.8044121225519" r="13" fill="#FFFFFF"/>
+<text x="1096.7447678662827" y="1799.8044121225519" class="card-text">N</text>
+<line x1="926.7977528089888" y1="1115" x2="1475" y2="1525" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1475" y1="1525" x2="2135" y2="1942" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="940.4451159530603" cy="1150.181663963119" r="13" fill="#FFFFFF"/>
+<text x="940.4451159530603" y="1150.181663963119" class="card-text">1</text>
+<circle cx="2093.882935949909" cy="1939.6789993751163" r="13" fill="#FFFFFF"/>
+<text x="2093.882935949909" y="1939.6789993751163" class="card-text">N</text>
+<line x1="2177.294117647059" y1="1219" x2="1850" y2="1005" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1850" y1="1005" x2="1568.4" y2="813" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2159.202697529631" cy="1180.8856914252046" r="13" fill="#FFFFFF"/>
+<text x="2159.202697529631" y="1180.8856914252046" class="card-text">1</text>
+<circle cx="1610.537594483185" cy="815.1031241453284" r="13" fill="#FFFFFF"/>
+<text x="1610.537594483185" y="815.1031241453284" class="card-text">N</text>
+<line x1="2370" y1="1219.655172413793" x2="2820" y2="1080" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="2820" y1="1080" x2="3245.25" y2="954" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2410.9030916523984" cy="1229.996211688232" r="13" fill="#FFFFFF"/>
+<text x="2410.9030916523984" y="1229.996211688232" class="card-text">1</text>
+<circle cx="3216.9832111957085" cy="985.320738348474" r="13" fill="#FFFFFF"/>
+<text x="3216.9832111957085" y="985.320738348474" class="card-text">N</text>
+<line x1="2370" y1="1289.1379310344828" x2="2820" y2="1390" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="2820" y1="1390" x2="3230" y2="1473.5185185185185" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2400.3167727203936" cy="1318.4789141778608" r="13" fill="#FFFFFF"/>
+<text x="2400.3167727203936" y="1318.4789141778608" class="card-text">1</text>
+<circle cx="3190.3331456393385" cy="1487.8900412329026" r="13" fill="#FFFFFF"/>
+<text x="3190.3331456393385" y="1487.8900412329026" class="card-text">N</text>
+<line x1="2166.6969696969695" y1="1301" x2="1650" y2="1590" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1650" y1="1590" x2="1202.3333333333333" y2="1827" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2124.5383134376316" cy="1299.3728237934993" r="13" fill="#FFFFFF"/>
+<text x="2124.5383134376316" y="1299.3728237934993" class="card-text">1</text>
+<circle cx="1223.856168472609" cy="1790.7127079052793" r="13" fill="#FFFFFF"/>
+<text x="1223.856168472609" y="1790.7127079052793" class="card-text">N</text>
+<path d="M 2370 1286 Q 2800 1380 2710 1620 Q 2770 1810 2345 1938" fill="none" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="2396" cy="1304" r="13" fill="#FFFFFF"/>
+<text x="2396" y="1304" class="card-text">1</text>
+<circle cx="2369" cy="1918" r="13" fill="#FFFFFF"/>
+<text x="2369" y="1918" class="card-text">N</text>
+<line x1="1240" y1="1869.2592592592594" x2="1680" y2="1910" stroke="#1E3F60" stroke-width="2.4"/>
+<line x1="1680" y1="1910" x2="2135" y2="1950.625" stroke="#1E3F60" stroke-width="2.4"/>
+<circle cx="1273.818303633678" cy="1894.4846896686768" r="13" fill="#FFFFFF"/>
+<text x="1273.818303633678" y="1894.4846896686768" class="card-text">1</text>
+<circle cx="2097.1861399732406" cy="1969.336279749836" r="13" fill="#FFFFFF"/>
+<text x="2097.1861399732406" y="1969.336279749836" class="card-text">N</text>
+<ellipse cx="305" cy="265" rx="71.6" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="305" y="265" class="attr-pk">user_id (PK)</text>
+<ellipse cx="460" cy="255" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="460" y="255" class="attr-text">full_name</text>
+<ellipse cx="615" cy="265" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="615" y="265" class="attr-text">phone</text>
+<ellipse cx="675" cy="380" rx="66" ry="21" fill="#EEF7EE" stroke="#2A6B37" stroke-width="1.6"/>
+<text x="675" y="380" class="attr-text">email (UQ)</text>
+<ellipse cx="605" cy="495" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="605" y="495" class="attr-text">password_hash</text>
+<ellipse cx="315" cy="495" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="315" y="495" class="attr-text">role</text>
+<ellipse cx="245" cy="380" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="245" y="380" class="attr-text">created_at</text>
+<ellipse cx="270" cy="935" rx="75.9" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="270" y="935" class="attr-pk">admin_id (PK)</text>
+<ellipse cx="490" cy="935" rx="75.9" ry="21" fill="#EEF7EE" stroke="#2A6B37" stroke-width="1.6"/>
+<text x="490" y="935" class="attr-text">username (UQ)</text>
+<ellipse cx="270" cy="1165" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="270" y="1165" class="attr-text">password</text>
+<ellipse cx="490" cy="1165" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="490" y="1165" class="attr-text">created_at</text>
+<ellipse cx="1335" cy="355" rx="80.19999999999999" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="1335" y="355" class="attr-pk">broker_id (PK)</text>
+<ellipse cx="1370.6176471710205" cy="285" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1370.6176471710205" y="285" class="attr-text">name</text>
+<ellipse cx="1512.6500280380249" cy="275" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1512.6500280380249" y="275" class="attr-text">email</text>
+<ellipse cx="1655.6500280380249" cy="275" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1655.6500280380249" y="275" class="attr-text">phone</text>
+<ellipse cx="1797.6824089050292" cy="285" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1797.6824089050292" y="285" class="attr-text">company</text>
+<ellipse cx="1835" cy="355" rx="101.7" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1835" y="355" class="attr-text">verification_status</text>
+<ellipse cx="1218.6851821899413" cy="275" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1218.6851821899413" y="275" class="attr-text">document_name</text>
+<ellipse cx="1323.73125" cy="205" rx="84.5" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1323.73125" y="205" class="attr-text">document_number</text>
+<ellipse cx="1494.475" cy="190" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1494.475" y="190" class="attr-text">document_path</text>
+<ellipse cx="1670.175" cy="190" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1670.175" y="190" class="attr-text">rejection_reason</text>
+<ellipse cx="1836.61875" cy="205" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1836.61875" y="205" class="attr-text">verified_at</text>
+<ellipse cx="1939.714705657959" cy="275" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1939.714705657959" y="275" class="attr-text">created_at</text>
+<ellipse cx="2445" cy="285" rx="88.8" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2445" y="285" class="attr-pk">document_id (PK)</text>
+<ellipse cx="2625" cy="275" rx="80.19999999999999" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2625" y="275" class="attr-text">broker_id (FK)</text>
+<ellipse cx="2795" cy="280" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2795" y="280" class="attr-text">document_type</text>
+<ellipse cx="2930" cy="345" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2930" y="345" class="attr-text">document_path</text>
+<ellipse cx="2935" cy="445" rx="101.7" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2935" y="445" class="attr-text">verification_status</text>
+<ellipse cx="2825" cy="525" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2825" y="525" class="attr-text">rejection_reason</text>
+<ellipse cx="2650" cy="530" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2650" y="530" class="attr-text">uploaded_at</text>
+<ellipse cx="2475" cy="520" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2475" y="520" class="attr-text">verified_at</text>
+<ellipse cx="2200.7875" cy="640" rx="80.19999999999999" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2200.7875" y="640" class="attr-pk">seller_id (PK)</text>
+<ellipse cx="2362.80625" cy="605" rx="71.6" ry="21" fill="#EEF7EE" stroke="#2A6B37" stroke-width="1.6"/>
+<text x="2362.80625" y="605" class="attr-text">user_id (UQ)</text>
+<ellipse cx="2511.40625" cy="601" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2511.40625" y="601" class="attr-text">name</text>
+<ellipse cx="2625" cy="654" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2625" y="654" class="attr-text">email</text>
+<ellipse cx="2650" cy="735" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2650" y="735" class="attr-text">phone</text>
+<ellipse cx="2605" cy="825" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2605" y="825" class="attr-text">property</text>
+<ellipse cx="2195" cy="730" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2195" y="730" class="attr-text">created_at</text>
+<ellipse cx="665" cy="1005" rx="75.9" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="665" y="1005" class="attr-pk">buyer_id (PK)</text>
+<ellipse cx="760" cy="945" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="760" y="945" class="attr-text">name</text>
+<ellipse cx="905" cy="945" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="905" y="945" class="attr-text">email</text>
+<ellipse cx="645" cy="1090" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="645" y="1090" class="attr-text">phone</text>
+<ellipse cx="684.95" cy="1185" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="684.95" y="1185" class="attr-text">property_interest</text>
+<ellipse cx="855.05" cy="1215" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="855.05" y="1215" class="attr-text">created_at</text>
+<ellipse cx="1275" cy="705" rx="84.5" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="1275" y="705" class="attr-pk">enquiry_id (PK)</text>
+<ellipse cx="1345" cy="635" rx="75.9" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="1345" y="635" class="attr-text">buyer_id (FK)</text>
+<ellipse cx="1720.8" cy="635" rx="88.8" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="1720.8" y="635" class="attr-text">property_id (FK)</text>
+<ellipse cx="1765" cy="705" rx="80.19999999999999" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="1765" y="705" class="attr-text">broker_id (FK)</text>
+<ellipse cx="1275" cy="795" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1275" y="795" class="attr-text">status</text>
+<ellipse cx="1365" cy="900" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1365" y="900" class="attr-text">created_at</text>
+<ellipse cx="1755" cy="800" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1755" y="800" class="attr-text">updated_at</text>
+<ellipse cx="2098.6" cy="1105" rx="88.8" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2098.6" y="1105" class="attr-pk">property_id (PK)</text>
+<ellipse cx="2093.6" cy="1035" rx="80.19999999999999" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2093.6" y="1035" class="attr-text">seller_id (FK)</text>
+<ellipse cx="2492.2" cy="1040" rx="80.19999999999999" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2492.2" y="1040" class="attr-text">broker_id (FK)</text>
+<ellipse cx="2510" cy="1110" rx="75.9" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2510" y="1110" class="attr-text">buyer_id (FK)</text>
+<ellipse cx="1932.8" cy="1078" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1932.8" y="1078" class="attr-text">title</text>
+<ellipse cx="2658.4875" cy="1040" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2658.4875" y="1040" class="attr-text">property_type</text>
+<ellipse cx="2672" cy="1110" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2672" y="1110" class="attr-text">location</text>
+<ellipse cx="2695" cy="1180" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2695" y="1180" class="attr-text">price</text>
+<ellipse cx="2515" cy="1180" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2515" y="1180" class="attr-text">status</text>
+<ellipse cx="2625" cy="1250" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2625" y="1250" class="attr-text">property_category</text>
+<ellipse cx="2685" cy="1315" rx="84.5" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2685" y="1315" class="attr-text">listing_purpose</text>
+<ellipse cx="2630" cy="1435" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2630" y="1435" class="attr-text">carpet_area</text>
+<ellipse cx="2620" cy="1505" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2620" y="1505" class="attr-text">built_up_area</text>
+<ellipse cx="2465" cy="1460" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2465" y="1460" class="attr-text">plot_area</text>
+<ellipse cx="2455" cy="1535" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2455" y="1535" class="attr-text">bedrooms</text>
+<ellipse cx="2280" cy="1515" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2280" y="1515" class="attr-text">bathrooms</text>
+<ellipse cx="2105" cy="1521.5" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2105" y="1521.5" class="attr-text">furnishing_status</text>
+<ellipse cx="2485" cy="1605" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2485" y="1605" class="attr-text">monthly_rent</text>
+<ellipse cx="2295" cy="1590" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2295" y="1590" class="attr-text">security_deposit</text>
+<ellipse cx="2105" cy="1590" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2105" y="1590" class="attr-text">available_from</text>
+<ellipse cx="1925" cy="1575" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1925" y="1575" class="attr-text">latitude</text>
+<ellipse cx="2385" cy="1670" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2385" y="1670" class="attr-text">longitude</text>
+<ellipse cx="2205" cy="1670" rx="84.5" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2205" y="1670" class="attr-text">floor_plan_path</text>
+<ellipse cx="2015" cy="1670" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2015" y="1670" class="attr-text">site_plan_path</text>
+<ellipse cx="1845" cy="1130.0656127929688" rx="140.39999999999998" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1845" y="1130.0656127929688" class="attr-text">property_verification_status</text>
+<ellipse cx="1845" cy="1182.1312255859375" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1845" y="1182.1312255859375" class="attr-text">floor_plan_status</text>
+<ellipse cx="1845" cy="1330" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1845" y="1330" class="attr-text">site_plan_status</text>
+<ellipse cx="1795" cy="1405" rx="136.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1795" y="1405" class="attr-text">floor_plan_rejection_reason</text>
+<ellipse cx="1760.6" cy="1475" rx="131.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1760.6" y="1475" class="attr-text">site_plan_rejection_reason</text>
+<ellipse cx="1969.4" cy="1468.5" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1969.4" y="1468.5" class="attr-text">created_at</text>
+<ellipse cx="3139.45" cy="805" rx="88.8" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="3139.45" y="805" class="attr-pk">document_id (PK)</text>
+<ellipse cx="3327.425" cy="795" rx="88.8" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="3327.425" y="795" class="attr-text">property_id (FK)</text>
+<ellipse cx="3503.125" cy="800" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3503.125" y="800" class="attr-text">document_name</text>
+<ellipse cx="3630" cy="870" rx="84.5" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3630" y="870" class="attr-text">document_number</text>
+<ellipse cx="3630" cy="965" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3630" y="965" class="attr-text">document_path</text>
+<ellipse cx="3535.75" cy="1045" rx="101.7" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3535.75" y="1045" class="attr-text">verification_status</text>
+<ellipse cx="3334.25" cy="1050" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3334.25" y="1050" class="attr-text">rejection_reason</text>
+<ellipse cx="3165" cy="1040" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3165" y="1040" class="attr-text">verified_at</text>
+<ellipse cx="3200" cy="1385" rx="75.9" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="3200" y="1385" class="attr-pk">image_id (PK)</text>
+<ellipse cx="3400" cy="1375" rx="88.8" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="3400" y="1375" class="attr-text">property_id (FK)</text>
+<ellipse cx="3585" cy="1445" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3585" y="1445" class="attr-text">image_path</text>
+<ellipse cx="3570" cy="1575" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3570" y="1575" class="attr-text">is_primary</text>
+<ellipse cx="3360" cy="1625" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3360" y="1625" class="attr-text">created_at</text>
+<ellipse cx="245" cy="1595" rx="75.9" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="245" y="1595" class="attr-pk">cibil_id (PK)</text>
+<ellipse cx="410" cy="1575" rx="75.9" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="410" y="1575" class="attr-text">buyer_id (FK)</text>
+<ellipse cx="210" cy="1700" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="210" y="1700" class="attr-text">cibil_score</text>
+<ellipse cx="295" cy="1815" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="295" y="1815" class="attr-text">check_status</text>
+<ellipse cx="515" cy="1815" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="515" y="1815" class="attr-text">checked_at</text>
+<ellipse cx="935" cy="1805" rx="71.6" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="935" y="1805" class="attr-pk">loan_id (PK)</text>
+<ellipse cx="915" cy="1885" rx="75.9" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="915" y="1885" class="attr-text">buyer_id (FK)</text>
+<ellipse cx="948.590625" cy="1965" rx="88.8" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="948.590625" y="1965" class="attr-text">property_id (FK)</text>
+<ellipse cx="1115.690625" cy="1990" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1115.690625" y="1990" class="attr-text">loan_amount</text>
+<ellipse cx="1260.71875" cy="1980" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1260.71875" y="1980" class="attr-text">loan_status</text>
+<ellipse cx="1340" cy="1920" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1340" y="1920" class="attr-text">tenure_years</text>
+<ellipse cx="1025" cy="2055" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1025" y="2055" class="attr-text">created_at</text>
+<ellipse cx="2005" cy="2045" rx="84.5" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2005" y="2045" class="attr-pk">payment_id (PK)</text>
+<ellipse cx="2043.009375" cy="2115" rx="75.9" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2043.009375" y="2115" class="attr-text">buyer_id (FK)</text>
+<ellipse cx="2217.7953125" cy="2125" rx="88.8" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2217.7953125" y="2125" class="attr-text">property_id (FK)</text>
+<ellipse cx="2389.1953125" cy="2126.5" rx="71.6" ry="21" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2389.1953125" y="2126.5" class="attr-text">loan_id (FK)</text>
+<ellipse cx="2500" cy="2073.5" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2500" y="2073.5" class="attr-text">payment_type</text>
+<ellipse cx="2525" cy="1995" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2525" y="1995" class="attr-text">amount</text>
+<ellipse cx="2525" cy="1915" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2525" y="1915" class="attr-text">payment_status</text>
+<ellipse cx="2475" cy="1840" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2475" y="1840" class="attr-text">payment_date</text>
+<ellipse cx="1958.9546875" cy="2185" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1958.9546875" y="2185" class="attr-text">buyer_commission</text>
+<ellipse cx="2151.3" cy="2205" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2151.3" y="2205" class="attr-text">seller_commission</text>
+<ellipse cx="2322.7" cy="2205" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2322.7" y="2205" class="attr-text">admin_share</text>
+<ellipse cx="2472.0453125" cy="2180" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2472.0453125" y="2180" class="attr-text">broker_share</text>
+<ellipse cx="315" cy="2210" rx="80.19999999999999" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="315" y="2210" class="attr-pk">report_id (PK)</text>
+<ellipse cx="545" cy="2210" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="545" y="2210" class="attr-text">report_type</text>
+<ellipse cx="315" cy="2430" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="315" y="2430" class="attr-text">description</text>
+<ellipse cx="545" cy="2430" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="545" y="2430" class="attr-text">generated_at</text>
+<ellipse cx="1060" cy="2365" rx="71.6" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="1060" y="2365" class="attr-pk">loan_id (PK)</text>
+<ellipse cx="1070" cy="2445" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1070" y="2445" class="attr-text">applicant_name</text>
+<ellipse cx="1095.404592895508" cy="2520" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1095.404592895508" y="2520" class="attr-text">email</text>
+<ellipse cx="1237.447863006592" cy="2540" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1237.447863006592" y="2540" class="attr-text">phone</text>
+<ellipse cx="1393.873851776123" cy="2545" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1393.873851776123" y="2545" class="attr-text">property_price</text>
+<ellipse cx="1565.273851776123" cy="2540" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1565.273851776123" y="2540" class="attr-text">requested_loan</text>
+<ellipse cx="1722.9998405456543" cy="2510" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1722.9998405456543" y="2510" class="attr-text">loan_tenure</text>
+<ellipse cx="1715" cy="2435" rx="84.5" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1715" y="2435" class="attr-text">employment_type</text>
+<ellipse cx="1705" cy="2355" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1705" y="2355" class="attr-text">monthly_income</text>
+<ellipse cx="1185" cy="2290" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1185" y="2290" class="attr-text">status</text>
+<ellipse cx="1329.2749999999999" cy="2280" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1329.2749999999999" y="2280" class="attr-text">user_id</text>
+<ellipse cx="1473.575" cy="2280" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1473.575" y="2280" class="attr-text">property_id</text>
+<ellipse cx="1617.15" cy="2290" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="1617.15" y="2290" class="attr-text">created_at</text>
+<ellipse cx="2920.5640625" cy="2055" rx="97.39999999999999" ry="21" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2920.5640625" y="2055" class="attr-pk">settlement_id (PK)</text>
+<ellipse cx="3112.6499999999996" cy="2025" rx="84.5" ry="21" fill="#EEF7EE" stroke="#2A6B37" stroke-width="1.6"/>
+<text x="3112.6499999999996" y="2025" class="attr-text">payment_id (UQ)</text>
+<ellipse cx="3274.1499999999996" cy="2015" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3274.1499999999996" y="2015" class="attr-text">loan_id</text>
+<ellipse cx="3417.6359374999997" cy="2025" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3417.6359374999997" y="2025" class="attr-text">property_id</text>
+<ellipse cx="3565" cy="2060" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3565" y="2060" class="attr-text">buyer_id</text>
+<ellipse cx="2905" cy="2140" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2905" y="2140" class="attr-text">seller_id</text>
+<ellipse cx="2905" cy="2220" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2905" y="2220" class="attr-text">broker_id</text>
+<ellipse cx="3605" cy="2140" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3605" y="2140" class="attr-text">property_price</text>
+<ellipse cx="3605" cy="2220" rx="80.19999999999999" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3605" y="2220" class="attr-text">payment_amount</text>
+<ellipse cx="2940" cy="2296" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="2940" y="2296" class="attr-text">buyer_commission</text>
+<ellipse cx="3063.890625" cy="2349" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3063.890625" y="2349" class="attr-text">seller_commission</text>
+<ellipse cx="3255.95" cy="2355" rx="88.8" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3255.95" y="2355" class="attr-text">total_commission</text>
+<ellipse cx="3423.05" cy="2345" rx="67.3" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3423.05" y="2345" class="attr-text">admin_share</text>
+<ellipse cx="3572.109375" cy="2305" rx="71.6" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3572.109375" y="2305" class="attr-text">broker_share</text>
+<ellipse cx="3001.84375" cy="2425" rx="75.9" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3001.84375" y="2425" class="attr-text">seller_payout</text>
+<ellipse cx="3181.84375" cy="2440" rx="93.1" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3181.84375" y="2440" class="attr-text">settlement_status</text>
+<ellipse cx="3351.3125" cy="2440" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3351.3125" y="2440" class="attr-text">created_at</text>
+<ellipse cx="3505" cy="2425" rx="66" ry="21" fill="#E6F2FC" stroke="#2B5B84" stroke-width="1.6"/>
+<text x="3505" y="2425" class="attr-text">settled_at</text>
+<polygon points="2110,360 2178,400 2110,440 2042,400" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="2110" y="400" class="rel-text">Submits</text>
+<polygon points="1550,550 1618,590 1550,630 1482,590" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1550" y="590" class="rel-text">Handles</text>
+<polygon points="1930,770 1998,810 1930,850 1862,810" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1930" y="810" class="rel-text">Manages</text>
+<polygon points="2330,945 2398,985 2330,1025 2262,985" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="2330" y="985" class="rel-text">Lists</text>
+<polygon points="1200,880 1268,920 1200,960 1132,920" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1200" y="920" class="rel-text">Makes</text>
+<polygon points="1530,1130 1598,1170 1530,1210 1462,1170" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1530" y="1170" class="rel-text">Acquires</text>
+<polygon points="655,1350 723,1390 655,1430 587,1390" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="655" y="1390" class="rel-text">Undergoes</text>
+<polygon points="1010,1430 1078,1470 1010,1510 942,1470" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1010" y="1470" class="rel-text">Takes</text>
+<polygon points="1475,1485 1543,1525 1475,1565 1407,1525" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1475" y="1525" class="rel-text">Pays</text>
+<polygon points="1850,965 1918,1005 1850,1045 1782,1005" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1850" y="1005" class="rel-text">Receives</text>
+<polygon points="2820,1040 2888,1080 2820,1120 2752,1080" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="2820" y="1080" class="rel-text">Has Docs</text>
+<polygon points="2820,1350 2888,1390 2820,1430 2752,1390" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="2820" y="1390" class="rel-text">Contains</text>
+<polygon points="1650,1550 1718,1590 1650,1630 1582,1590" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1650" y="1590" class="rel-text">Finances</text>
+<polygon points="2710,1580 2778,1620 2710,1660 2642,1620" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="2710" y="1620" class="rel-text">Settled Via</text>
+<polygon points="1680,1870 1748,1910 1680,1950 1612,1910" fill="#123456" stroke="#081C30" stroke-width="2" filter="url(#shadow)"/>
+<text x="1680" y="1910" class="rel-text">Disburses</text>
+<rect x="355" y="347" width="210" height="66" rx="12" fill="#9DCBF2" stroke="#1A4E8A" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="460" y="380" class="entity-text">USERS</text>
+<rect x="280" y="1018" width="200" height="64" rx="12" fill="#CFE0EE" stroke="#2C4A63" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="380" y="1050" class="entity-text">ADMINS</text>
+<rect x="1470" y="366" width="220" height="68" rx="12" fill="#8CE0EB" stroke="#006978" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="1580" y="400" class="entity-text">BROKERS</text>
+<rect x="2525" y="366" width="270" height="68" rx="12" fill="#F9B4C4" stroke="#8E244D" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="2660" y="400" class="entity-text">BROKER_DOCUMENTS</text>
+<rect x="2315" y="697" width="210" height="66" rx="12" fill="#9BE3C8" stroke="#0F6B4E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="2420" y="730" class="entity-text">SELLERS</text>
+<rect x="770" y="1045" width="220" height="70" rx="12" fill="#F8B17D" stroke="#9C4200" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="880" y="1080" class="entity-text">BUYERS</text>
+<rect x="1410" y="747" width="220" height="66" rx="12" fill="#C5B3E6" stroke="#4A2B7E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="1520" y="780" class="entity-text">ENQUIRIES</text>
+<rect x="2110" y="1219" width="260" height="82" rx="12" fill="#F9D65C" stroke="#8C6200" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="2240" y="1260" class="entity-text">PROPERTIES</text>
+<rect x="3220" y="886" width="280" height="68" rx="12" fill="#9EE09E" stroke="#1E6B2E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="3360" y="920" class="entity-text">PROPERTY_DOCUMENTS</text>
+<rect x="3230" y="1466" width="260" height="68" rx="12" fill="#F5A3A3" stroke="#8B1E1E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="3360" y="1500" class="entity-text">PROPERTY_IMAGES</text>
+<rect x="315" y="1667" width="230" height="66" rx="12" fill="#B3C6F5" stroke="#233D8B" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="430" y="1700" class="entity-text">CIBIL_CHECKS</text>
+<rect x="1040" y="1827" width="200" height="66" rx="12" fill="#8CE0EB" stroke="#006978" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="1140" y="1860" class="entity-text">LOANS</text>
+<rect x="2135" y="1926" width="210" height="68" rx="12" fill="#9EE09E" stroke="#1E6B2E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="2240" y="1960" class="entity-text">PAYMENTS</text>
+<rect x="330" y="2288" width="200" height="64" rx="12" fill="#FDE19A" stroke="#8A5A00" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="430" y="2320" class="entity-text">REPORTS</text>
+<rect x="1240" y="2376" width="280" height="68" rx="12" fill="#F9B4C4" stroke="#8E244D" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="1380" y="2410" class="entity-text">LOAN_APPLICATIONS</text>
+<rect x="3135" y="2146" width="230" height="68" rx="12" fill="#C5B3E6" stroke="#4A2B7E" stroke-width="2.8" filter="url(#shadow)"/>
+<text x="3250" y="2180" class="entity-text">SETTLEMENTS</text>
+<rect x="2560" y="2568" width="1240" height="62" rx="10" fill="#F6F9FC" stroke="#B6CBE0" stroke-width="1.5"/>
+<rect x="2584" y="2584" width="54" height="30" rx="6" fill="#F9D65C" stroke="#8C6200" stroke-width="2"/>
+<text x="2650" y="2600" class="legend-text">Entity</text>
+<ellipse cx="2785" cy="2600" rx="48" ry="17" fill="#FFF4CC" stroke="#8A6100" stroke-width="1.6"/>
+<text x="2785" y="2600" class="attr-pk">PK Attribute</text>
+<ellipse cx="2920" cy="2600" rx="56" ry="17" fill="#E3F0FF" stroke="#1B4B82" stroke-width="1.6"/>
+<text x="2920" y="2600" class="attr-text">FK / Attribute</text>
+<polygon points="3050,2580 3092,2600 3050,2620 3008,2600" fill="#123456"/>
+<text x="3105" y="2600" class="legend-text">Relationship</text>
+<text x="3245" y="2600" class="legend-text">1 : N  Cardinality</text>
+<text x="3420" y="2600" class="legend-text" style="font-weight:500; fill:#4A6075;">(UQ) = Unique Key</text>
+<text x="1260" y="2645" class="caption">Figure 6.4: EstateInvest Normalized Entity-Relationship (ER) Diagram</text>
+<text x="1260" y="2680" class="note">Solid connectors show explicit FOREIGN KEY relationships declared in the MySQL schema. USERS, ADMINS, REPORTS, LOAN_APPLICATIONS, and SETTLEMENTS have no declared FK constraints in the export.</text>
+</svg>

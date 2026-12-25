@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EstateInvest | Buyers</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+       
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body.buyer-new-page {
+    margin: 0;
+    background: #f5f2e9;
+    color: #263c32;
+    font-size: 16px;
+}
+
+/* NAVIGATION */
+
+.buyer-nav {
+    background: #173e32;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+
+.buyer-brand {
+    color: #f0d99a;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: 0.5px;
+}
+
+.buyer-back {
+    background: #214b3a;
+    color: white;
+    border: 1px solid #d6b66c;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.buyer-back:hover {
+    background: #d6b66c;
+    color: #173e32;
+}
+
+/* HERO SECTION */
+
+.buyer-hero {
+    max-width: 1180px;
+    margin: 32px auto 0;
+    padding: 36px 40px;
+    background: linear-gradient(120deg, #173e32, #315d49);
+    color: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.buyer-badge {
+    display: inline-block;
+    background: rgba(240,217,154,0.15);
+    color: #f0d99a;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.buyer-hero h1 {
+    color: #f0d99a;
+    font-size: 32px;
+    margin: 14px 0 10px;
+}
+
+.buyer-hero p {
+    color: #edf1e9;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: 0;
+}
+
+.buyer-hero-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.12);
+    color: #f0d99a;
+    font-size: 42px;
+    flex-shrink: 0;
+}
+
+/* MAIN CONTENT */
+
+.buyer-new-main {
+    max-width: 1180px;
+    margin: 28px auto 50px;
+    padding: 0 20px;
+}
+
+/* FORM AND DIRECTORY SECTIONS */
+
+.buyer-add-card,
+.buyer-list-card {
+    background: #fffefa;
+    border: 1px solid #e9e0cd;
+    border-radius: 13px;
+    padding: 28px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(40,55,40,0.06);
+}
+
+.buyer-section-title,
+.buyer-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.buyer-section-title span,
+.buyer-list-header span {
+    color: #a18445;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.buyer-section-title h2,
+.buyer-list-header h2 {
+    color: #214b3a;
+    font-size: 24px;
+    margin: 7px 0 0;
+}
+
+.buyer-round-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #f3edda;
+    color: #214b3a;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* BUYER FORM */
+
+.buyer-new-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.buyer-new-form > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.buyer-new-form label {
+    margin-bottom: 8px;
+    color: #294b3b;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.buyer-new-form input,
+.buyer-search {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d9ddcf;
+    border-radius: 7px;
+    background: #fff;
+    color: #263c32;
+    font-size: 15px;
+}
+
+.buyer-new-form input:focus,
+.buyer-search:focus {
+    outline: none;
+    border-color: #b7954d;
+    box-shadow: 0 0 0 3px rgba(183,149,77,0.13);
+}
+
+.buyer-add-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    background: #214b3a;
+    color: white;
+    border: 0;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.buyer-add-button:hover {
+    background: #173629;
+}
+
+.buyer-cancel-btn {
+    display: none;
+    background: #777;
+    color: white;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+    width: max-content;
+}
+
+.buyer-cancel-btn:hover {
+    background: #555;
+}
+
+/* BUYER DIRECTORY */
+
+.buyer-list-header {
+    align-items: flex-end;
+}
+
+.buyer-search {
+    max-width: 350px;
+}
+
+.buyer-table-container {
+    overflow-x: auto;
+    border: 1px solid #e9e0cd;
+    border-radius: 9px;
+}
+
+.buyer-new-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+    background: #fffefa;
+}
+
+.buyer-new-table th,
+.buyer-new-table td {
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee9dd;
+    font-size: 14px;
+}
+
+.buyer-new-table th {
+    background: #214b3a;
+    color: white;
+    font-weight: 700;
+}
+
+.buyer-new-table td {
+    color: #46564b;
+}
+
+.buyer-new-table tbody tr:hover {
+    background: #f7f4eb;
+}
+
+.buyer-new-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.buyer-id {
+    font-weight: 800;
+    color: #a18445 !important;
+}
+
+/* ACTION BUTTONS */
+
+.buyer-actions {
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.buyer-edit-btn,
+.buyer-delete-btn {
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.buyer-edit-btn {
+    background: #214b3a;
+}
+
+.buyer-edit-btn:hover {
+    background: #173629;
+}
+
+.buyer-delete-btn {
+    background: #a9443e;
+}
+
+.buyer-delete-btn:hover {
+    background: #862f2a;
+}
+
+.buyer-message {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #536257;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 760px) {
+    .buyer-hero {
+        margin: 20px 14px 0;
+        padding: 28px 22px;
+    }
+
+    .buyer-new-main {
+        padding: 0 14px;
+        margin-top: 20px;
+    }
+
+    .buyer-add-card,
+    .buyer-list-card {
+        padding: 22px 17px;
+    }
+
+    .buyer-new-form {
+        grid-template-columns: 1fr;
+    }
+
+    .buyer-add-button {
+        grid-column: 1;
+    }
+
+    .buyer-list-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .buyer-search {
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .buyer-nav {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .buyer-brand {
+        font-size: 21px;
+    }
+
+    .buyer-back {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .buyer-hero {
+        padding: 25px 19px;
+    }
+
+    .buyer-hero h1 {
+        font-size: 26px;
+    }
+
+    .buyer-hero-icon {
+        width: 62px;
+        height: 62px;
+        font-size: 30px;
+    }
+
+    .buyer-section-title h2,
+    .buyer-list-header h2 {
+        font-size: 21px;
+    }
+}
+
+    </style>
+</head>
+
+<body class="buyer-new-page">
+
+    <!-- NAVIGATION -->
+
+    <nav class="buyer-nav">
+
+        <div class="buyer-brand">🏠 EstateInvest</div>
+
+        <button class="buyer-back"
+            onclick="window.location.href='Admin.html'">
+            ← Dashboard
+        </button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="buyer-hero">
+
+        <div>
+            <span class="buyer-badge">ADMIN MANAGEMENT</span>
+
+            <h1>Buyer Management</h1>
+
+            <p>
+                Manage your registered buyers and understand
+                their property requirements.
+            </p>
+        </div>
+
+        <div class="buyer-hero-icon">👥</div>
+
+    </section>
+
+
+    <main class="buyer-new-main">
+
+
+        <!-- ADD / EDIT BUYER -->
+
+        <section class="buyer-add-card">
+
+            <div class="buyer-section-title">
+
+                <div>
+                    <span>BUYER REGISTRATION</span>
+                    <h2 id="formHeading">Add New Buyer</h2>
+                </div>
+
+                <div class="buyer-round-icon">+</div>
+
+            </div>
+
+
+            <form id="buyerForm" class="buyer-new-form">
+
+                <div>
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="buyerName"
+                        placeholder="Enter buyer name"
+                        required>
+                </div>
+
+
+                <div>
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="buyerEmail"
+                        placeholder="Enter email address"
+                        required>
+                </div>
+
+
+                <div>
+                    <label>Contact Number</label>
+
+                    <input
+                        type="tel"
+                        id="buyerPhone"
+                        placeholder="Enter contact number"
+                        required>
+                </div>
+
+
+                <div>
+                    <label>Property Requirement</label>
+
+                    <input
+                        type="text"
+                        id="buyerRequirement"
+                        placeholder="Example: 2 BHK Apartment"
+                        required>
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="buyer-add-button"
+                    id="buyerSubmitButton">
+
+                    + Add Buyer
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="buyer-cancel-btn"
+                    id="buyerCancelButton"
+                    onclick="cancelBuyerEdit()">
+
+                    Cancel Edit
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- BUYER DIRECTORY -->
+
+        <section class="buyer-list-card">
+
+            <div class="buyer-list-header">
+
+                <div>
+                    <span>REGISTERED BUYERS</span>
+                    <h2>Buyer Directory</h2>
+                </div>
+
+
+                <input
+                    type="text"
+                    id="buyerSearch"
+                    class="buyer-search"
+                    placeholder="🔍 Search by ID, name, email...">
+
+            </div>
+
+
+            <div class="buyer-table-container">
+
+                <table class="buyer-new-table">
+
+                    <thead>
+
+                        
+<tr>
+    <th>Buyer ID</th>
+    <th>Buyer</th>
+    <th>Email</th>
+    <th>Contact</th>
+    <th>Requirement</th>
+    <th>Property Enquired</th>
+    <th>Broker</th>
+    <th>Enquiry Status</th>
+    <th>Enquiry Date</th>
+    <th>Actions</th>
+</tr>
+
+
+                    </thead>
+
+
+                    <tbody id="buyerList">
+
+                        <tr>
+                            <td colspan="6">Loading buyers...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="buyerMessage" class="buyer-message"></p>
+
+        </section>
+
+    </main>
+
+
+
+    <script>
+
+        // =========================================
+        // ELEMENTS
+        // =========================================
+
+        const buyerForm = document.getElementById("buyerForm");
+
+        const buyerList = document.getElementById("buyerList");
+
+        const buyerSearch = document.getElementById("buyerSearch");
+
+        const buyerMessage = document.getElementById("buyerMessage");
+
+
+        // =========================================
+        // VARIABLES
+        // =========================================
+
+        let editingBuyerId = null;
+
+        let allBuyers = [];
+
+
+        // =========================================
+        // ESCAPE HTML
+        // =========================================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+
+            })[char]);
+
+        }
+
+
+
+        // =========================================
+        // LOAD BUYERS
+        // =========================================
+
+        async function loadBuyers() {
+
+            buyerList.innerHTML = `
+                <tr>
+                    <td colspan="6">Loading buyers...</td>
+                </tr>
+            `;
+
+            try {
+
+                const response = await fetch("/api/buyers");
+
+                const buyers = await response.json();
+
+                if (!response.ok || !Array.isArray(buyers)) {
+
+                    throw new Error(
+                        buyers.message || "Unable to load buyers"
+                    );
+
+                }
+
+                allBuyers = buyers;
+
+                displayBuyers(allBuyers);
+
+            }
+
+            catch (error) {
+
+                console.error("LOAD BUYERS ERROR:", error);
+
+                buyerList.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            Unable to load buyers.
+                        </td>
+                    </tr>
+                `;
+
+            }
+
+        }
+
+
+
+        // =========================================
+        // DISPLAY BUYERS WITH ID
+        // =========================================
+
+       
+function displayBuyers(buyers) {
+
+    buyerList.innerHTML = "";
+
+    if (!buyers.length) {
+        buyerList.innerHTML = `
+            <tr>
+                <td colspan="10">No buyers found.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    buyers.forEach(buyer => {
+
+        const buyerId = Number(buyer.id);
+        const row = document.createElement("tr");
+
+        const enquiryDate = buyer.enquiry_date
+            ? new Date(buyer.enquiry_date).toLocaleDateString("en-IN")
+            : "-";
+
+        row.innerHTML = `
+            <td class="buyer-id">${escapeHTML(buyer.id)}</td>
+            <td>${escapeHTML(buyer.name)}</td>
+            <td>${escapeHTML(buyer.email)}</td>
+            <td>${escapeHTML(buyer.phone)}</td>
+            <td>${escapeHTML(buyer.property || "-")}</td>
+            <td>${escapeHTML(buyer.enquiry_property || "-")}</td>
+            <td>${escapeHTML(buyer.broker_name || "-")}</td>
+            <td>
+                <span class="enquiry-status">
+                    ${escapeHTML(buyer.enquiry_status || "No Enquiry")}
+                </span>
+            </td>
+            <td>${escapeHTML(enquiryDate)}</td>
+            <td>
+                <div class="buyer-actions">
+                    <button
+                        class="buyer-edit-btn"
+                        onclick="editBuyer(${buyerId})">
+                        Edit
+                    </button>
+
+                    <button
+                        class="buyer-delete-btn"
+                        onclick="deleteBuyer(${buyerId})">
+                        Delete
+                    </button>
+                </div>
+            </td>
+        `;
+
+        buyerList.appendChild(row);
+    });
+}
+
+
+        // =========================================
+        // ADD OR UPDATE BUYER
+        // =========================================
+
+        buyerForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+
+            const name = document.getElementById("buyerName").value.trim();
+
+            const email = document.getElementById("buyerEmail").value.trim();
+
+            const phone = document.getElementById("buyerPhone").value.trim();
+
+            const property = document.getElementById("buyerRequirement").value.trim();
+
+
+            if (!name || !email || !phone || !property) {
+
+                alert("Please fill all buyer details.");
+
+                return;
+
+            }
+
+
+            const buyerData = {
+                name,
+                email,
+                phone,
+                property
+            };
+
+
+            const isEditing = editingBuyerId !== null;
+
+
+            const url = isEditing
+                ? `/api/buyers/${editingBuyerId}`
+                : "/api/buyers";
+
+
+            try {
+
+                const response = await fetch(url, {
+
+                    method: isEditing ? "PUT" : "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(buyerData)
+
+                });
+
+
+                const result = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message || "Unable to save buyer"
+                    );
+
+                }
+
+
+                alert(
+                    isEditing
+                        ? "Buyer updated successfully!"
+                        : "Buyer added successfully!"
+                );
+
+
+                cancelBuyerEdit();
+
+                buyerSearch.value = "";
+
+                await loadBuyers();
+
+            }
+
+
+            catch (error) {
+
+                console.error("SAVE BUYER ERROR:", error);
+
+                alert(error.message);
+
+            }
+
+        });
+
+
+
+        // =========================================
+        // EDIT BUYER
+        // =========================================
+
+        function editBuyer(buyerId) {
+
+            const buyer = allBuyers.find(
+                item => Number(item.id) === Number(buyerId)
+            );
+
+
+            if (!buyer) {
+
+                alert("Buyer not found.");
+
+                return;
+
+            }
+
+
+            editingBuyerId = buyerId;
+
+
+            document.getElementById("buyerName").value =
+                buyer.name || "";
+
+            document.getElementById("buyerEmail").value =
+                buyer.email || "";
+
+            document.getElementById("buyerPhone").value =
+                buyer.phone || "";
+
+            document.getElementById("buyerRequirement").value =
+                buyer.property || "";
+
+
+            document.getElementById("formHeading").textContent =
+                "Edit Buyer Details";
+
+            document.getElementById("buyerSubmitButton").textContent =
+                "Update Buyer";
+
+            document.getElementById("buyerCancelButton").style.display =
+                "inline-block";
+
+
+            document.querySelector(".buyer-add-card").scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+
+
+        // =========================================
+        // CANCEL EDIT
+        // =========================================
+
+        function cancelBuyerEdit() {
+
+            editingBuyerId = null;
+
+            buyerForm.reset();
+
+
+            document.getElementById("formHeading").textContent =
+                "Add New Buyer";
+
+            document.getElementById("buyerSubmitButton").textContent =
+                "+ Add Buyer";
+
+            document.getElementById("buyerCancelButton").style.display =
+                "none";
+
+        }
+
+
+
+        // =========================================
+        // DELETE BUYER
+        // =========================================
+
+        async function deleteBuyer(buyerId) {
+
+            const buyer = allBuyers.find(
+                item => Number(item.id) === Number(buyerId)
+            );
+
+
+            if (!buyer) {
+
+                alert("Buyer not found.");
+
+                return;
+
+            }
+
+
+            const confirmed = confirm(
+
+                `Are you sure you want to delete buyer "${buyer.name}" (ID: ${buyer.id})?`
+
+            );
+
+
+            if (!confirmed) return;
+
+
+            try {
+
+                const response = await fetch(
+                    `/api/buyers/${buyerId}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+
+                const result = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message || "Unable to delete buyer"
+                    );
+
+                }
+
+
+                if (Number(editingBuyerId) === Number(buyerId)) {
+
+                    cancelBuyerEdit();
+
+                }
+
+
+                alert("Buyer deleted successfully!");
+
+
+                await loadBuyers();
+
+            }
+
+
+            catch (error) {
+
+                console.error("DELETE BUYER ERROR:", error);
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+
+// =========================================
+// SEARCH BUYERS
+// =========================================
+
+buyerSearch.addEventListener("input", function() {
+
+    const searchText = buyerSearch.value.toLowerCase().trim();
+
+    const filteredBuyers = allBuyers.filter(buyer => {
+
+        const text = [
+            buyer.id,
+            buyer.name,
+            buyer.email,
+            buyer.phone,
+            buyer.property,
+            buyer.enquiry_property,
+            buyer.broker_name,
+            buyer.enquiry_status
+        ].join(" ").toLowerCase();
+
+        return text.includes(searchText);
+
+    });
+
+    displayBuyers(filteredBuyers);
+
+});
+
+
+        // =========================================
+        // INITIAL LOAD
+        // =========================================
+
+        loadBuyers();
+
+    </script>
+
+</body>
+
+</html>

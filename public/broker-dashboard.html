@@ -1,0 +1,1664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateInvest | Broker Dashboard</title>
+
+    <!-- LEAFLET MAP CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    :root {
+        --green: #173f35;
+        --green-light: #285b49;
+        --gold: #c5a36a;
+        --cream: #f7f4ed;
+        --white: #ffffff;
+        --text: #293b34;
+        --muted: #78827b;
+        --border: #e8e2d6;
+    }
+
+    body {
+        background: var(--cream);
+        color: var(--text);
+        font-size: 16px;
+    }
+
+    /* HEADER */
+
+    .header {
+        background: var(--green);
+        padding: 21px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 3px 14px #173f3520;
+    }
+
+    .logo {
+        font-size: 26px;
+        font-weight: 800;
+        color: white;
+        letter-spacing: .3px;
+    }
+
+    .logo::after {
+        content: "  |  BROKER PORTAL";
+        font-size: 11px;
+        color: #d8bd8d;
+        letter-spacing: 2px;
+        font-weight: 600;
+    }
+
+    .logout {
+        background: #a9473e;
+        color: white;
+        border: none;
+        padding: 12px 22px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 650;
+    }
+
+    .logout:hover {
+        background: #89372f;
+    }
+
+    /* MAIN CONTAINER */
+
+    .container {
+        max-width: 1450px;
+        margin: 35px auto;
+        padding: 0 35px;
+    }
+
+    /* WELCOME */
+
+    .welcome {
+        background: linear-gradient(115deg, #173f35, #315f4c);
+        padding: 39px;
+        border-radius: 16px;
+        margin-bottom: 28px;
+        border-left: 5px solid var(--gold);
+        box-shadow: 0 8px 24px #173f3518;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+        color: white;
+        margin-bottom: 12px;
+    }
+
+    .welcome p {
+        color: #e0e9e2;
+        font-size: 16px;
+    }
+
+    /* MESSAGE */
+
+    #message {
+        margin-bottom: 18px;
+        color: #b34b4b;
+        font-weight: 600;
+    }
+
+    /* STATISTICS */
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 27px;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        border-bottom: 4px solid var(--gold);
+        box-shadow: 0 4px 16px #00000008;
+    }
+
+    .stat-card p {
+        color: var(--muted);
+        margin-bottom: 14px;
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .stat-card h2 {
+        color: var(--green);
+        font-size: 32px;
+        font-weight: 750;
+    }
+
+    /* CONTENT SECTIONS */
+
+    .section {
+        background: white;
+        padding: 30px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 27px;
+        box-shadow: 0 4px 18px #00000006;
+    }
+
+    .section h2 {
+        color: var(--green);
+        margin-bottom: 22px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--border);
+        font-size: 22px;
+        font-weight: 750;
+    }
+
+    /* PROFILE */
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+
+    .profile-item {
+        background: #faf8f2;
+        padding: 18px;
+        border-radius: 9px;
+        border-left: 3px solid var(--gold);
+        min-width: 0;
+    }
+
+    .profile-item p:first-child {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .profile-item p:last-child {
+        color: var(--green);
+        font-weight: 700;
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    /* TABLES */
+
+    .table-wrap {
+        overflow-x: auto;
+        border-radius: 9px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    th,
+    td {
+        text-align: left;
+        padding: 17px 15px;
+        border-bottom: 1px solid #eee9df;
+        font-size: 14px;
+    }
+
+    th {
+        background: #f1eee5;
+        color: var(--green);
+        font-weight: 750;
+    }
+
+    td {
+        color: #48564d;
+    }
+
+    tbody tr:hover {
+        background: #faf8f2;
+    }
+
+    .empty {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px;
+        font-size: 15px;
+    }
+
+    /* STATUS */
+
+    .status {
+        color: #287344;
+        font-weight: 700;
+    }
+
+    .status-select {
+        padding: 10px;
+        border: 1px solid #dcd8cc;
+        border-radius: 7px;
+        background: #fdfcf9;
+        color: var(--text);
+        font-size: 14px;
+    }
+
+    /* BUTTONS */
+
+    .refresh-btn {
+        background: var(--green);
+        color: white;
+        border: none;
+        padding: 11px 17px;
+        border-radius: 7px;
+        cursor: pointer;
+        margin-bottom: 16px;
+        font-weight: 650;
+    }
+
+    .refresh-btn:hover {
+        background: var(--green-light);
+    }
+
+    button {
+        transition: .2s;
+    }
+
+    button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    /* DOCUMENT VERIFICATION */
+
+    .verification-info {
+        color: var(--muted);
+        font-size: 15px;
+        margin-bottom: 21px;
+        line-height: 1.8;
+    }
+
+    .verification-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 21px;
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        background: #faf8f2;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-width: 0;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--green);
+        margin-bottom: 12px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dcd8cc;
+        border-radius: 7px;
+        outline: none;
+        font-size: 14px;
+        background: white;
+        max-width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px #c5a36a20;
+    }
+
+    .form-group small {
+        display: block;
+        color: var(--muted);
+        margin-top: 10px;
+        line-height: 1.6;
+        font-size: 13px;
+    }
+
+    .submit-btn {
+        background: var(--green);
+        color: white;
+        padding: 13px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .submit-btn:hover {
+        background: var(--green-light);
+    }
+
+    .submit-btn:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    .verification-message {
+        margin-top: 15px;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    /* DOCUMENT STATUS */
+
+    .document-details {
+        background: #faf8f2;
+        padding: 19px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--gold);
+        margin-bottom: 14px;
+        line-height: 2;
+        overflow-wrap: anywhere;
+    }
+
+    .verification-status {
+        display: inline-block;
+        padding: 6px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 750;
+        background: #fff1d6;
+        color: #946200;
+    }
+
+    .verification-status.Verified {
+        background: #e6f2e9;
+        color: #287344;
+    }
+
+    .verification-status.Rejected {
+        background: #f9e8e5;
+        color: #ad423b;
+    }
+
+    .verification-status.Pending {
+        background: #fff1d6;
+        color: #946200;
+    }
+
+    .verification-status.Not-Uploaded {
+        background: #eceeea;
+        color: #59645c;
+    }
+
+    /* BROKER PROPERTY MAP */
+
+    #brokerPropertyMap {
+        width: 100%;
+        height: 420px;
+        border-radius: 9px;
+        z-index: 1;
+        background: #e8eee9;
+    }
+
+    .broker-map-message {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 14px;
+        line-height: 1.6;
+    }
+
+    .leaflet-popup-content {
+        line-height: 1.7;
+        min-width: 150px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 1000px) {
+        .profile-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .verification-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .container {
+            padding: 0 22px;
+        }
+    }
+
+    @media(max-width: 650px) {
+        .header {
+            padding: 18px;
+        }
+
+        .logo {
+            font-size: 21px;
+        }
+
+        .logo::after {
+            display: none;
+        }
+
+        .container {
+            margin-top: 22px;
+            padding: 0 13px;
+        }
+
+        .welcome {
+            padding: 27px 22px;
+        }
+
+        .welcome h1 {
+            font-size: 24px;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .section {
+            padding: 20px 15px;
+        }
+
+        .profile-grid,
+        .verification-grid {
+            grid-template-columns: 1fr;
+        }
+
+        #brokerPropertyMap {
+            height: 320px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">EstateInvest</div>
+    <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<main class="container">
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+        <h1 id="welcomeName">Welcome, Broker!</h1>
+        <p>Manage your assigned properties and buyer enquiries.</p>
+    </div>
+
+    <p id="message"></p>
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Assigned Properties</p>
+            <h2 id="totalProperties">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Buyer Enquiries</p>
+            <h2 id="totalEnquiries">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Broker Status</p>
+            <h2 style="font-size:20px;" class="status">Active</h2>
+        </div>
+
+    </div>
+
+    <!-- BROKER PROFILE -->
+
+    <section class="section">
+
+        <h2>My Profile</h2>
+
+        <div class="profile-grid">
+
+            <div class="profile-item">
+                <p>Full Name</p>
+                <p id="brokerName">-</p>
+            </div>
+
+            <div class="profile-item">
+                <p>Email</p>
+                <p id="brokerEmail">-</p>
+            </div>
+
+            <div class="profile-item">
+                <p>Phone</p>
+                <p id="brokerPhone">-</p>
+            </div>
+
+            <div class="profile-item">
+                <p>Company</p>
+                <p id="brokerCompany">-</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- BROKER DOCUMENT VERIFICATION -->
+
+    <section class="section">
+
+        <h2>My Document Verification</h2>
+
+        <p class="verification-info">
+            Upload your PAN Card and Aadhaar Card for Admin review.
+            You can also upload your RERA Registration Certificate
+            if applicable. Each document will be verified separately.
+        </p>
+
+        <div id="documentStatusList">
+
+            <div class="document-details">
+                Loading document status...
+            </div>
+
+        </div>
+
+        <form id="verificationForm" enctype="multipart/form-data">
+
+            <div class="verification-grid">
+
+                <div class="form-group">
+
+                    <label for="panCard">
+                        PAN Card (PDF, JPG or PNG)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="panCard"
+                        name="panCard"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="aadhaarCard">
+                        Aadhaar Card (PDF, JPG or PNG)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="aadhaarCard"
+                        name="aadhaarCard"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reraCertificate">
+                        RERA Registration Certificate (Optional)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="reraCertificate"
+                        name="reraCertificate"
+                        accept=".pdf,.jpg,.jpeg,.png"
+                    >
+
+                    <small>
+                        Upload this only if you have a RERA registration
+                        certificate.
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitDocumentBtn"
+            >
+                Upload Documents
+            </button>
+
+            <p
+                id="verificationMessage"
+                class="verification-message"
+            ></p>
+
+        </form>
+
+        <p class="verification-info" style="margin-top:18px; margin-bottom:0;">
+            Note: PAN and Aadhaar are compulsory. RERA is optional.
+            Submitted documents will remain Pending until the Admin
+            reviews them. Use sample documents for your project demonstration.
+        </p>
+
+    </section>
+
+    <!-- ASSIGNED PROPERTY MAP -->
+
+    <section class="section">
+
+        <h2>My Assigned Properties on Map</h2>
+
+        <p id="brokerMapMessage" class="broker-map-message">
+            Loading assigned property locations...
+        </p>
+
+        <div id="brokerPropertyMap"></div>
+
+    </section>
+
+    <!-- ASSIGNED PROPERTIES TABLE -->
+
+    <section class="section">
+
+        <h2>My Assigned Properties</h2>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Property</th>
+                        <th>Location</th>
+                        <th>Price</th>
+                        <th>Seller</th>
+                        <th>Seller Phone</th>
+                    </tr>
+                </thead>
+
+                <tbody id="propertyTable">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Loading properties...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- BUYER ENQUIRIES -->
+
+    <section class="section">
+
+        <h2>Buyer Enquiries</h2>
+
+        <button class="refresh-btn" onclick="loadEnquiries()">
+            Refresh Enquiries
+        </button>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Enquiry ID</th>
+                        <th>Buyer Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Property</th>
+                        <th>Status</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+
+                <tbody id="buyerTable">
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            Loading enquiries...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- MY SETTLEMENTS -->
+
+    <section class="section">
+
+        <h2>My Settlements</h2>
+
+        <p id="brokerSettlementMessage" class="verification-info">
+            Loading your settlement details...
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Settlement ID</th>
+                        <th>Property</th>
+                        <th>Property Price</th>
+                        <th>Broker Share</th>
+                        <th>Status</th>
+                        <th>Settlement Date</th>
+                    </tr>
+                </thead>
+
+                <tbody id="brokerSettlementTable">
+                    <tr>
+                        <td colspan="6" class="empty">
+                            Loading settlements...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- LEAFLET MAP JAVASCRIPT -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+// ======================================================
+// AUTHENTICATION
+// ======================================================
+
+const token = localStorage.getItem("estateToken");
+
+const user = JSON.parse(
+    localStorage.getItem("estateUser") || "null"
+);
+
+if (!token || !user || user.role !== "broker") {
+
+    alert("Please login as a broker.");
+
+    window.location.href = "login.html?role=broker";
+
+}
+
+
+// ======================================================
+// BROKER ASSIGNED PROPERTY MAP
+// ======================================================
+
+let brokerPropertyMap = null;
+let brokerPropertyMarkers = [];
+
+function initializeBrokerPropertyMap() {
+
+    const mapElement = document.getElementById("brokerPropertyMap");
+
+    if (!mapElement || brokerPropertyMap) {
+        return;
+    }
+
+    const message = document.getElementById("brokerMapMessage");
+
+    if (typeof L === "undefined") {
+        message.textContent =
+            "Map library could not load. Please refresh the page.";
+        return;
+    }
+
+    brokerPropertyMap = L.map("brokerPropertyMap").setView(
+        [15.3173, 75.7139],
+        7
+    );
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution: "&copy; OpenStreetMap contributors",
+            maxZoom: 19
+        }
+    ).addTo(brokerPropertyMap);
+
+    setTimeout(function() {
+        if (brokerPropertyMap) {
+            brokerPropertyMap.invalidateSize();
+        }
+    }, 300);
+}
+
+
+function renderBrokerPropertyMap(properties) {
+
+    initializeBrokerPropertyMap();
+
+    if (!brokerPropertyMap) {
+        return;
+    }
+
+    const message = document.getElementById("brokerMapMessage");
+
+    brokerPropertyMarkers.forEach(marker => {
+        brokerPropertyMap.removeLayer(marker);
+    });
+
+    brokerPropertyMarkers = [];
+
+    const validProperties = properties.filter(property => {
+
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        return (
+            property.latitude !== null &&
+            property.latitude !== undefined &&
+            property.latitude !== "" &&
+            property.longitude !== null &&
+            property.longitude !== undefined &&
+            property.longitude !== "" &&
+            Number.isFinite(latitude) &&
+            Number.isFinite(longitude) &&
+            latitude >= -90 &&
+            latitude <= 90 &&
+            longitude >= -180 &&
+            longitude <= 180
+        );
+    });
+
+    if (validProperties.length === 0) {
+
+        message.textContent =
+            "No assigned property locations are available on the map yet.";
+
+        brokerPropertyMap.setView([15.3173, 75.7139], 7);
+
+        return;
+    }
+
+    const bounds = [];
+
+    validProperties.forEach(property => {
+
+        const latitude = Number(property.latitude);
+        const longitude = Number(property.longitude);
+
+        const marker = L.marker([
+            latitude,
+            longitude
+        ]).addTo(brokerPropertyMap);
+
+        const popup = document.createElement("div");
+
+        const heading = document.createElement("strong");
+        heading.textContent =
+            property.title || property.property_name || "Property";
+
+        const locationText = document.createElement("p");
+        locationText.textContent =
+            "Location: " + (property.location || "Not available");
+
+        const priceText = document.createElement("p");
+
+        const price = Number(property.price);
+
+        priceText.textContent =
+            "Price: " +
+            (
+                Number.isFinite(price) && price > 0
+                    ? "₹" + price.toLocaleString("en-IN")
+                    : "Not available"
+            );
+
+        popup.append(
+            heading,
+            locationText,
+            priceText
+        );
+
+        marker.bindPopup(popup);
+
+        brokerPropertyMarkers.push(marker);
+
+        bounds.push([latitude, longitude]);
+
+    });
+
+    brokerPropertyMap.fitBounds(bounds, {
+        padding: [35, 35],
+        maxZoom: 15
+    });
+
+    message.textContent =
+        validProperties.length +
+        " assigned propert" +
+        (validProperties.length === 1 ? "y" : "ies") +
+        " displayed on the map.";
+}
+
+
+// ======================================================
+// LOAD BROKER DASHBOARD
+// ======================================================
+
+async function loadDashboard() {
+
+    const message = document.getElementById("message");
+
+    try {
+
+        const response = await fetch("/api/broker/dashboard", {
+
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load dashboard");
+        }
+
+        const broker = data.broker;
+        const properties = data.properties || [];
+
+        document.getElementById("welcomeName").textContent =
+            "Welcome, " + (broker.name || "Broker") + "!";
+
+        document.getElementById("brokerName").textContent =
+            broker.name || "-";
+
+        document.getElementById("brokerEmail").textContent =
+            broker.email || "-";
+
+        document.getElementById("brokerPhone").textContent =
+            broker.phone || "-";
+
+        document.getElementById("brokerCompany").textContent =
+            broker.company || "-";
+
+        document.getElementById("totalProperties").textContent =
+            properties.length;
+
+        // Display assigned properties in the table.
+        displayProperties(properties);
+
+        // Display the same assigned properties on the map.
+        renderBrokerPropertyMap(properties);
+
+        await loadEnquiries();
+
+    }
+
+    catch (error) {
+
+        message.textContent = error.message;
+
+        console.error("Dashboard error:", error);
+
+        const mapMessage = document.getElementById("brokerMapMessage");
+
+        if (mapMessage) {
+            mapMessage.textContent =
+                "Unable to load assigned property locations.";
+        }
+
+    }
+
+}
+
+
+// ======================================================
+// DISPLAY ASSIGNED PROPERTIES
+// ======================================================
+
+function displayProperties(properties) {
+
+    const table = document.getElementById("propertyTable");
+
+    if (!properties.length) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    No properties assigned yet.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    table.innerHTML = properties.map(property => `
+
+        <tr>
+            <td>${escapeHTML(property.property_id)}</td>
+
+            <td>${escapeHTML(
+                property.title || property.property_name || "-"
+            )}</td>
+
+            <td>${escapeHTML(property.location || "-")}</td>
+
+            <td>₹${escapeHTML(property.price || "-")}</td>
+
+            <td>${escapeHTML(property.seller_name || "-")}</td>
+
+            <td>${escapeHTML(property.seller_phone || "-")}</td>
+        </tr>
+
+    `).join("");
+
+}
+
+
+// ======================================================
+// LOAD BROKER DOCUMENT VERIFICATION STATUS
+// ======================================================
+
+async function loadVerification() {
+
+    const container = document.getElementById("documentStatusList");
+
+    try {
+
+        const response = await fetch("/api/broker/my-verification", {
+
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to load verification");
+        }
+
+        const documents = data.documents || [];
+
+        const documentTypes = [
+            "PAN Card",
+            "Aadhaar Card",
+            "RERA Registration Certificate"
+        ];
+
+        container.innerHTML = documentTypes.map(type => {
+
+            const document = documents.find(
+                item => item.document_type === type
+            );
+
+            const status = document
+                ? document.verification_status
+                : "Not Uploaded";
+
+            const statusClass = status.replace(/\s+/g, "-");
+
+            const rejection = document && document.rejection_reason
+                ? `
+                    <p style="color:#b42318; margin-top:8px;">
+                        Rejection Reason:
+                        ${escapeHTML(document.rejection_reason)}
+                    </p>
+                `
+                : "";
+
+            return `
+                <div class="document-details">
+
+                    <strong>${escapeHTML(type)}</strong>
+                    <br>
+
+                    Status:
+
+                    <span class="verification-status ${escapeHTML(statusClass)}">
+                        ${escapeHTML(status)}
+                    </span>
+
+                    ${document ? `
+                        <br>
+                        <small>
+                            Uploaded:
+                            ${escapeHTML(
+                                new Date(document.uploaded_at).toLocaleString()
+                            )}
+                        </small>
+                    ` : ""}
+
+                    ${rejection}
+
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
+    catch (error) {
+
+        container.textContent = error.message;
+
+        console.error("Verification loading error:", error);
+
+    }
+
+}
+
+
+// ======================================================
+// VALIDATE BROKER DOCUMENT FILES
+// ======================================================
+
+function validateDocument(file) {
+
+    const allowedExtensions = /\.(pdf|jpg|jpeg|png)$/i;
+
+    if (!allowedExtensions.test(file.name)) {
+        return "Only PDF, JPG and PNG files are allowed.";
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        return "Each document must be smaller than 5 MB.";
+    }
+
+    return null;
+
+}
+
+
+// ======================================================
+// UPLOAD PAN, AADHAAR AND OPTIONAL RERA
+// ======================================================
+
+document.getElementById("verificationForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const panFile = document.getElementById("panCard").files[0];
+
+        const aadhaarFile = document.getElementById("aadhaarCard").files[0];
+
+        const reraFile = document.getElementById("reraCertificate").files[0];
+
+        const message = document.getElementById("verificationMessage");
+
+        const submitButton = document.getElementById("submitDocumentBtn");
+
+        message.textContent = "";
+
+        if (!panFile || !aadhaarFile) {
+
+            message.style.color = "#d14343";
+
+            message.textContent =
+                "Please select both PAN and Aadhaar files.";
+
+            return;
+
+        }
+
+        const panError = validateDocument(panFile);
+
+        const aadhaarError = validateDocument(aadhaarFile);
+
+        if (panError || aadhaarError) {
+
+            message.style.color = "#d14343";
+
+            message.textContent = panError || aadhaarError;
+
+            return;
+
+        }
+
+        if (reraFile) {
+
+            const reraError = validateDocument(reraFile);
+
+            if (reraError) {
+
+                message.style.color = "#d14343";
+
+                message.textContent = reraError;
+
+                return;
+
+            }
+
+        }
+
+        const formData = new FormData();
+
+        formData.append("panCard", panFile);
+
+        formData.append("aadhaarCard", aadhaarFile);
+
+        if (reraFile) {
+            formData.append("reraCertificate", reraFile);
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "Uploading...";
+
+        try {
+
+            const response = await fetch(
+                "/api/broker/my-verification",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    },
+
+                    body: formData
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+
+                throw new Error(
+                    data.message || "Unable to upload documents"
+                );
+
+            }
+
+            message.style.color = "#168653";
+
+            message.textContent = data.message;
+
+            document.getElementById("verificationForm").reset();
+
+            await loadVerification();
+
+        }
+
+        catch (error) {
+
+            message.style.color = "#d14343";
+
+            message.textContent = error.message;
+
+            console.error("Document upload error:", error);
+
+        }
+
+        finally {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent = "Upload Documents";
+
+        }
+
+    }
+);
+
+
+// ======================================================
+// LOAD BUYER ENQUIRIES
+// ======================================================
+
+async function loadEnquiries() {
+
+    const table = document.getElementById("buyerTable");
+
+    table.innerHTML = `
+        <tr>
+            <td colspan="7" class="empty">
+                Loading enquiries...
+            </td>
+        </tr>
+    `;
+
+    try {
+
+        const response = await fetch("/api/broker/enquiries", {
+
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to load enquiries"
+            );
+
+        }
+
+        const enquiries = data.enquiries || [];
+
+        document.getElementById("totalEnquiries").textContent =
+            enquiries.length;
+
+        if (enquiries.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="7" class="empty">
+                        No buyer enquiries assigned to you.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        table.innerHTML = enquiries.map(enquiry => `
+
+            <tr>
+
+                <td>${escapeHTML(enquiry.enquiry_id)}</td>
+
+                <td>${escapeHTML(enquiry.buyer_name || "-")}</td>
+
+                <td>${escapeHTML(enquiry.buyer_email || "-")}</td>
+
+                <td>${escapeHTML(enquiry.buyer_phone || "-")}</td>
+
+                <td>${escapeHTML(enquiry.property_title || "-")}</td>
+
+                <td>
+                    <select
+                        class="status-select"
+                        id="status-${Number(enquiry.enquiry_id)}"
+                    >
+                        <option value="Pending"
+                            ${enquiry.status === "Pending" ? "selected" : ""}>
+                            Pending
+                        </option>
+
+                        <option value="Contacted"
+                            ${enquiry.status === "Contacted" ? "selected" : ""}>
+                            Contacted
+                        </option>
+
+                        <option value="Interested"
+                            ${enquiry.status === "Interested" ? "selected" : ""}>
+                            Interested
+                        </option>
+
+                        <option value="Closed"
+                            ${enquiry.status === "Closed" ? "selected" : ""}>
+                            Closed
+                        </option>
+                    </select>
+                </td>
+
+                <td>
+                    <button
+                        class="refresh-btn"
+                        onclick="updateEnquiryStatus(${Number(enquiry.enquiry_id)})"
+                    >
+                        Save
+                    </button>
+                </td>
+
+            </tr>
+
+        `).join("");
+
+    }
+
+    catch (error) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="7" class="empty">
+                    ${escapeHTML(error.message)}
+                </td>
+            </tr>
+        `;
+
+        console.error("Enquiry loading error:", error);
+
+    }
+
+}
+
+
+// ======================================================
+// UPDATE ENQUIRY STATUS
+// ======================================================
+
+async function updateEnquiryStatus(enquiryId) {
+
+    const statusSelect = document.getElementById(
+        "status-" + enquiryId
+    );
+
+    const newStatus = statusSelect.value;
+
+    try {
+
+        const response = await fetch(
+            "/api/enquiries/" + enquiryId + "/status",
+            {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Unable to update status");
+        }
+
+        alert("Enquiry status updated successfully!");
+
+        loadEnquiries();
+
+    }
+
+    catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+
+// ======================================================
+// HTML SECURITY
+// ======================================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    })[character]);
+
+}
+
+
+// ======================================================
+// LOAD BROKER SETTLEMENTS
+// ======================================================
+
+async function loadBrokerSettlements() {
+
+    const table = document.getElementById("brokerSettlementTable");
+    const message = document.getElementById("brokerSettlementMessage");
+
+    try {
+
+        const response = await fetch("/api/settlements/my", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Unable to load settlements."
+            );
+        }
+
+        const settlements = data.settlements || [];
+
+        if (settlements.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        No settlements are available yet.
+                        Your commission details will appear here
+                        after a completed full payment and admin settlement generation.
+                    </td>
+                </tr>
+            `;
+
+            message.textContent = "Your settlement details will appear here.";
+            return;
+        }
+
+        message.textContent = "Your property settlement records.";
+
+        table.innerHTML = settlements.map(item => {
+
+            const status = String(item.settlement_status || "Pending");
+
+            const settlementDate = item.settled_at
+                ? new Date(item.settled_at).toLocaleDateString("en-IN")
+                : "Not completed yet";
+
+            return `
+                <tr>
+                    <td>${escapeHTML(item.settlement_id)}</td>
+
+                    <td>${escapeHTML(item.property_title || "Property")}</td>
+
+                    <td>
+                        ₹${Number(item.property_price || 0).toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+                        ₹${Number(item.broker_share || 0).toLocaleString("en-IN")}
+                    </td>
+
+                    <td>
+                        <span class="status">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+
+                    <td>${escapeHTML(settlementDate)}</td>
+                </tr>
+            `;
+
+        }).join("");
+
+    } catch (error) {
+
+        console.error("Broker settlements error:", error);
+
+        message.textContent = error.message;
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty">
+                    Could not load settlement details.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+// ======================================================
+// LOGOUT
+// ======================================================
+
+function logout() {
+
+    localStorage.removeItem("estateToken");
+
+    localStorage.removeItem("estateUser");
+
+    window.location.href = "login.html?role=broker";
+
+}
+
+
+// ======================================================
+// START DASHBOARD
+// ======================================================
+
+if (token && user && user.role === "broker") {
+
+    // Initialize map before loading broker properties.
+    initializeBrokerPropertyMap();
+
+    loadDashboard();
+
+    loadVerification();
+
+    loadBrokerSettlements();
+
+}
+
+</script>
+
+</body>
+</html>
